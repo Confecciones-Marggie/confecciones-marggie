@@ -1,0 +1,29 @@
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# dependencies
+node_modules/
+
+# env
+.env
+.env*.local
+*.local
+
+# misc
+.DS_Store
+
+# CSVs sueltos en la raíz (ej. exports/limpiezas de datos que no deben
+# quedar trackeados por accidente) — un CSV real de datos vive fuera del
+# repo, no en la raíz del proyecto.
+/*.csv
+
+# Cargas de datos (personal, planilla, archivos del reloj ZKTeco): traen cédulas, cuentas y
+# ponchadas — nunca al repositorio.
+_import-*/
+*.dat
+
+# Excepción: los ejemplos de .env sí van (sin valores reales).
+!.env.example

@@ -1,0 +1,52 @@
+# PLAN.md — Fases
+
+| # | Fase | Estado |
+|---|---|---|
+| 1 | **Fundación**: login con Google, usuarios y permisos, menú, tema, ES/EN | ✅ código listo · falta conectar Supabase y Vercel |
+| 2 | **Personal**: lista y ficha de empleados (con frecuencia de pago) | siguiente |
+| 3 | **Asistencia**: subir el archivo del reloj ZKTeco; luego envío automático | después |
+| 4 | **Planilla**: quincenal **y** semanal, leyes de Panamá | después |
+| 5 | **Almacén**: telas, hilos, botones, cierres | más adelante |
+| — | Costureras externas por lote | fuera de alcance por ahora |
+
+## Fase 1 — Fundación (pendiente para cerrarla)
+
+- [ ] Proyecto de Supabase de Marggie: aplicar
+      `supabase/migrations/20261206120000_fundacion_auth_usuarios.sql`.
+- [ ] Agregar el primer admin a mano (`supabase/README.md`).
+- [ ] Regenerar `src/types/database.ts` y revisar los avisos de seguridad.
+- [ ] Google OAuth en Supabase (SETUP.md §2).
+- [ ] SMTP con `cmarggie.com` y plantillas de correo (SETUP.md §3b).
+- [ ] Proyecto de Vercel propio + variables + dominio `admin.cmarggie.com`
+      (por confirmar).
+
+## Fase 2 — Personal
+
+- Tabla de empleados (sin enlazar a `profiles`: un empleado no es usuario de
+  la app), con `pay_frequency` `quincenal | semanal`, número en el reloj,
+  datos personales, emergencia, banco (este último visible solo con
+  `planilla`).
+- Lista con búsqueda y filtros (activos/inactivos, frecuencia, área), ficha,
+  alta y edición, documentos.
+- Partir del módulo Personal de Ebony, sin contratistas ni Jotform.
+
+## Fase 3 — Asistencia
+
+- Leer el archivo de ponchadas del ZKTeco (formato exacto por confirmar con un
+  archivo real: `.dat` / `attlog` o exportación a Excel/CSV).
+- Enlazar empleado ↔ número en el reloj; horario; tardanzas, ausencias, horas
+  extra; ajustes del día con motivo.
+- Después: ADMS (push del reloj a un endpoint de la app) o un programa en una
+  PC de la oficina.
+
+## Fase 4 — Planilla
+
+- Mismas reglas que Ebony (CSS, seguro educativo, décimo, vacaciones, horas
+  extra), con **períodos semanales además de quincenales**.
+- Cada período se arma desde Asistencia, se revisa y se cierra.
+- Préstamos/descuentos en cuotas por período.
+
+## Fase 5 — Almacén
+
+- Insumos con unidad (metro, yarda, cono, unidad), existencias, salidas,
+  compras. Partir del Almacén de Ebony, adaptado a confección.

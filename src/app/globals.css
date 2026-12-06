@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+/* Modo oscuro por clase: `.dark` en <html> (lo pone el script de tema de
+   layout.tsx según la preferencia guardada — Claro / Oscuro / Automático). */
+@custom-variant dark (&:is(.dark *));
+
+/* =============================================================================
+   FUNDACIÓN — mecanismo de tokens (reutilizable entre apps)
+
+   Tailwind v4 CSS-first: los colores/radio/tipografía se declaran como
+   variables CSS en :root (y .dark) y se re-exponen a la escala de utilidades
+   dentro de @theme inline (--color-x -> genera bg-x/text-x/border-x, etc).
+   Ninguna pieza de interfaz debe fijar un color/radio/sombra literal — todas
+   leen de aquí, así la app cambia de piel sin tocar componentes.
+
+   Ver FOUNDATION.md para la decisión completa.
+   ============================================================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    letter-spacing: var(--tracking-normal);
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* =============================================================================
+   TEMA — exportado de tweakcn (formato oklch), claro y oscuro.
+
+   Es la única fuente de color, radio, sombra y espaciado de letras de la
+   app. Para cambiar de piel: reemplazar los valores de :root y .dark con
+   los de un tema nuevo (mismos nombres). Agregados de la fundación que el
+   tema no trae: --success / --warning (badges, montos a favor/pendientes) y
+   --row-hover / --row-focus (tablas con columna congelada). Las fuentes
+   las carga next/font en layout.tsx (Inter, Merriweather, JetBrains Mono).
+   ============================================================================= */
+
+:root {
+  --background: oklch(0.9946 0.0026 286.3519);
+  --foreground: oklch(0.1615 0.0105 285.1663);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.1615 0.0105 285.1663);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.1615 0.0105 285.1663);
+  --primary: oklch(0.5828 0.2188 258.8797);
+  --primary-foreground: oklch(0.967 0.0029 264.5419);
+  --secondary: oklch(0.9518 0.0231 277.9569);
+  --secondary-foreground: oklch(0.4446 0.0983 268.5283);
+  --muted: oklch(0.9601 0.0093 286.2229);
+  --muted-foreground: oklch(0.5052 0.0379 284.964);
+  --accent: oklch(0.9712 0.0136 258.3446);
+  --accent-foreground: oklch(0.6081 0.2114 266.213);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: oklch(0.9842 0.0034 247.8575);
+  --success: oklch(0.6 0.13 155);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.68 0.15 65);
+  --warning-foreground: oklch(0.985 0 0);
+  --border: oklch(0.9163 0.0162 286.0759);
+  --input: oklch(0.9163 0.0162 286.0759);
+  --ring: oklch(0.5565 0.243 261.9529);
+  --chart-1: oklch(0.5553 0.2554 283.4559);
+  --chart-2: oklch(0.6037 0.2141 267.5162);
+  --chart-3: oklch(0.7495 0.1297 210.9704);
+  --chart-4: oklch(0.8023 0.1492 175.5763);
+  --chart-5: oklch(0.6945 0.1422 167.0638);
+  --sidebar: oklch(0.9946 0.0026 286.3519);
+  --sidebar-foreground: oklch(0.1615 0.0105 285.1663);
+  --sidebar-primary: oklch(0.5828 0.2188 258.8797);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.9634 0.0175 279.0619);
+  --sidebar-accent-foreground: oklch(0.6256 0.2009 264.0684);
+  --sidebar-border: oklch(0.9163 0.0162 286.0759);
+  --sidebar-ring: oklch(0.5828 0.2188 258.8797);
+  --radius: 1.4rem;
+  --shadow-2xs: 0px 4px 15px 0px hsl(0 0% 0% / 0.07);
+  --shadow-xs: 0px 4px 15px 0px hsl(0 0% 0% / 0.07);
+  --shadow-sm: 0px 4px 15px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow: 0px 4px 15px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow-md: 0px 4px 15px 0px hsl(0 0% 0% / 0.15), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
+  --shadow-lg: 0px 4px 15px 0px hsl(0 0% 0% / 0.15), 0px 4px 6px -1px hsl(0 0% 0% / 0.15);
+  --shadow-xl: 0px 4px 15px 0px hsl(0 0% 0% / 0.15), 0px 8px 10px -1px hsl(0 0% 0% / 0.15);
+  --shadow-2xl: 0px 4px 15px 0px hsl(0 0% 0% / 0.38);
+  --tracking-normal: -0.01em;
+
+  /* Realce OPACO de fila en hover / edición, para tablas con columna
+     congelada (sticky): la celda sticky necesita fondo sólido y debe usar
+     EXACTAMENTE el mismo valor que el resto de la fila (Registro de
+     Planilla, estado de cuenta de Contratistas). */
+  --row-hover: color-mix(in oklch, var(--muted) 60%, var(--background));
+  --row-focus: color-mix(in oklch, var(--primary) 7%, var(--background));
+}
+
+.dark {
+  --background: oklch(0.144 0.0028 247.0906);
+  --foreground: oklch(0.9643 0.0083 271.3283);
+  --card: oklch(0.1809 0.0052 248.1162);
+  --card-foreground: oklch(0.9643 0.0083 271.3283);
+  --popover: oklch(0.1899 0.0051 248.0992);
+  --popover-foreground: oklch(0.9643 0.0083 271.3283);
+  --primary: oklch(0.5828 0.2188 258.8797);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.2673 0.0433 266.5444);
+  --secondary-foreground: oklch(0.8818 0.0577 274.3908);
+  --muted: oklch(0.2303 0.0125 264.2926);
+  --muted-foreground: oklch(0.7364 0.0183 248.0773);
+  --accent: oklch(0.3071 0.044 265.8618);
+  --accent-foreground: oklch(0.8761 0.0629 250.7253);
+  --destructive: oklch(0.526 0.2086 27.2595);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.7 0.14 155);
+  --success-foreground: oklch(0.145 0 0);
+  --warning: oklch(0.78 0.14 70);
+  --warning-foreground: oklch(0.145 0 0);
+  --border: oklch(0.2258 0.0025 247.9355);
+  --input: oklch(0.2989 0.0165 275.4735);
+  --ring: oklch(0.7034 0.1543 265.1217);
+  --chart-1: oklch(0.6231 0.188 259.8145);
+  --chart-2: oklch(0.6268 0.2325 303.9004);
+  --chart-3: oklch(0.5854 0.2041 277.1173);
+  --chart-4: oklch(0.6056 0.2189 292.7172);
+  --chart-5: oklch(0.7845 0.1325 181.912);
+  --sidebar: oklch(0.1809 0.0052 248.1162);
+  --sidebar-foreground: oklch(0.9197 0.004 286.3202);
+  --sidebar-primary: oklch(0.661 0.1822 256.573);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.2753 0.0392 259.3583);
+  --sidebar-accent-foreground: oklch(0.8877 0.0543 270.3821);
+  --sidebar-border: oklch(0.2793 0.0034 228.9134);
+  --sidebar-ring: oklch(0.7429 0.1344 255.6155);
+  --shadow-2xs: 0px 10px 25px 0px hsl(0 0% 0% / 0.07);
+  --shadow-xs: 0px 10px 25px 0px hsl(0 0% 0% / 0.07);
+  --shadow-sm: 0px 10px 25px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow: 0px 10px 25px 0px hsl(0 0% 0% / 0.15), 0px 1px 2px -1px hsl(0 0% 0% / 0.15);
+  --shadow-md: 0px 10px 25px 0px hsl(0 0% 0% / 0.15), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
+  --shadow-lg: 0px 10px 25px 0px hsl(0 0% 0% / 0.15), 0px 4px 6px -1px hsl(0 0% 0% / 0.15);
+  --shadow-xl: 0px 10px 25px 0px hsl(0 0% 0% / 0.15), 0px 8px 10px -1px hsl(0 0% 0% / 0.15);
+  --shadow-2xl: 0px 10px 25px 0px hsl(0 0% 0% / 0.38);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Variables que define next/font en layout.tsx. */
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-merriweather);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+
+  /* Animaciones de apertura — dialog/sheet/popover/dropdown-menu las usan
+     (data-[state=open]:animate-fade-in / animate-slide-in). Copiadas tal
+     cual del @theme inline de Atlas; no dependen de ningún color. */
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-in: slide-in 0.2s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* iOS 26+: la app instalada pone un velo borroso bajo la hora si arriba no hay una barra fija (position: fixed),
+   opaca y de ancho completo. Desde el 3 dic el teléfono tampoco tiene barra arriba, así que esta franja va en todos los
+   tamaños; cubre la zona de la hora (y 12px en el iPad acostado, que no tiene). La franja sticky del teléfono
+   (MobileStatusShield) solo reserva ese espacio: siendo sticky y del alto justo de la hora, iOS no la tomó como barra. */
+.ios-top-shield {
+  display: none;
+}
+@media (display-mode: standalone) {
+  .ios-top-shield {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: max(12px, calc(env(safe-area-inset-top) + 2px));
+    z-index: 20;
+    pointer-events: none;
+    background-color: var(--background);
+  }
+}
+
+@layer components {
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+}
+
+/* Barra de desplazamiento fina, con los colores del tema. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--foreground) 22%, var(--background));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklch, var(--foreground) 60%, var(--background));
+}
+
+/* Campos numéricos sin las flechitas de subir/bajar: se escribe el número. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* =============================================================================
+   CELULAR / APP INSTALADA
+   - --mobile-nav-h: alto de la barra de navegación de abajo (solo < lg: teléfono y tablet vertical).
+     --app-bottom: lo que ocupa esa barra más la zona de gestos del teléfono;
+     lo usan las barras fijas de abajo para quedar encima de ella.
+   - Campos de texto a 16px en celular: con menos, el iPhone hace zoom al
+     tocarlos y la pantalla queda corrida.
+   - Sin el recuadro gris al tocar, y sin el rebote que arrastra toda la
+     pantalla (el refrescar al jalar lo hace la app, ver pull-to-refresh.tsx).
+   ============================================================================= */
+:root {
+  --mobile-nav-h: 0px;
+  --app-bottom: 0px;
+}
+@media (max-width: 1023px) {
+  :root {
+    --mobile-nav-h: 3.5rem;
+    --app-bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Reacción al tacto (solo pantallas táctiles): todo lo que se toca se hunde
+   un poco y se aclara mientras el dedo está encima, para que cada toque se
+   sienta respondido. En computadora mandan los estados hover de siempre. */
+@media (hover: none) and (pointer: coarse) {
+  button:not(:disabled),
+  a[href],
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  summary,
+  label:has(input[type="checkbox"]),
+  label:has(input[type="radio"]) {
+    transition:
+      transform 120ms ease,
+      opacity 120ms ease,
+      background-color 120ms ease;
+  }
+  button:not(:disabled):active,
+  a[href]:active,
+  [role="button"]:active,
+  [role="tab"]:active,
+  [role="menuitem"]:active,
+  [role="option"]:active,
+  summary:active,
+  label:has(input[type="checkbox"]):active,
+  label:has(input[type="radio"]):active {
+    transform: scale(0.97);
+    opacity: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active,
+  a[href]:active,
+  [role="button"]:active {
+    transform: none !important;
+  }
+}
+
+/* En el celular y la tablet vertical las pestañas de arriba ya dicen la sección: la
+   ruta "Settings / Usuarios" de cada pantalla sobra y se oculta. */
+@media (max-width: 1023px) {
+  main nav[aria-label="breadcrumb"] {
+    display: none;
+  }
+}
+
+/* Impresión: solo el contenido, en blanco,
+   sin barras de la app. Las piezas de la app llevan print:hidden. */
+@media print {
+  @page {
+    size: letter;
+    margin: 12mm 10mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* Pantalla de inicio (app instalada) mientras el servidor arma la sesión: la marca en el centro y
+   una rayita que se mueve si la carga tarda más de medio segundo. Solo con la app instalada; en el
+   navegador no se ve. */
+.startup-splash {
+  display: none;
+}
+@media (display-mode: standalone) {
+  .startup-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    background: var(--background);
+    color: var(--foreground);
+  }
+  .startup-splash-bar {
+    width: min(120px, 30vw);
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--muted);
+    /* Aparece solo si la carga tarda: en una carga rápida no se ve (no parpadea). */
+    opacity: 0;
+    animation: startup-splash-show 0.3s ease-out 0.5s forwards;
+  }
+  .startup-splash-bar span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--primary);
+    animation: startup-splash-bar 1.1s ease-in-out infinite;
+  }
+}
+@keyframes startup-splash-show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes startup-splash-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startup-splash-bar span {
+    animation: none;
+    width: 100%;
+    opacity: 0.35;
+  }
+}
