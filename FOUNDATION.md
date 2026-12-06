@@ -37,7 +37,7 @@ src/
     ui/                    piezas shadcn (botón, diálogo, input…)
     shared/                piezas propias que usan todas las pantallas (ver UI-RULES.md)
     layout/                menú (rail + panel), barra del celular, menú de perfil
-    brand/                 monograma y nombre (provisional)
+    brand/                 logo (logo.json) y sus componentes
   context/                 sesión, idioma, tema
   lib/
     auth/                  modules.ts (roles y módulos), dal.ts (requireX en el servidor)
@@ -50,14 +50,18 @@ src/
 supabase/
   migrations/              el esquema, en orden
   templates/               correos de invitación y de enlace (se pegan en Supabase)
-scripts/generate-icons.mjs íconos de la app (marca provisional «CM»)
+scripts/generate-icons.mjs íconos de la app y logo de correos, desde logo.json
 ```
 
 ## 3. Tema
 
-Tema de tweakcn (oklch) con modo claro y oscuro en `globals.css`. Neutro por
-ahora (azul `--primary`); cuando haya marca, se cambian los tokens y se
-regeneran los íconos con `node scripts/generate-icons.mjs`. Las pantallas usan
+Tema de tweakcn (oklch) con modo claro y oscuro en `globals.css`, en grises
+neutros: `--primary` es negro (blanco en oscuro). El rojo del logo es
+`--brand` (`bg-brand`, `fill-brand`) y se usa solo para la marca y acentos
+chicos, para no confundirse con lo destructivo. El logo está en
+`src/components/brand/logo.json` (trazos del vectorizado); de ahí salen
+`BrandMark`/`BrandWordmark` y, con `node scripts/generate-icons.mjs`, los
+íconos y el logo de los correos. Las pantallas usan
 solo colores del tema (`bg-primary`, `text-muted-foreground`…), nunca la paleta
 de Tailwind: así un cambio de marca es un cambio de tokens.
 

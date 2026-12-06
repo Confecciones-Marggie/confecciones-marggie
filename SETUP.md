@@ -11,20 +11,54 @@ cp .env.example .env.local   # y llenar las dos variables
 npm run dev                  # http://localhost:4002
 ```
 
-## 2. Login con Google
+## 2. Login con Google (paso a paso)
 
-1. [Google Cloud Console](https://console.cloud.google.com/) → **APIs &
-   Services → Credentials → Create OAuth client** (tipo *Web application*),
-   en un proyecto de Google de Marggie.
-   - **Authorized redirect URIs**: `https://<ref-de-marggie>.supabase.co/auth/v1/callback`.
-   - Pantalla de consentimiento: nombre «Marggie», dominio `cmarggie.com`.
-2. En Supabase → **Authentication → Sign In / Providers → Google**:
-   habilitar y pegar Client ID + Client Secret (el secret vive en Supabase,
-   no en el repo).
-3. **Authentication → URL Configuration**:
-   - Site URL: `https://admin.cmarggie.com`
-   - Redirect URLs: `https://admin.cmarggie.com/**`,
-     `https://<proyecto>.vercel.app/**`, `http://localhost:4002/**`
+Se hace una vez. Lo secreto (Client Secret) se pega directo en Supabase: no
+va al repositorio ni al chat.
+
+**A. Google Cloud: proyecto y pantalla de consentimiento**
+
+1. Entrar a <https://console.cloud.google.com/> con la cuenta de Google de
+   Marggie.
+2. Arriba, en el selector de proyecto → **New Project** → nombre
+   `Confecciones Marggie` → **Create**. Dejarlo seleccionado.
+3. Menú ☰ → **APIs & Services → OAuth consent screen** (en consolas nuevas:
+   **Google Auth Platform → Branding**) → **Get started**:
+   - App name: `Marggie` · User support email: tu correo.
+   - Audience: **External**.
+   - Contact information: tu correo → aceptar → **Create**.
+4. En **Branding**, *Authorized domains*: agregar `cmarggie.com` y
+   `supabase.co`. Guardar.
+5. En **Audience**: tocar **Publish app** (pasa de *Testing* a *In
+   production*). Sin esto, solo entran los correos que pongas como
+   *test users*. Como la app solo pide nombre, correo y foto, Google no exige
+   revisión.
+
+**B. Google Cloud: el cliente OAuth**
+
+6. **Clients** (o *APIs & Services → Credentials → Create credentials →
+   OAuth client ID*):
+   - Application type: **Web application** · Name: `Marggie web`.
+   - **Authorized JavaScript origins**: `https://admin.cmarggie.com`
+   - **Authorized redirect URIs**:
+     `https://gfbcoxxerscdmwpquzud.supabase.co/auth/v1/callback`
+   - **Create**.
+7. Aparece el **Client ID** y el **Client Secret**: dejar esa ventana abierta
+   (o descargar el JSON).
+
+**C. Supabase**
+
+8. <https://supabase.com/dashboard> → proyecto de Marggie →
+   **Authentication → Sign In / Providers → Google** → activar **Enable
+   Sign in with Google**, pegar Client ID y Client Secret → **Save**.
+9. **Authentication → URL Configuration**:
+   - **Site URL**: `https://admin.cmarggie.com`
+   - **Redirect URLs** (Add URL, una por una):
+     `https://admin.cmarggie.com/**`,
+     `https://confecciones-marggie-*-confecciones-marggie.vercel.app/**`,
+     `http://localhost:4002/**`
+10. Probar: abrir `https://admin.cmarggie.com` (o la URL de Vercel mientras el
+    dominio se activa) → **Iniciar sesión con Google** → con el correo admin.
 
 ## 3. Supabase (base de datos)
 
@@ -74,6 +108,9 @@ Development).
 1. Proyecto nuevo **confecciones-marggie**, enlazado a este repositorio.
 2. Framework: Next.js. El build lo fija `vercel.json`.
 3. Variables del §4.
-4. **Domains**: `admin.cmarggie.com` (por confirmar) → un registro `CNAME`
-   `admin` → `cname.vercel-dns.com` en el DNS de `cmarggie.com`.
-5. Agregar el dominio final en las Redirect URLs de Supabase (§2.3).
+4. **Domains**: `admin.cmarggie.com` ya está agregado al proyecto. El DNS de
+   `cmarggie.com` está en GoDaddy: **My Products → cmarggie.com → DNS → Add
+   New Record** → Type `CNAME`, Name `admin`, Value
+   `c60ae7e400607f5f.vercel-dns-017.com`, TTL 1 hora → Save. Vercel emite el
+   certificado solo cuando el registro se propaga (minutos, a veces horas).
+5. Agregar el dominio final en las Redirect URLs de Supabase (§2, paso 9).

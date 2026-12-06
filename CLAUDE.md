@@ -37,7 +37,7 @@ cuentas de Carlos. **Los datos de las dos empresas nunca se mezclan.**
 
 - `cmarggie.com`: correo (usuarios y avisos que manda la app).
 - `confeccionesmarggie.com`: el sitio web público (no es esta app).
-- `admin.cmarggie.com`: la app (**propuesto, por confirmar**).
+- `admin.cmarggie.com`: la app (dominio en Vercel; DNS en GoDaddy).
 
 ## Usuarios y permisos
 

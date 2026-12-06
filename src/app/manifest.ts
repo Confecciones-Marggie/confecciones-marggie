@@ -17,8 +17,8 @@ export default function manifest(): MetadataRoute.Manifest {
     // Sin bloquear: la tablet (y el teléfono) giran; acostada, la tablet usa la forma de computadora.
     orientation: "any",
     lang: "es",
-    background_color: "#fdfdff",
-    theme_color: "#fdfdff",
+    background_color: "#fdfdfd",
+    theme_color: "#fdfdfd",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
