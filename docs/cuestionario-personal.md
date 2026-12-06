@@ -89,3 +89,16 @@ Estas preguntas son para preparar los módulos de Personal, Asistencia y Planill
 | Estado | activo o inactivo (y fecha de salida si ya no trabaja) |
 
 El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
+
+## Respuestas conocidas (Carlos, 6-Dic-26)
+
+- No hace falta registrar jefes de departamento.
+- Todos son empleados con prestaciones; hay departamentos (administración, diseño, taller…).
+- Pago por **ACH**.
+- Taller / costureras: **semanal**. Administración: **quincenal**.
+- La mayoría trabaja lunes a sábado; algunos lunes a viernes (por confirmar).
+- Hay **ahorro navideño**, descuentos de **financieras** y descuentos **internos**.
+- El reporte de la **SIPE** se le pasa al contador **Raúl**.
+- Usarán la app: Yolanda, Raúl, Lil, Saba y otros de administración.
+- La plantilla de Excel del personal se arma **después** de las respuestas
+  (columnas de salario, horario, descuentos y departamentos dependen de ellas).
