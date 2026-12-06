@@ -28,7 +28,8 @@ va al repositorio ni al chat.
    - Audience: **External**.
    - Contact information: tu correo → aceptar → **Create**.
 4. En **Branding**, *Authorized domains*: agregar `cmarggie.com` y
-   `supabase.co`. Guardar.
+   `gfbcoxxerscdmwpquzud.supabase.co` (Google no acepta `supabase.co` solo;
+   si tampoco acepta el completo, se deja solo `cmarggie.com`). Guardar.
 5. En **Audience**: tocar **Publish app** (pasa de *Testing* a *In
    production*). Sin esto, solo entran los correos que pongas como
    *test users*. Como la app solo pide nombre, correo y foto, Google no exige
