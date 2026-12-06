@@ -17,7 +17,7 @@
 - [x] Regenerar `src/types/database.ts` y revisar los avisos de seguridad (sin avisos).
 - [x] Google OAuth en Supabase (SETUP.md §2): login probado con el admin.
 - [x] SMTP con `cmarggie.com` (Resend) y plantillas de correo (SETUP.md §3b).
-- [ ] DMARC `_dmarc` en GoDaddy para que las invitaciones no caigan en spam.
+- [x] DMARC: ya existía (`p=none`, reportes a Brevo); no se agrega otro.
 - [x] Proyecto de Vercel propio (equipo «Confecciones Marggie») + variables.
 - [x] Dominio `admin.cmarggie.com` en Vercel.
 - [x] Registro CNAME `admin` en GoDaddy (SETUP.md §5).
