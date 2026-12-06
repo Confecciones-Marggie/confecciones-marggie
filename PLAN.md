@@ -2,7 +2,7 @@
 
 | # | Fase | Estado |
 |---|---|---|
-| 1 | **Fundación**: login con Google, usuarios y permisos, menú, tema, ES/EN | ✅ código listo · Supabase y Vercel conectados · login con Google funcionando · falta DNS y SMTP |
+| 1 | **Fundación**: login con Google, usuarios y permisos, menú, tema, ES/EN | ✅ código listo · Supabase y Vercel conectados · login con Google, dominio e invitaciones funcionando |
 | 2 | **Personal**: lista y ficha de empleados (con frecuencia de pago) | siguiente |
 | 3 | **Asistencia**: subir el archivo del reloj ZKTeco; luego envío automático | después |
 | 4 | **Planilla**: quincenal **y** semanal, leyes de Panamá | después |
@@ -16,10 +16,11 @@
 - [x] Agregar el primer admin a mano (`supabase/README.md`).
 - [x] Regenerar `src/types/database.ts` y revisar los avisos de seguridad (sin avisos).
 - [x] Google OAuth en Supabase (SETUP.md §2): login probado con el admin.
-- [ ] SMTP con `cmarggie.com` y plantillas de correo (SETUP.md §3b).
+- [x] SMTP con `cmarggie.com` (Resend) y plantillas de correo (SETUP.md §3b).
+- [ ] DMARC `_dmarc` en GoDaddy para que las invitaciones no caigan en spam.
 - [x] Proyecto de Vercel propio (equipo «Confecciones Marggie») + variables.
 - [x] Dominio `admin.cmarggie.com` en Vercel.
-- [ ] Registro CNAME `admin` en GoDaddy (SETUP.md §5).
+- [x] Registro CNAME `admin` en GoDaddy (SETUP.md §5).
 
 ## Fase 2 — Personal
 

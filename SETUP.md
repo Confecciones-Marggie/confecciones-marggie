@@ -82,6 +82,9 @@ entrega a miembros del equipo del proyecto y con un límite muy bajo.
 2. Supabase → **Authentication → SMTP Settings**: Sender
    `no-reply@cmarggie.com`, nombre `Marggie`, host `smtp.resend.com`, puerto
    `465`, usuario `resend`, contraseña = la API key.
+   Agregar también DMARC en GoDaddy: TXT, Name `_dmarc`, Value
+   `v=DMARC1; p=none;` (si no existe ya). Sin él, las primeras invitaciones
+   tienden a caer en spam.
 3. **Authentication → Rate Limits → Emails sent**: subirlo (ej. 30/hora).
 4. **Authentication → Emails → Templates** (se pegan a mano):
    - *Confirm signup*: asunto «Te invitaron a Marggie», cuerpo
