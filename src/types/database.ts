@@ -1,9 +1,5 @@
-// Escrito a mano a partir de supabase/migrations/20261206120000_fundacion_auth_usuarios.sql,
-// con la misma forma que genera Supabase. Al conectar el proyecto de Supabase
-// de Marggie, regenerarlo con el MCP de Supabase (`generate_typescript_types`)
-// o con:
-//   supabase gen types typescript --project-id <ref> > src/types/database.ts
-// y regenerar después de cada migración. Después de eso, no editar a mano.
+// Generado desde el proyecto de Supabase de Marggie (MCP `generate_typescript_types`).
+// Regenerar después de cada migración; no editar a mano.
 
 export type Json =
   | string
@@ -17,7 +13,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -34,6 +30,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -72,6 +69,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string

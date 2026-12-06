@@ -1,6 +1,6 @@
 # Supabase — Confecciones Marggie
 
-Proyecto propio de Marggie (nunca el de Ebony). Ref: _por conectar_.
+Proyecto propio de Marggie (nunca el de Ebony). Ref: `gfbcoxxerscdmwpquzud`. Migración de fundación aplicada el 6-Dic-26.
 
 ## migrations/
 

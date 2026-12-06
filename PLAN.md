@@ -2,7 +2,7 @@
 
 | # | Fase | Estado |
 |---|---|---|
-| 1 | **Fundación**: login con Google, usuarios y permisos, menú, tema, ES/EN | ✅ código listo · falta conectar Supabase y Vercel |
+| 1 | **Fundación**: login con Google, usuarios y permisos, menú, tema, ES/EN | ✅ código listo · Supabase y Vercel conectados · falta primer admin, Google y SMTP |
 | 2 | **Personal**: lista y ficha de empleados (con frecuencia de pago) | siguiente |
 | 3 | **Asistencia**: subir el archivo del reloj ZKTeco; luego envío automático | después |
 | 4 | **Planilla**: quincenal **y** semanal, leyes de Panamá | después |
@@ -11,14 +11,14 @@
 
 ## Fase 1 — Fundación (pendiente para cerrarla)
 
-- [ ] Proyecto de Supabase de Marggie: aplicar
+- [x] Proyecto de Supabase de Marggie (`gfbcoxxerscdmwpquzud`): aplicar
       `supabase/migrations/20261206120000_fundacion_auth_usuarios.sql`.
 - [ ] Agregar el primer admin a mano (`supabase/README.md`).
-- [ ] Regenerar `src/types/database.ts` y revisar los avisos de seguridad.
+- [x] Regenerar `src/types/database.ts` y revisar los avisos de seguridad (sin avisos).
 - [ ] Google OAuth en Supabase (SETUP.md §2).
 - [ ] SMTP con `cmarggie.com` y plantillas de correo (SETUP.md §3b).
-- [ ] Proyecto de Vercel propio + variables + dominio `admin.cmarggie.com`
-      (por confirmar).
+- [x] Proyecto de Vercel propio (equipo «Confecciones Marggie») + variables.
+- [ ] Dominio `admin.cmarggie.com` (por confirmar).
 
 ## Fase 2 — Personal
 
