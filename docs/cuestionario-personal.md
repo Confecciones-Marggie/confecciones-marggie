@@ -195,3 +195,12 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
   planilla quincenal.
 
 **Reglas para validar con Lil y Yolanda:** `docs/reglas-planilla.md` (y su `.docx`).
+
+## Reporte mensual del Seguro (formato, 8-Dic-26; sin datos)
+
+Encabezado: patrono, mes, número patronal. Columnas: CO · No. Seguro (999-9999
+si no tiene) · Cédula · Apellido · Nombre · S (sexo) · TC (tipo de cotizante,
+03) · DP (dependientes) · No. empleado · Ds. ef. · Salario del mes · Monto I/R
+· Clave I/R (C90, C95, C 2, C80…) · Décimo · Otros ingresos · Observaciones.
+Mensual, semanales y quincenales juntos. Pendiente: si se sube archivo a la
+SIPE o se digita; a qué mes va una semana partida.
