@@ -98,7 +98,12 @@ separado. Préstamos y descuentos en cuotas por período.
   Vacaciones colectivas del taller (junio y diciembre).
 - Lil arma la planilla; la aprueba el Sr. Henry en papel (no usa la app).
   Comprobante por correo. Sin ISR (no llegan al mínimo).
-- Personal: área (Administración/Taller) + cargo de una lista; el horario va por cargo.
+- Personal: área (Administración/Taller/Tienda) + cargo de una lista; el
+  horario va por cargo. «Tienda» es la tienda de venta (le dicen almacén).
+- Por hora: 2 ponchadas/día; se resta el almuerzo del horario; se cuenta desde
+  la hora de entrada; tardanza redondeada al cuarto de hora hacia arriba.
+  Horas extra a tarifa normal. Feriados pagados.
+- **Honorarios:** planilla aparte (semanal), sin CSS ni Seguro Educativo.
 - Detalle en `docs/cuestionario-personal.md`.
 
 ### 5. Almacén (más adelante)

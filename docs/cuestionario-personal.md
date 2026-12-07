@@ -115,14 +115,28 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
   - *Taller 48 h* — mesa de corte, diseño, mecánico de taller, bodega,
     despacho, mensajero: L-J 7:30-12:30 y 1:00-4:30; V 7:30-12:30 y 1:00-4:00;
     S 7:30-1:30 sin almuerzo.
-  - *Almacén* (tienda): L-V 9:00-6:00, S 9:00-2:00; media hora de almuerzo por
-    turnos. Marca una sola persona; otra es por honorarios.
+  - *Tienda* (área «Tienda», cargo Vendedora; se le dice «almacén», pero no es
+    el módulo Almacén de insumos): L-V 8:30-6:00, S 8:30-2:00; media hora de
+    almuerzo por turnos. Semanal; ponchan.
   - *Administración*: L-V 8:00-5:00, S 8:00-2:00; tres personas rotan semana
     larga (hasta 6:00, sábado libre) y semana corta (hasta 4:30 + sábado).
     No marca.
   - Hay personas por **honorarios** (fuera de planilla) y alguna persona de
     taller que no marca, con horario propio.
-- Horas extra: **pendiente**.
+- **Ponchadas:** 2 al día (entrada y salida). La app resta el almuerzo según
+  el horario del cargo (media hora; el sábado del grupo 48 h, nada).
+- **Entrada:** se cuenta desde la hora del horario (llegar antes no suma).
+  Tarde: se redondea hacia arriba al cuarto de hora (7:40 → 7:45; 7:50 → 8:00).
+- **Horas extra:** preautorizadas; se ponchan igual y se pagan a **tarifa
+  normal**, siempre (también las operarias de 40 h). La app las separa igual
+  en el cálculo, por si un día se pagan con recargo.
+- **Feriados:** se pagan. Vacaciones colectivas por hora: **por definir**.
+- **Sueldo fijo vs. por hora:** taller y tienda por hora; administración y
+  algunas personas de taller que no marcan, sueldo fijo.
+- **Honorarios:** cuadro aparte, **no se mezcla** con la planilla; se paga
+  semanal; los de taller por hora, los de administración monto fijo. Sin
+  CSS ni Seguro Educativo.
+- Todo el personal tendrá correo (comprobante por correo).
 
 **Jubilados**
 - En planilla: reciben prestaciones; se les descuenta Seguro Social y Seguro
