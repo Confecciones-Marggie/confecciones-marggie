@@ -1,6 +1,6 @@
 # Cómo va a funcionar Personal, Asistencia y Planilla en Marggie
 
-Para revisar: **Lil y Yolanda**. Versión del 8 de diciembre de 2026.
+Para revisar: **Lil y Yolanda**. Versión del 8 de diciembre de 2026 (con respuestas de Carlos).
 
 Esto resume lo que entendimos de cómo trabajan hoy y cómo lo va a hacer la
 app. Cada regla tiene un número. Si algo está mal, falta o se llama distinto,
@@ -40,7 +40,7 @@ paga así…»). Donde dice **Pregunta**, necesitamos su respuesta.
 15. Se poncha 2 veces al día: entrada y salida. La app resta sola la media hora de almuerzo del horario. El sábado del horario de 48 h no se resta nada.
 16. **Entrada:** se cuenta desde la hora de entrada del horario. Llegar antes no suma.
 17. **Llegada tarde:** se redondea hacia arriba al cuarto de hora: 7:40 cuenta como 7:45; 7:50 como 8:00.
-18. **Pregunta:** ¿hay minutos de gracia? Por ejemplo, si llega a las 7:32, ¿cuenta como 7:30 o como 7:45?
+18. No hay minutos de tolerancia: un minuto tarde ya cuenta. 7:31 cuenta como 7:45.
 19. **Salida temprano:** se redondea hacia abajo al cuarto de hora: 3:50 cuenta como 3:45.
 20. **Salida tarde:** se cuenta solo hasta la hora de salida del horario: 4:10 cuenta como 4:00.
 21. Si poncha **30 minutos o más** después de su hora de salida, el día queda **«por revisar»**: Lil confirma con la jefa del taller si fueron horas autorizadas (extra o de reponer) y lo marca en la app.
@@ -59,7 +59,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 
 ## D. Feriados
 
-25. Los feriados no se trabajan y se pagan. Quien cobra por hora recibe las horas que le tocaban ese día según su horario (por ejemplo, 8 horas a una operaria). **Pregunta:** ¿es así?
+25. Los feriados no se trabajan y se pagan. Quien cobra por hora recibe las horas que le tocaban ese día según su horario, como un día completo (por ejemplo, 8 horas a una operaria).
 26. La app tiene un calendario del año con los feriados. Si se cambia un feriado por otro día (se trabaja el feriado y se descansa, por ejemplo, el lunes de carnaval), se marca en el calendario y la app paga el día de descanso en lugar del feriado.
 
 ## E. Períodos de pago
@@ -67,12 +67,12 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 27. **Semana:** de jueves a miércoles; se paga el viernes siguiente.
 28. **Quincena:** del 1 al 15 se paga el 15; del 16 al fin de mes se paga el 30. **Pregunta:** en febrero, ¿se paga el 28? Si el 15 o el 30 cae en fin de semana o feriado, ¿se paga el día hábil anterior?
 29. Cada semana y cada quincena se arma, se revisa y se cierra por separado. Ya cerrada no se cambia; si hubo un error, se corrige en la siguiente con un ajuste.
-30. **Honorarios:** cuadro aparte, semanal, sin descuentos de ley. Los del taller, por hora según el reloj; los de administración, monto fijo. **Pregunta:** ¿a la gente de honorarios se le descuentan anticipos u otros descuentos?
+30. **Honorarios:** cuadro aparte, semanal, sin descuentos de ley. Los del taller, por hora según el reloj; los de administración, monto fijo. Se les pueden hacer los mismos descuentos (anticipos, préstamos, etc.), pero no los de ley.
 
 ## F. Cálculo del pago
 
 31. **Por hora:** bruto = horas pagadas × tarifa (más ajustes, si hay).
-32. **Sueldo fijo:** bruto de la quincena = sueldo mensual ÷ 2. **Pregunta:** ¿alguna vez se le descuenta un día a quien tiene sueldo fijo (por ejemplo, una ausencia sin permiso)? ¿Cómo se calcula ese día?
+32. **Sueldo fijo:** bruto de la quincena = sueldo mensual ÷ 2. Si faltó sin justificación, se le puede descontar el día. **Pregunta:** ¿cómo calculan hoy lo que vale un día? Propuesta: sueldo mensual ÷ 30.
 33. **Neto** = bruto − descuentos de ley − otros descuentos.
 
 ## G. Descuentos de ley (solo planilla, no honorarios)
@@ -80,7 +80,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 34. **Seguro Social:** 9.75 % del bruto.
 35. **Seguro Educativo:** 1.25 % del bruto.
 36. **Impuesto sobre la renta:** solo a quien pasa de B/. 11,000 al año. Se proyecta el año y se reparte entre los pagos. Ejemplo con un sueldo de 600 por quincena: 600 × 26 = 15,600; menos 11,000 = 4,600; por 15 % = 690 al año; entre 26 = **26.54 por quincena**.
-37. Hoy a algunos se les descuenta la renta cada quincena y a otros una vez al mes. Propuesta: que siempre sea **en cada pago**. **Pregunta:** ¿de acuerdo?
+37. Hoy a algunos se les descuenta la renta cada quincena y a otros una sola vez al mes. Propuesta: repartirla en **cada pago de la persona**: a quien cobra quincenal, en cada quincena (como el ejemplo); a quien cobra semanal, en cada semana. Así el descuento es más pequeño y parejo, igual que el Seguro Social. **Pregunta:** ¿de acuerdo, o prefieren una vez al mes?
 38. La empresa aporta además (no se le descuenta al empleado; sale en el reporte para la SIPE): Seguro Social 12.25 %, Seguro Educativo 1.50 % y Riesgos Profesionales 1.26 %.
 
 ## H. Otros descuentos
@@ -108,8 +108,8 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 50. La app calcula las horas y muestra los días «por revisar». Lil los resuelve.
 51. La app arma la planilla con todos los descuentos. Lil la revisa.
 52. Se imprime para la firma del Sr. Henry.
-53. Lil la cierra. La app manda a cada persona su comprobante por correo y deja listo el pago por ACH. **Pregunta:** ¿con qué banco hacen el ACH? ¿Suben un archivo al banco o lo digitan uno por uno?
-54. Reportes: la planilla para la SIPE, para Raúl. **Pregunta:** ¿qué formato necesita Raúl?
+53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. **Pregunta:** necesitamos el formato de ese archivo (la plantilla que da Banco General).
+54. Reportes: la planilla para la SIPE, para Raúl, en el formato que se use hoy (Carlos lo consigue).
 
 ## L. Quién usa la app
 
