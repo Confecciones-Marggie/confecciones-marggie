@@ -70,7 +70,8 @@ o semanal)**, estado (activo/inactivo), documentos. Base: el módulo Personal de
 Ebony, sin contratistas ni el registro por Jotform.
 
 ### 3. Asistencia
-Reloj **ZKTeco** en la red local de la fábrica.
+Reloj **ZKTeco** (con cara) en la red local de la fábrica. Solo poncha el
+taller; administración no.
 
 1. **Primero:** subir el archivo de ponchadas que se descarga del reloj
    (USB o software del reloj) y leerlo en la app. Cada empleado se enlaza con
@@ -88,6 +89,15 @@ tercer mes, vacaciones, horas extra**. Diferencia clave: Ebony solo paga por
 quincena; **Marggie paga quincenal y semanal**, según la frecuencia de cada
 empleado. Cada período (quincena o semana) se arma, se revisa y se cierra por
 separado. Préstamos y descuentos en cuotas por período.
+
+- **Semanal (taller):** por **hora trabajada**, semana jueves–miércoles,
+  se paga el viernes. **Quincenal (administración):** sueldo mensual, se paga
+  el 15 y el 30. Todo por ACH.
+- Ahorro navideño voluntario (se entrega la 1.ª semana de diciembre),
+  financieras, préstamos internos semanales. Riesgos Profesionales 1.26 %.
+  Vacaciones colectivas del taller (junio y diciembre).
+- Lil arma la planilla; la aprueba el Sr. Henry. Comprobante por correo.
+- Detalle en `docs/cuestionario-personal.md`.
 
 ### 5. Almacén (más adelante)
 Telas, hilos, botones, cierres y demás insumos: existencias, unidades (metros,

@@ -90,15 +90,48 @@ Estas preguntas son para preparar los módulos de Personal, Asistencia y Planill
 
 El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
 
-## Respuestas conocidas (Carlos, 6-Dic-26)
+## Respuestas (Carlos, 6 y 7-Dic-26)
 
-- No hace falta registrar jefes de departamento.
-- Todos son empleados con prestaciones; hay departamentos (administración, diseño, taller…).
-- Pago por **ACH**.
-- Taller / costureras: **semanal**. Administración: **quincenal**.
-- La mayoría trabaja lunes a sábado; algunos lunes a viernes (por confirmar).
-- Hay **ahorro navideño**, descuentos de **financieras** y descuentos **internos**.
-- El reporte de la **SIPE** se le pasa al contador **Raúl**.
-- Usarán la app: Yolanda, Raúl, Lil, Saba y otros de administración.
-- La plantilla de Excel del personal se arma **después** de las respuestas
-  (columnas de salario, horario, descuentos y departamentos dependen de ellas).
+**Estructura**
+- Administración y taller. En el taller: operarias (costureras, planchadoras,
+  otras), corte, abastos, bodega, despacho y diseño. Propuesta: *departamento*
+  (Administración, Diseño, Corte, Costura, Plancha, Abastos, Bodega, Despacho,
+  editable en Settings) + *cargo* (texto libre). Sin jefes de departamento.
+
+**Pago**
+- Todo por **ACH**. Nadie cobra por producción ni bonos; nadie cambia de frecuencia.
+- **Semanal (taller):** salario **por hora**; semana de **jueves a miércoles**,
+  se paga el **viernes** siguiente. Se pagan las **horas trabajadas** (no hay
+  salario base con descuento por tardanza, como en Ebony).
+- **Quincenal (administración):** **sueldo mensual**, se paga el **15 y el 30**.
+
+**Asistencia**
+- Solo el taller poncha; administración no. Reloj ZKTeco con reconocimiento
+  de **cara**; lo maneja **Lil**. Cada empleado tiene su número; se puede sacar
+  la lista. Ojalá también las fotos.
+- Horario y horas extra: **pendiente**.
+
+**Jubilados**
+- En planilla: reciben prestaciones; se les descuenta Seguro Social y Seguro
+  Educativo. Hay otros por **servicios profesionales**, sin prestaciones.
+
+**Prestaciones y descuentos**
+- ISR: hoy **no se retiene** (por confirmar con Raúl si algún sueldo supera el
+  mínimo exento).
+- Vacaciones **colectivas** en taller: 15 días en junio y 15 en diciembre.
+- Décimo tercer mes: fechas de ley. Sin Fondo de Cesantía.
+  Riesgos Profesionales: **1.26 %**.
+- Ahorro navideño: **voluntario**, monto acordado por persona; se entrega la
+  **primera semana de diciembre**.
+- Financieras: sí. Pensión alimenticia: no.
+- Préstamos/adelantos internos: se dan jueves o viernes, se descuentan **semanalmente**.
+
+**Proceso actual**
+- **Lil** arma la planilla, la aprueba el **Sr. Henry** con su firma. Hoy: horas
+  a mano desde las ponchadas → sistema viejo → comprobante impreso en matriz.
+  Meta: **comprobante por correo** desde la app.
+- Ejemplos de planilla semanal y quincenal: Carlos los pasa.
+
+**Usuarios**: Yolanda, Raúl, Lil; Saba por confirmar.
+
+**Plantilla de Excel**: `docs/Plantilla-Personal-Marggie.xlsx` (sin datos reales).
