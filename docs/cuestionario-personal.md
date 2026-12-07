@@ -93,14 +93,14 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
 ## Respuestas (Carlos, 6 y 7-Dic-26)
 
 **Estructura**
-- Administración y taller. En el taller: operarias (costureras, planchadoras,
-  otras), corte, abastos, bodega, despacho y diseño. Propuesta: *departamento*
-  (Administración, Diseño, Corte, Costura, Plancha, Abastos, Bodega, Despacho,
-  editable en Settings) + *cargo* (texto libre). Sin jefes de departamento.
+- **Área**: Administración o Taller. **Cargo**: siempre de una **lista**
+  (nada de texto libre), cada cargo en su área (costurera, planchadora,
+  patinadora, corte, abastos, bodega, despacho, diseño…). El horario depende
+  del cargo. Sin jefes de departamento.
 
 **Pago**
 - Todo por **ACH**. Nadie cobra por producción ni bonos; nadie cambia de frecuencia.
-- **Semanal (taller):** salario **por hora**; semana de **jueves a miércoles**,
+- **Semanal (taller y diseño):** salario **por hora**; semana de **jueves a miércoles**,
   se paga el **viernes** siguiente. Se pagan las **horas trabajadas** (no hay
   salario base con descuento por tardanza, como en Ebony).
 - **Quincenal (administración):** **sueldo mensual**, se paga el **15 y el 30**.
@@ -116,8 +116,7 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
   Educativo. Hay otros por **servicios profesionales**, sin prestaciones.
 
 **Prestaciones y descuentos**
-- ISR: hoy **no se retiene** (por confirmar con Raúl si algún sueldo supera el
-  mínimo exento).
+- ISR: no aplica; ningún sueldo llega al mínimo gravable (confirmado por Carlos).
 - Vacaciones **colectivas** en taller: 15 días en junio y 15 en diciembre.
 - Décimo tercer mes: fechas de ley. Sin Fondo de Cesantía.
   Riesgos Profesionales: **1.26 %**.
@@ -127,11 +126,12 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
 - Préstamos/adelantos internos: se dan jueves o viernes, se descuentan **semanalmente**.
 
 **Proceso actual**
-- **Lil** arma la planilla, la aprueba el **Sr. Henry** con su firma. Hoy: horas
+- **Lil** arma la planilla, la aprueba el **Sr. Henry** con su firma en papel
+  (él no usa la app: la app imprime la planilla para firmar). Hoy: horas
   a mano desde las ponchadas → sistema viejo → comprobante impreso en matriz.
   Meta: **comprobante por correo** desde la app.
 - Ejemplos de planilla semanal y quincenal: Carlos los pasa.
 
-**Usuarios**: Yolanda, Raúl, Lil; Saba por confirmar.
+**Usuarios**: Yolanda, Raúl, Lil y quizá Saba; Carlos los invita.
 
 **Plantilla de Excel**: `docs/Plantilla-Personal-Marggie.xlsx` (sin datos reales).

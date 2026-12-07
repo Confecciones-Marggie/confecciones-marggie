@@ -90,13 +90,15 @@ quincena; **Marggie paga quincenal y semanal**, según la frecuencia de cada
 empleado. Cada período (quincena o semana) se arma, se revisa y se cierra por
 separado. Préstamos y descuentos en cuotas por período.
 
-- **Semanal (taller):** por **hora trabajada**, semana jueves–miércoles,
+- **Semanal (taller y diseño):** por **hora trabajada**, semana jueves–miércoles,
   se paga el viernes. **Quincenal (administración):** sueldo mensual, se paga
   el 15 y el 30. Todo por ACH.
 - Ahorro navideño voluntario (se entrega la 1.ª semana de diciembre),
   financieras, préstamos internos semanales. Riesgos Profesionales 1.26 %.
   Vacaciones colectivas del taller (junio y diciembre).
-- Lil arma la planilla; la aprueba el Sr. Henry. Comprobante por correo.
+- Lil arma la planilla; la aprueba el Sr. Henry en papel (no usa la app).
+  Comprobante por correo. Sin ISR (no llegan al mínimo).
+- Personal: área (Administración/Taller) + cargo de una lista; el horario va por cargo.
 - Detalle en `docs/cuestionario-personal.md`.
 
 ### 5. Almacén (más adelante)
