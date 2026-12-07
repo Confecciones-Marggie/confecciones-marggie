@@ -97,7 +97,7 @@ separado. Préstamos y descuentos en cuotas por período.
   financieras, préstamos internos semanales. Riesgos Profesionales 1.26 %.
   Vacaciones colectivas del taller (junio y diciembre).
 - Lil arma la planilla; la aprueba el Sr. Henry en papel (no usa la app).
-  Comprobante por correo. Sin ISR (no llegan al mínimo).
+  Comprobante por correo. ISR solo a quien pase el mínimo (casi nadie).
 - Personal: área (Administración/Taller/Tienda) + cargo de una lista; el
   horario va por cargo. «Tienda» es la tienda de venta (le dicen almacén).
 - Por hora: 2 ponchadas/día; se resta el almuerzo del horario; se cuenta desde

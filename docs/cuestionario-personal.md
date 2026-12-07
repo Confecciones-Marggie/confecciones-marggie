@@ -152,7 +152,10 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
   Educativo. Hay otros por **servicios profesionales**, sin prestaciones.
 
 **Prestaciones y descuentos**
-- ISR: no aplica; ningún sueldo llega al mínimo gravable (confirmado por Carlos).
+- ISR: en general no aplica, pero el ejemplo de planilla quincenal muestra
+  **una retención** que cuadra exacto con la ley (sueldo × 26 quincenas −
+  B/. 11,000, al 15 %, entre 26). La app debe calcularlo; se aplica solo a
+  quien pase el mínimo.
 - Vacaciones **colectivas** en taller: 15 días en junio y 15 en diciembre.
 - Décimo tercer mes: fechas de ley. Sin Fondo de Cesantía.
   Riesgos Profesionales: **1.26 %**.
@@ -171,3 +174,17 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
 **Usuarios**: Yolanda, Raúl, Lil y quizá Saba; Carlos los invita.
 
 **Plantilla de Excel**: `docs/Plantilla-Personal-Marggie.xlsx` (sin datos reales).
+
+## Ejemplos de planilla (8-Dic-26, fotos; los datos no se guardan aquí)
+
+- **Quincenal** (Excel): Salario bruto · S.S. 9.75 % · S.E. 1.25 % · Renta ·
+  Anticipo · Descuentos (póliza, financiera) · Ahorro · Banco · Óptica · otro
+  descuento · Total descuentos · Neto. Las cuentas cuadran con la ley.
+- **Semanal** (sistema viejo, impreso): número de empleado · nombre · tarifa
+  por hora · horas regulares e importe · Extra 1, 2 y 3 (vacías) · Ajustes ·
+  Total bruto · S.S. · S.E. · Renta · Ahorro · Descuentos (varias columnas) ·
+  Total descuentos · Neto. Importe = horas × tarifa.
+- Tipos de descuento a manejar: anticipo, póliza, financiera, banco, óptica,
+  ahorro navideño, préstamo interno, otro (lista editable).
+- La frecuencia es por persona: hay gente de taller con sueldo fijo en la
+  planilla quincenal.
