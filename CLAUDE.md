@@ -101,8 +101,10 @@ separado. Préstamos y descuentos en cuotas por período.
 - Personal: área (Administración/Taller/Tienda) + cargo de una lista; el
   horario va por cargo. «Tienda» es la tienda de venta (le dicen almacén).
 - Por hora: 2 ponchadas/día; se resta el almuerzo del horario; se cuenta desde
-  la hora de entrada; tardanza redondeada al cuarto de hora hacia arriba.
-  Horas extra a tarifa normal. Feriados pagados.
+  la hora de entrada (tardanza: cuarto de hora hacia arriba) y hasta la de
+  salida (salida temprana: cuarto de hora hacia abajo). Salida ≥ 30 min tarde
+  → día «por revisar». Horas extra a tarifa normal. Feriados pagados, con
+  calendario anual (a veces se cambian por otro día).
 - **Honorarios:** planilla aparte (semanal), sin CSS ni Seguro Educativo.
 - Detalle en `docs/cuestionario-personal.md`.
 

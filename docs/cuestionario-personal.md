@@ -127,14 +127,23 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
   el horario del cargo (media hora; el sábado del grupo 48 h, nada).
 - **Entrada:** se cuenta desde la hora del horario (llegar antes no suma).
   Tarde: se redondea hacia arriba al cuarto de hora (7:40 → 7:45; 7:50 → 8:00).
+- **Salida:** se redondea hacia abajo al cuarto de hora (3:50 → 3:45). Si
+  poncha después de la hora de salida, se cuenta solo hasta la hora de salida
+  (4:10 → 4:00). Si poncha **30 min o más después** de la salida (4:30 en las
+  operarias), el día queda **por revisar**: Lil le pregunta a la jefa del
+  taller si fueron horas extra autorizadas, de reponer, etc.
 - **Horas extra:** preautorizadas; se ponchan igual y se pagan a **tarifa
   normal**, siempre (también las operarias de 40 h). La app las separa igual
   en el cálculo, por si un día se pagan con recargo.
-- **Feriados:** se pagan. Vacaciones colectivas por hora: **por definir**.
+- **Feriados:** se pagan y no se trabajan. A veces se **cambian**: se trabaja
+  un feriado y se descansa otro día que no es feriado (ej. un lunes de
+  carnaval). La app necesita un calendario anual de días libres pagados.
+- Vacaciones colectivas de quien cobra por hora: **por definir**.
 - **Sueldo fijo vs. por hora:** taller y tienda por hora; administración y
   algunas personas de taller que no marcan, sueldo fijo.
 - **Honorarios:** cuadro aparte, **no se mezcla** con la planilla; se paga
-  semanal; los de taller por hora, los de administración monto fijo. Sin
+  semanal; los de taller por hora (**ponchan** en el reloj), los de
+  administración monto fijo. Sin
   CSS ni Seguro Educativo.
 - Todo el personal tendrá correo (comprobante por correo).
 
