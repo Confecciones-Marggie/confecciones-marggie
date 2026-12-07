@@ -109,7 +109,20 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
 - Solo el taller poncha; administración no. Reloj ZKTeco con reconocimiento
   de **cara**; lo maneja **Lil**. Cada empleado tiene su número; se puede sacar
   la lista. Ojalá también las fotos.
-- Horario y horas extra: **pendiente**.
+- **Horarios** (7-Dic-26; el horario va por cargo, con excepciones por persona):
+  - *Taller 40 h* — operarias (hilo, plancha, patinadoras, costureras):
+    L-V 7:30-12:30 y 1:00-4:00 (media hora de almuerzo).
+  - *Taller 48 h* — mesa de corte, diseño, mecánico de taller, bodega,
+    despacho, mensajero: L-J 7:30-12:30 y 1:00-4:30; V 7:30-12:30 y 1:00-4:00;
+    S 7:30-1:30 sin almuerzo.
+  - *Almacén* (tienda): L-V 9:00-6:00, S 9:00-2:00; media hora de almuerzo por
+    turnos. Marca una sola persona; otra es por honorarios.
+  - *Administración*: L-V 8:00-5:00, S 8:00-2:00; tres personas rotan semana
+    larga (hasta 6:00, sábado libre) y semana corta (hasta 4:30 + sábado).
+    No marca.
+  - Hay personas por **honorarios** (fuera de planilla) y alguna persona de
+    taller que no marca, con horario propio.
+- Horas extra: **pendiente**.
 
 **Jubilados**
 - En planilla: reciben prestaciones; se les descuenta Seguro Social y Seguro
