@@ -184,7 +184,14 @@ El Excel tiene cédulas, salarios y cuentas: nunca va al repositorio.
   por hora · horas regulares e importe · Extra 1, 2 y 3 (vacías) · Ajustes ·
   Total bruto · S.S. · S.E. · Renta · Ahorro · Descuentos (varias columnas) ·
   Total descuentos · Neto. Importe = horas × tarifa.
-- Tipos de descuento a manejar: anticipo, póliza, financiera, banco, óptica,
-  ahorro navideño, préstamo interno, otro (lista editable).
+- Tipos de descuento: ahorro navideño, anticipo, préstamo interno, banco
+  (préstamo personal o hipoteca), financiera, aseguradora (ASEC), óptica,
+  Claudine (crédito en la tienda, sociedad Claudine), mueblería, casa (por
+  aclarar), otro. Lista editable.
+- ISR: a algunos se les retiene cada quincena y a otros una vez al mes; hay
+  que estandarizar (propuesta: en cada pago).
+- El número de empleado del sistema viejo es el mismo del reloj.
 - La frecuencia es por persona: hay gente de taller con sueldo fijo en la
   planilla quincenal.
+
+**Reglas para validar con Lil y Yolanda:** `docs/reglas-planilla.md` (y su `.docx`).
