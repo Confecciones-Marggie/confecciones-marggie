@@ -109,9 +109,9 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 51. La app arma la planilla con todos los descuentos. Lil la revisa.
 52. Se imprime para la firma del Sr. Henry.
 53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. **Pregunta:** necesitamos el formato de ese archivo (la plantilla que da Banco General).
-54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl, con las mismas columnas del reporte de hoy: código, número de Seguro Social, cédula, apellido, nombre, sexo, tipo de cotizante, dependientes, número de empleado, salario del mes, renta retenida, clave de renta, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales.
+54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl, con las mismas columnas del reporte de hoy: código, número de Seguro Social, cédula, apellido, nombre, sexo, tipo de cotizante, dependientes, número de empleado, salario del mes, renta retenida, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales.
 55. Una semana que cae entre dos meses va completa al mes en que se paga. Ejemplo: del jueves 26 de noviembre al miércoles 1 de diciembre se paga el viernes 3 de diciembre, así que cuenta como la primera semana de diciembre.
-56. **Pregunta (Raúl):** ¿ese reporte se digita a mano en la SIPE o se sube un archivo? Si se sube un archivo, necesitamos un ejemplo del archivo.
+56. Pendiente (lo resuelve Carlos con Raúl): si el reporte se digita en la SIPE o se sube un archivo. Si es un archivo, la app lo genera en ese formato.
 57. Muchos aparecen sin número de Seguro Social (999-9999); en ese caso se usa la cédula. Si lo tienen, conviene ponerlo en la ficha.
 
 ## L. Quién usa la app
