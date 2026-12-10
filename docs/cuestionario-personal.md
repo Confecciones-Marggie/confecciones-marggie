@@ -205,3 +205,24 @@ si no tiene) · Cédula · Apellido · Nombre · S (sexo) · TC (tipo de cotizan
 Mensual, semanales y quincenales juntos. Una semana partida va completa al mes
 del día de pago (26-nov a 1-dic → diciembre). Pendiente: si se sube archivo a
 la SIPE o se digita.
+
+## Archivo de pago masivo de Banco General (formato, 10-Dic-26; sin datos)
+
+Excel (.xlsx aunque se guarde como .xls), hoja `TR_ACH`, una fila por persona,
+fila 1 de títulos; todo como texto salvo el monto:
+
+| Col. | Título | Contenido |
+|---|---|---|
+| A | ID BENEFICIARIO | cédula sin guiones (a veces otro ID, ej. pasaporte) |
+| B | NOMBRE BENEFICIARIO | MAYÚSCULAS, sin tildes ni Ñ |
+| C | RUTA BANCO | 71 = Banco General |
+| D | CUENTA BANCO | 13 dígitos, como texto (los guardados como número pierden el 0 inicial) |
+| E | TIPO CUENTA | 04 ahorros · 03 corriente |
+| F | MONTO | 0.00 |
+| G | TIPO TRANS. | C (crédito) |
+| H | ADENDA | `REF*TXT**<texto>\` (hoy «Paga Plamilla») |
+
+Al final una fila con `=SUM(F…)`. Fuera de la vista, unas fórmulas arman el
+nombre `ACH-FILE _<día>-<mes>-<año>.xls`. Ejemplo semanal: 100 pagos, todos a
+Banco General, casi todos de ahorros. La app genera este archivo al cerrar el
+período, y puede **leer uno existente** para cargar cuentas e ID en las fichas.

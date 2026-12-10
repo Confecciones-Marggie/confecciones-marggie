@@ -108,7 +108,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 50. La app calcula las horas y muestra los días «por revisar». Lil los resuelve.
 51. La app arma la planilla con todos los descuentos. Lil la revisa.
 52. Se imprime para la firma del Sr. Henry.
-53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. **Pregunta:** necesitamos el formato de ese archivo (la plantilla que da Banco General).
+53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. Es el mismo Excel que usan hoy (hoja TR_ACH: ID, nombre, ruta 71, cuenta, tipo de cuenta, monto, C y la adenda). La cuenta siempre va con sus 13 dígitos, sin perder el cero del inicio. **Pregunta:** ¿lo suben tal cual a la Banca en Línea? ¿Cambian algo antes (por ejemplo, el texto «Paga Planilla»)?
 54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl, con las mismas columnas del reporte de hoy: código, número de Seguro Social, cédula, apellido, nombre, sexo, tipo de cotizante, dependientes, número de empleado, salario del mes, renta retenida, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales.
 55. Una semana que cae entre dos meses va completa al mes en que se paga. Ejemplo: del jueves 26 de noviembre al miércoles 1 de diciembre se paga el viernes 3 de diciembre, así que cuenta como la primera semana de diciembre.
 56. Pendiente (lo resuelve Carlos con Raúl): si el reporte se digita en la SIPE o se sube un archivo. Si es un archivo, la app lo genera en ese formato.
