@@ -112,7 +112,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl, con las mismas columnas del reporte de hoy: código, número de Seguro Social, cédula, apellido, nombre, sexo, tipo de cotizante, dependientes, número de empleado, salario del mes, renta retenida, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales.
 55. Una semana que cae entre dos meses va completa al mes en que se paga. Ejemplo: del jueves 26 de noviembre al miércoles 1 de diciembre se paga el viernes 3 de diciembre, así que cuenta como la primera semana de diciembre.
 56. Pendiente (lo resuelve Carlos con Raúl): si el reporte se digita en la SIPE o se sube un archivo. Si es un archivo, la app lo genera en ese formato.
-57. Muchos aparecen sin número de Seguro Social (999-9999); en ese caso se usa la cédula. Si lo tienen, conviene ponerlo en la ficha.
+57. El número de Seguro Social no se pide: en el reporte va 999-9999 y la persona se identifica por la cédula, como hoy con la mayoría.
 
 ## L. Quién usa la app
 
