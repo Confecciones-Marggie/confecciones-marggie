@@ -1,9 +1,12 @@
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth/dal";
+import { requireProfile } from "@/lib/auth/dal";
+import { hasModule, homePathFor } from "@/lib/auth/modules";
 
-// Settings no tiene pantalla propia: lleva a su primer ítem. Hoy el único es
-// Usuarios (solo admin); `requireAdmin()` rebota a los demás a su módulo.
+// Settings no tiene pantalla propia: lleva a su primer ítem que la persona
+// pueda abrir — Usuarios (solo admin) o Cargos (Personal).
 export default async function SettingsPage() {
-  await requireAdmin();
-  redirect("/settings/usuarios");
+  const profile = await requireProfile();
+  if (profile.role === "admin") redirect("/settings/usuarios");
+  if (hasModule(profile, "personal")) redirect("/settings/cargos");
+  redirect(homePathFor());
 }

@@ -1,4 +1,4 @@
-import { Home, Settings, UserCog, type LucideIcon } from "lucide-react";
+import { BriefcaseBusiness, Contact, Home, Settings, UserCog, type LucideIcon } from "lucide-react";
 import { t, strings } from "@/lib/i18n";
 import { hasAnyModule, hasModules, type AccessSubject, type AppModule } from "@/lib/auth/modules";
 
@@ -52,7 +52,7 @@ export const RAIL_ITEMS: NavItem[] = [
  * sus fases — ver PLAN.md.
  */
 export interface NavPanel {
-  key: "settings";
+  key: "settings" | "personal";
   icon: LucideIcon;
   title: (typeof strings.nav)[keyof typeof strings.nav];
   items: NavItem[];
@@ -73,11 +73,20 @@ export const SETTINGS_PANEL: NavPanel = {
   title: strings.nav.settings,
   items: [
     { href: "/settings/usuarios", icon: UserCog, label: strings.nav.usuarios, adminOnly: true },
+    { href: "/settings/cargos", icon: BriefcaseBusiness, label: strings.nav.cargos, modules: ["personal"] },
   ],
 };
 
 /** Paneles de trabajo (en el rail, debajo de los módulos). Settings va aparte, al pie. */
-export const WORK_PANELS: NavPanel[] = [];
+// Personal — la lista del personal y su ficha (/personal/[id]). Asistencia y Planilla llegan como ítems de este panel.
+export const PERSONAL_PANEL: NavPanel = {
+  key: "personal",
+  icon: Contact,
+  title: strings.nav.personal,
+  items: [{ href: "/personal", icon: Contact, label: strings.nav.personal, modules: ["personal"] }],
+};
+
+export const WORK_PANELS: NavPanel[] = [PERSONAL_PANEL];
 
 export const NAV_PANELS: NavPanel[] = [...WORK_PANELS, SETTINGS_PANEL];
 
@@ -114,7 +123,7 @@ export const MOBILE_TABS = 4;
  * la lista va al final, en el orden en que llegó.
  */
 export function orderNavigation<T extends { key: string }>(entries: T[]): T[] {
-  const order = ["/inicio"];
+  const order = ["/inicio", "personal"];
   const rank = (key: string) => {
     if (key === "settings") return Number.MAX_SAFE_INTEGER;
     const index = order.indexOf(key);

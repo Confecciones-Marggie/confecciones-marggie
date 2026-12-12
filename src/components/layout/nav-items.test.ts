@@ -13,7 +13,8 @@ describe("menú por permisos", () => {
   });
 
   it("Settings → Usuarios es solo del admin", () => {
-    expect(panelHome(visible(SETTINGS_PANEL, "usuario", ["personal", "planilla"]), null)).toBeUndefined();
+    expect(visible(SETTINGS_PANEL, "usuario", ["personal", "planilla"]).items.map((i) => i.href)).not.toContain("/settings/usuarios");
+    expect(panelHome(visible(SETTINGS_PANEL, "usuario", []), null)).toBeUndefined();
     expect(panelHome(visible(SETTINGS_PANEL, "admin", []), null)?.href).toBe("/settings/usuarios");
   });
 });
@@ -30,5 +31,19 @@ describe("prioridad de navegación", () => {
   it("Inicio primero, Settings al final; lo desconocido antes de Settings", () => {
     const entries = [{ key: "settings" }, { key: "otro" }, { key: "/inicio" }];
     expect(orderNavigation(entries).map((e) => e.key)).toEqual(["/inicio", "otro", "settings"]);
+  });
+});
+
+describe("Personal", () => {
+  it("el panel y Settings → Cargos se ven con el módulo Personal", async () => {
+    const { PERSONAL_PANEL } = await import("./nav-items");
+    expect(panelHome(visible(PERSONAL_PANEL, "usuario", []), null)).toBeUndefined();
+    expect(panelHome(visible(PERSONAL_PANEL, "usuario", ["personal"]), null)?.href).toBe("/personal");
+    expect(panelHome(visible(SETTINGS_PANEL, "usuario", ["personal"]), null)?.href).toBe("/settings/cargos");
+  });
+
+  it("la ficha de una persona cuenta como Personal", () => {
+    expect(breadcrumbFor("/personal/abc", "es")).toEqual(["Personal"]);
+    expect(breadcrumbFor("/settings/cargos", "es")).toEqual(["Settings", "Cargos"]);
   });
 });

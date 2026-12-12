@@ -22,15 +22,20 @@
 - [x] Dominio `admin.cmarggie.com` en Vercel.
 - [x] Registro CNAME `admin` en GoDaddy (SETUP.md §5).
 
-## Fase 2 — Personal
+## Fase 2 — Personal (en curso)
 
-- Tabla de empleados (sin enlazar a `profiles`: un empleado no es usuario de
-  la app), con `pay_frequency` `quincenal | semanal`, número en el reloj,
-  datos personales, emergencia, banco (este último visible solo con
-  `planilla`).
-- Lista con búsqueda y filtros (activos/inactivos, frecuencia, área), ficha,
-  alta y edición, documentos.
-- Partir del módulo Personal de Ebony, sin contratistas ni Jotform.
+Hecho (migración `20261212120000_personal.sql`):
+- `cargos` (lista editable en Settings → Cargos, con área y horario por
+  defecto), `empleados` (datos personales, contacto, emergencia, número del
+  reloj, cargo, horario, vínculo, frecuencia, jubilado, contrato, activo /
+  salida) y `empleado_pago` (forma de pago, tarifa o sueldo en centavos,
+  banco y cuenta del ACH; RLS solo `planilla`).
+- Lista con búsqueda (nombre, cédula, número) y filtros (área, frecuencia,
+  inactivos); ficha; alta y edición; diálogo de Pago para Planilla.
+
+Falta:
+- Importar la hoja que completa Yolanda (personal, cuentas y descuentos).
+- Documentos de la persona.
 
 ## Fase 3 — Asistencia
 

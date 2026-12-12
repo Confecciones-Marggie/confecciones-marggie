@@ -1,5 +1,8 @@
 import {
+  BriefcaseBusiness,
   CalendarDays,
+  Clock,
+  Contact,
   Hash,
   IdCard,
   Landmark,
@@ -29,6 +32,12 @@ export const ICON = {
   /** Persona que se encarga de algo (responsable, quien recibe…). */
   owner: User,
   people: Users,
+  /** Personal (el módulo y la ficha de una persona). */
+  staff: Contact,
+  /** Cargo de una persona. */
+  cargo: BriefcaseBusiness,
+  /** Horario de trabajo. */
+  schedule: Clock,
   /** Filtro «Todos». */
   all: List,
   /** Agrupar o clasificar por categoría. */

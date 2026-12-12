@@ -57,6 +57,181 @@ export type Database = {
         }
         Relationships: []
       }
+      cargos: {
+        Row: {
+          activo: boolean
+          area: string
+          created_at: string
+          horario: string
+          id: string
+          nombre: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          activo?: boolean
+          area: string
+          created_at?: string
+          horario: string
+          id?: string
+          nombre: string
+          updated_at?: string
+        }
+        Update: {
+          activo?: boolean
+          area?: string
+          created_at?: string
+          horario?: string
+          id?: string
+          nombre?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      empleado_pago: {
+        Row: {
+          banco: string | null
+          created_at: string
+          empleado_id: string
+          forma_pago: string
+          id_beneficiario: string | null
+          numero_cuenta: string | null
+          sueldo_mensual_cents: number | null
+          tarifa_hora_cents: number | null
+          tipo_cuenta: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          banco?: string | null
+          created_at?: string
+          empleado_id: string
+          forma_pago: string
+          id_beneficiario?: string | null
+          numero_cuenta?: string | null
+          sueldo_mensual_cents?: number | null
+          tarifa_hora_cents?: number | null
+          tipo_cuenta?: string | null
+          updated_at?: string
+        }
+        Update: {
+          banco?: string | null
+          created_at?: string
+          empleado_id?: string
+          forma_pago?: string
+          id_beneficiario?: string | null
+          numero_cuenta?: string | null
+          sueldo_mensual_cents?: number | null
+          tarifa_hora_cents?: number | null
+          tipo_cuenta?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empleado_pago_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: true
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      empleados: {
+        Row: {
+          activo: boolean
+          apellido: string
+          cargo_id: string
+          cedula: string
+          correo: string | null
+          created_at: string
+          created_by: string | null
+          direccion: string | null
+          emergencia_nombre: string | null
+          emergencia_parentesco: string | null
+          emergencia_telefono: string | null
+          fecha_ingreso: string
+          fecha_nacimiento: string | null
+          fecha_salida: string | null
+          frecuencia: string
+          horario: string
+          id: string
+          jubilado: boolean
+          nombre: string
+          notas: string | null
+          numero: number | null
+          sexo: string | null
+          telefono: string | null
+          tipo_contrato: string | null
+          updated_at: string
+          vinculo: string
+        }
+        ComputedFields: never
+        Insert: {
+          activo?: boolean
+          apellido: string
+          cargo_id: string
+          cedula: string
+          correo?: string | null
+          created_at?: string
+          created_by?: string | null
+          direccion?: string | null
+          emergencia_nombre?: string | null
+          emergencia_parentesco?: string | null
+          emergencia_telefono?: string | null
+          fecha_ingreso: string
+          fecha_nacimiento?: string | null
+          fecha_salida?: string | null
+          frecuencia: string
+          horario: string
+          id?: string
+          jubilado?: boolean
+          nombre: string
+          notas?: string | null
+          numero?: number | null
+          sexo?: string | null
+          telefono?: string | null
+          tipo_contrato?: string | null
+          updated_at?: string
+          vinculo?: string
+        }
+        Update: {
+          activo?: boolean
+          apellido?: string
+          cargo_id?: string
+          cedula?: string
+          correo?: string | null
+          created_at?: string
+          created_by?: string | null
+          direccion?: string | null
+          emergencia_nombre?: string | null
+          emergencia_parentesco?: string | null
+          emergencia_telefono?: string | null
+          fecha_ingreso?: string
+          fecha_nacimiento?: string | null
+          fecha_salida?: string | null
+          frecuencia?: string
+          horario?: string
+          id?: string
+          jubilado?: boolean
+          nombre?: string
+          notas?: string | null
+          numero?: number | null
+          sexo?: string | null
+          telefono?: string | null
+          tipo_contrato?: string | null
+          updated_at?: string
+          vinculo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empleados_cargo_id_fkey"
+            columns: ["cargo_id"]
+            isOneToOne: false
+            referencedRelation: "cargos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null

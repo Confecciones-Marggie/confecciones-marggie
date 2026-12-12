@@ -15,8 +15,8 @@ type Stage = "ready" | "next" | "later";
 /** Las fases en el orden acordado (ver PLAN.md). Se actualiza al terminar cada una. */
 const PHASES: { key: keyof typeof strings.inicio; icon: LucideIcon; stage: Stage }[] = [
   { key: "phase_fundacion", icon: KeyRound, stage: "ready" },
-  { key: "phase_personal", icon: Contact, stage: "next" },
-  { key: "phase_asistencia", icon: CalendarCheck, stage: "later" },
+  { key: "phase_personal", icon: Contact, stage: "ready" },
+  { key: "phase_asistencia", icon: CalendarCheck, stage: "next" },
   { key: "phase_planilla", icon: Wallet, stage: "later" },
   { key: "phase_almacen", icon: Warehouse, stage: "later" },
 ];
