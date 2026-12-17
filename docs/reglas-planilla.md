@@ -28,16 +28,16 @@ paga así…»). Donde dice **Pregunta**, necesitamos su respuesta.
 |---|---|---|---|---|
 | Taller 40 h | Operaria, Manual, Plancha, Patinadora, Etiqueta, Abastos | L-V 7:30 a 4:00 | 12:30 a 1:00 | 40 |
 | Taller 48 h | Telas, Mesa de corte, Ayudante de corte, Cortador, Trazo, Diseño, Despacho, Mensajero, Mecánico | L-J 7:30 a 4:30 · V 7:30 a 4:00 · S 7:30 a 1:30 | 12:30 a 1:00 (sábado sin almuerzo) | 48 |
-| Tienda | Vendedora | L-V 8:30 a 6:00 · S 8:30 a 2:00 | media hora, por turnos | 50.5 |
-| Administración | Administración, Contador, Gerencia | L-V 8:00 a 5:00 · S 8:00 a 2:00 (con rotación) | — | no marca |
+| Tienda | Vendedora | L-V 8:30 a 6:00 · S 8:30 a 2:00 | 1 hora, por turnos (sábado sin almuerzo) | 48 |
+| Administración | Administración, Contador, Gerencia | L-V 8:00 a 5:00 · S 8:00 a 2:00 (con rotación) | sábado sin almuerzo | no marca |
 
-12. **Pregunta:** en la Tienda, ¿el sábado almuerzan? Si no, son 50.5 horas a la semana: ¿es así?
+12. Los sábados nadie almuerza. La Tienda suma 48 horas a la semana: de lunes a viernes 8.5 horas (con 1 hora de almuerzo) y el sábado 5.5.
 13. Si una persona tiene un horario distinto al de su cargo, se le pone su propio horario en la ficha.
 14. Administración no poncha. Taller y Tienda sí, incluidas las personas de honorarios del taller.
 
 ## C. Cómo se cuentan las horas (quien cobra por hora)
 
-15. Se poncha 2 veces al día: entrada y salida. La app resta sola la media hora de almuerzo del horario. El sábado del horario de 48 h no se resta nada.
+15. Se poncha 2 veces al día: entrada y salida. La app resta sola el almuerzo que dice el horario (media hora en el taller, 1 hora en la Tienda). El sábado no se resta nada.
 16. **Entrada:** se cuenta desde la hora de entrada del horario. Llegar antes no suma.
 17. **Llegada tarde:** se redondea hacia arriba al cuarto de hora: 7:40 cuenta como 7:45; 7:50 como 8:00.
 18. No hay minutos de tolerancia: un minuto tarde ya cuenta. 7:31 cuenta como 7:45.
@@ -65,14 +65,14 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 ## E. Períodos de pago
 
 27. **Semana:** de jueves a miércoles; se paga el viernes siguiente.
-28. **Quincena:** del 1 al 15 se paga el 15; del 16 al fin de mes se paga el 30. **Pregunta:** en febrero, ¿se paga el 28? Si el 15 o el 30 cae en fin de semana o feriado, ¿se paga el día hábil anterior?
+28. **Quincena:** del 1 al 15 se paga el 15; del 16 al fin de mes se paga el 30 (en febrero, el 28). Si el día de pago cae en sábado o domingo, se paga el día hábil anterior.
 29. Cada semana y cada quincena se arma, se revisa y se cierra por separado. Ya cerrada no se cambia; si hubo un error, se corrige en la siguiente con un ajuste.
 30. **Honorarios:** cuadro aparte, semanal, sin descuentos de ley. Los del taller, por hora según el reloj; los de administración, monto fijo. Se les pueden hacer los mismos descuentos (anticipos, préstamos, etc.), pero no los de ley.
 
 ## F. Cálculo del pago
 
 31. **Por hora:** bruto = horas pagadas × tarifa (más ajustes, si hay).
-32. **Sueldo fijo:** bruto de la quincena = sueldo mensual ÷ 2. Si faltó sin justificación, se le puede descontar el día. **Pregunta:** ¿cómo calculan hoy lo que vale un día? Propuesta: sueldo mensual ÷ 30.
+32. **Sueldo fijo:** bruto de la quincena = sueldo mensual ÷ 2. Si faltó sin justificación, se le puede descontar el día: un día vale sueldo mensual ÷ 30.
 33. **Neto** = bruto − descuentos de ley − otros descuentos.
 
 ## G. Descuentos de ley (solo planilla, no honorarios)
@@ -80,16 +80,26 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 34. **Seguro Social:** 9.75 % del bruto.
 35. **Seguro Educativo:** 1.25 % del bruto.
 36. **Impuesto sobre la renta:** solo a quien pasa de B/. 11,000 al año. Se proyecta el año y se reparte entre los pagos. Ejemplo con un sueldo de 600 por quincena: 600 × 26 = 15,600; menos 11,000 = 4,600; por 15 % = 690 al año; entre 26 = **26.54 por quincena**.
-37. Hoy a algunos se les descuenta la renta cada quincena y a otros una sola vez al mes. Propuesta: repartirla en **cada pago de la persona**: a quien cobra quincenal, en cada quincena (como el ejemplo); a quien cobra semanal, en cada semana. Así el descuento es más pequeño y parejo, igual que el Seguro Social. **Pregunta:** ¿de acuerdo, o prefieren una vez al mes?
+37. La renta se reparte en **cada pago de la persona**: a quien cobra quincenal, en cada quincena (como el ejemplo); a quien cobra semanal, en cada semana. Así el descuento es más pequeño y parejo, igual que el Seguro Social. (Hoy a algunos se les descuenta cada quincena y a otros una vez al mes: eso se unifica.)
 38. La empresa aporta además (no se le descuenta al empleado; sale en el reporte para la SIPE): Seguro Social 12.25 %, Seguro Educativo 1.50 % y Riesgos Profesionales 1.26 %.
 
 ## H. Otros descuentos
 
-39. **Tipos:** Ahorro navideño, Anticipo, Préstamo interno, Banco (préstamo personal o hipoteca), Financiera, Aseguradora (ASEC), Óptica, Claudine (crédito en la tienda), Mueblería, Casa y Otro. La lista se puede editar. **Pregunta:** ¿qué es «Casa»? ¿«Mueb» es mueblería? ¿Falta alguno?
+39. **Tipos:** pocos y agrupados por quién cobra, en este orden de prioridad (ver regla 43):
+
+| # | Tipo | Qué entra |
+|---|---|---|
+| 1 | Interno | Anticipo, préstamo interno y Claudine (crédito en la tienda; en el sistema viejo salía como «Casa») |
+| 2 | Préstamo hipotecario | Hipoteca con un banco |
+| 3 | Préstamo personal | Préstamo personal con un banco |
+| 4 | Financiera | Toda financiera de descuento directo, incluidas las de mueblería (Financomer, El Sol, Panacredit…) |
+
+Cada descuento dice además a quién se le paga (el banco, la financiera…). «Casa» y «Mueblería» dejan de existir como tipos. El ahorro navideño no es una deuda: va aparte (regla 42). **Pregunta:** ¿dónde van la aseguradora (ASEC) y la óptica: como Financiera, como Interno o en un tipo «Otro» al final? Si una persona tiene dos financieras y no alcanza para las dos, ¿cuál va primero: la más antigua?
+
 40. Cada descuento se registra una sola vez: persona, tipo, a quién se le paga (banco, financiera…), monto por pago y, si aplica, el saldo total. La app lo descuenta sola en cada semana o quincena hasta que el saldo llega a cero.
 41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente.
 42. **Ahorro navideño:** voluntario, cada persona con su monto. La app lleva lo acumulado y se entrega la primera semana de diciembre.
-43. **Pregunta:** si en un pago el neto no alcanza para todos los descuentos, ¿qué se descuenta primero y qué se pasa al siguiente pago?
+43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego el préstamo hipotecario, luego el personal y por último las financieras. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea.
 
 ## I. Décimo tercer mes
 
@@ -99,8 +109,8 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 ## J. Vacaciones
 
 46. **Taller:** vacaciones colectivas, 15 días en junio y 15 en diciembre.
-47. **Pregunta:** ¿cómo se le pagan a quien cobra por hora? Propuesta (la regla de la ley): 30 días de vacaciones = lo ganado en los últimos 11 meses ÷ 11; 15 días = la mitad. A quien tiene menos tiempo, en proporción.
-48. **Pregunta:** administración, ¿cómo toma y controla sus vacaciones hoy?
+47. A quien cobra por hora (la regla de la ley): 30 días de vacaciones = lo ganado en los últimos 11 meses ÷ 11; 15 días = la mitad. A quien tiene menos tiempo, en proporción.
+48. **Administración:** toma sus vacaciones cuando las necesita, coordinando la fecha. En la app se anotan los días que salió y la app lleva cuántos le quedan.
 
 ## K. El proceso de cada semana o quincena
 
@@ -108,11 +118,11 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 50. La app calcula las horas y muestra los días «por revisar». Lil los resuelve.
 51. La app arma la planilla con todos los descuentos. Lil la revisa.
 52. Se imprime para la firma del Sr. Henry.
-53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. Es el mismo Excel que usan hoy (hoja TR_ACH: ID, nombre, ruta 71, cuenta, tipo de cuenta, monto, C y la adenda). La cuenta siempre va con sus 13 dígitos, sin perder el cero del inicio. **Pregunta:** ¿lo suben tal cual a la Banca en Línea? ¿Cambian algo antes (por ejemplo, el texto «Paga Planilla»)?
-54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl, con las mismas columnas del reporte de hoy: código, número de Seguro Social, cédula, apellido, nombre, sexo, tipo de cotizante, dependientes, número de empleado, salario del mes, renta retenida, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales.
+53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. Es el mismo Excel que usan hoy (hoja TR_ACH: ID, nombre, ruta 71, cuenta, tipo de cuenta, monto, C y la adenda). La cuenta siempre va con sus 13 dígitos, sin perder el cero del inicio. Se sube tal cual a la Banca en Línea, sin cambios.
+54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl: cédula, apellido, nombre, sexo, número de empleado, salario del mes, renta retenida, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales. No se piden ni se guardan el número de Seguro Social, los dependientes ni el tipo de cotizante.
 55. Una semana que cae entre dos meses va completa al mes en que se paga. Ejemplo: del jueves 26 de noviembre al miércoles 1 de diciembre se paga el viernes 3 de diciembre, así que cuenta como la primera semana de diciembre.
 56. Pendiente (lo resuelve Carlos con Raúl): si el reporte se digita en la SIPE o se sube un archivo. Si es un archivo, la app lo genera en ese formato.
-57. El número de Seguro Social no se pide: en el reporte va 999-9999 y la persona se identifica por la cédula, como hoy con la mayoría.
+57. Si el formato de la SIPE exige esas columnas, la app las llena sola igual para todos, como hoy: Seguro Social 999-9999 (la persona se identifica por la cédula) y tipo de cotizante 03.
 
 ## L. Quién usa la app
 
