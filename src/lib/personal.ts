@@ -13,7 +13,7 @@ export type Horario = (typeof HORARIOS)[number];
 export const VINCULOS = ["planilla", "honorarios"] as const;
 export type Vinculo = (typeof VINCULOS)[number];
 
-export const FRECUENCIAS = ["semanal", "quincenal"] as const;
+export const FRECUENCIAS = ["semanal", "quincenal", "mensual"] as const;
 export type Frecuencia = (typeof FRECUENCIAS)[number];
 
 export const TIPOS_CONTRATO = ["indefinido", "definido", "por_obra"] as const;
