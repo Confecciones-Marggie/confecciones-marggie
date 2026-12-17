@@ -49,7 +49,7 @@ export function PagoDialog({
   React.useEffect(() => {
     if (!open) return;
     setForm({
-      formaPago: pago?.formaPago ?? (empleado.frecuencia === "quincenal" ? "fijo" : "hora"),
+      formaPago: pago?.formaPago ?? (empleado.frecuencia === "semanal" ? "hora" : "fijo"),
       tarifaHora: centsToInput(pago?.tarifaHoraCents),
       sueldoMensual: centsToInput(pago?.sueldoMensualCents),
       banco: pago?.banco ?? "",

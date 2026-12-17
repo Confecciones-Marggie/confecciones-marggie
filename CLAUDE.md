@@ -65,8 +65,8 @@ oscuro, ES/EN, piezas de interfaz. Sin módulos de negocio.
 
 ### 2. Personal
 La lista de empleados y su ficha: datos personales, cédula, contacto, contacto
-de emergencia, puesto/área, fecha de ingreso, **frecuencia de pago (quincenal
-o semanal)**, estado (activo/inactivo), documentos. Base: el módulo Personal de
+de emergencia, puesto/área, fecha de ingreso, **frecuencia de pago (semanal,
+quincenal o mensual)**, estado (activo/inactivo), documentos. Base: el módulo Personal de
 Ebony, sin contratistas ni el registro por Jotform.
 
 ### 3. Asistencia
