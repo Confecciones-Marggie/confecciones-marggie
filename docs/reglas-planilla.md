@@ -118,6 +118,8 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 47. A quien cobra por hora (la regla de la ley): 30 días de vacaciones = lo ganado en los últimos 11 meses ÷ 11; 15 días = la mitad. A quien tiene menos tiempo, en proporción.
 48. **Administración:** toma sus vacaciones cuando las necesita, coordinando la fecha. En la app se anotan los días que salió y la app lleva cuántos le quedan.
 
+**Arranque:** la planilla empieza en la app el 1 de enero de 2027. Para el décimo, las vacaciones, la prima de antigüedad y la indemnización, se carga una vez lo que cada persona ya traía: lo ganado del 16 al 31 de diciembre de 2026, los días de vacaciones pendientes al 31 de diciembre y lo ganado por mes desde enero de 2022 (hojas «Prestaciones» y «Ganado por mes» del Google Sheet).
+
 ## K. El proceso de cada semana o quincena
 
 49. Lil sube a la app el archivo de ponchadas del reloj.
