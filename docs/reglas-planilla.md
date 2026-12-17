@@ -1,6 +1,6 @@
 # Cómo va a funcionar Personal, Asistencia y Planilla en Marggie
 
-Para revisar: **Lil y Yolanda**. Versión del 8 de diciembre de 2026 (con respuestas de Carlos).
+Para revisar: **Lil y Yolanda**. Versión del 17 de diciembre de 2026 (con respuestas de Carlos).
 
 Esto resume lo que entendimos de cómo trabajan hoy y cómo lo va a hacer la
 app. Cada regla tiene un número. Si algo está mal, falta o se llama distinto,
@@ -9,10 +9,10 @@ paga así…»). Donde dice **Pregunta**, necesitamos su respuesta.
 
 ## A. El personal
 
-1. Cada persona tiene una ficha: nombre, cédula, Seguro Social, fecha de nacimiento, teléfono, correo, dirección, contacto de emergencia, fecha de ingreso, banco y número de cuenta (para el ACH).
+1. Cada persona tiene una ficha: nombre, cédula, fecha de nacimiento, sexo, teléfono, correo, dirección, contacto de emergencia, fecha de ingreso, tipo de contrato (indefinido, definido o por obra), banco y número de cuenta (para el ACH).
 2. **Número de empleado:** el mismo del reloj (1001, 1002…). Con él se enlazan las ponchadas.
 3. **Área:** Administración, Taller o Tienda («Tienda» es la tienda de venta, la que ustedes llaman almacén).
-4. **Cargo:** se escoge de una lista; nunca se escribe a mano. Cada cargo pertenece a un área y tiene su horario. La lista la manejan ustedes en la app.
+4. **Cargo:** se escoge de una lista; nunca se escribe a mano. Cada cargo pertenece a un área y tiene su horario. El área de la persona sale de su cargo. La lista la manejan ustedes en la app.
 5. **Vínculo:** Planilla (con prestaciones y descuentos de ley) u Honorarios (cuadro aparte, sin descuentos de ley).
 6. **Forma de pago:** por hora (con su tarifa por hora) o sueldo fijo (con su sueldo mensual).
 7. **Frecuencia:** semanal o quincenal. Va por persona: normalmente taller, diseño y tienda cobran semanal y administración quincenal, pero puede haber excepciones (alguien de taller con sueldo fijo en la quincenal).
@@ -26,10 +26,10 @@ paga así…»). Donde dice **Pregunta**, necesitamos su respuesta.
 
 | Horario | Cargos | Días y horas | Almuerzo | Horas a la semana |
 |---|---|---|---|---|
-| Taller 40 h | Operarias: hilo, plancha, patinadoras, costureras | L-V 7:30 a 4:00 | 12:30 a 1:00 | 40 |
-| Taller 48 h | Mesa de corte, diseño, mecánico de taller, bodega, despacho, mensajero | L-J 7:30 a 4:30 · V 7:30 a 4:00 · S 7:30 a 1:30 | 12:30 a 1:00 (sábado sin almuerzo) | 48 |
+| Taller 40 h | Operaria, Manual, Plancha, Patinadora, Etiqueta, Abastos | L-V 7:30 a 4:00 | 12:30 a 1:00 | 40 |
+| Taller 48 h | Telas, Mesa de corte, Ayudante de corte, Cortador, Trazo, Diseño, Despacho, Mensajero, Mecánico | L-J 7:30 a 4:30 · V 7:30 a 4:00 · S 7:30 a 1:30 | 12:30 a 1:00 (sábado sin almuerzo) | 48 |
 | Tienda | Vendedora | L-V 8:30 a 6:00 · S 8:30 a 2:00 | media hora, por turnos | 50.5 |
-| Administración | Administración | L-V 8:00 a 5:00 · S 8:00 a 2:00 (con rotación) | — | no marca |
+| Administración | Administración, Contador, Gerencia | L-V 8:00 a 5:00 · S 8:00 a 2:00 (con rotación) | — | no marca |
 
 12. **Pregunta:** en la Tienda, ¿el sábado almuerzan? Si no, son 50.5 horas a la semana: ¿es así?
 13. Si una persona tiene un horario distinto al de su cargo, se le pone su propio horario en la ficha.
