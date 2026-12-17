@@ -15,7 +15,7 @@ paga así…»). Donde dice **Pregunta**, necesitamos su respuesta.
 4. **Cargo:** se escoge de una lista; nunca se escribe a mano. Cada cargo pertenece a un área y tiene su horario. El área de la persona sale de su cargo. La lista la manejan ustedes en la app.
 5. **Vínculo:** Planilla (con prestaciones y descuentos de ley) u Honorarios (cuadro aparte, sin descuentos de ley).
 6. **Forma de pago:** por hora (con su tarifa por hora) o sueldo fijo (con su sueldo mensual).
-7. **Frecuencia:** semanal o quincenal. Va por persona: normalmente taller, diseño y tienda cobran semanal y administración quincenal, pero puede haber excepciones (alguien de taller con sueldo fijo en la quincenal).
+7. **Frecuencia:** semanal, quincenal o mensual. Quien cobra mensual se le paga el 30 (en febrero el 28; si cae en fin de semana o feriado, el día hábil anterior). Va por persona: normalmente taller, diseño y tienda cobran semanal y administración quincenal, pero puede haber excepciones (alguien de taller con sueldo fijo en la quincenal).
 8. **Jubilado o pensionado:** sí o no. Si está en planilla, se le descuenta igual Seguro Social y Seguro Educativo.
 9. **Estado:** activo o inactivo (con fecha de salida). A nadie se le borra.
 10. Todo el personal tendrá correo: ahí le llega su comprobante de pago.
@@ -90,18 +90,20 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 | # | Tipo | Qué entra |
 |---|---|---|
 | 1 | Interno | Anticipo y préstamo interno |
-| 2 | Claudine | Crédito en la tienda Claudine (en el sistema viejo salía como «Casa»); va aparte por costumbre |
+| 2 | Claudin | Crédito en la tienda Claudin (en el sistema viejo salía como «Casa»); va aparte por costumbre |
 | 3 | Préstamo hipotecario | Hipoteca con un banco |
 | 4 | Préstamo personal | Préstamo personal con un banco |
 | 5 | Financiera | Toda financiera de descuento directo, incluidas las de mueblería (Financomer, El Sol, Panacredit…) |
 | 6 | Aseguradora | Descuento directo a una aseguradora (ASSA…) |
+| 7 | Otro | Lo que no cabe en los demás (IFARHU, Claro…) |
 
 Cada descuento dice además a quién se le paga (el banco, la financiera…). «Casa» y «Mueblería» dejan de existir como tipos. El ahorro navideño no es una deuda: va aparte (regla 42). La óptica ya no se usa.
 
 40. Cada descuento se registra una sola vez: persona, tipo, a quién se le paga (banco, financiera…), monto por pago y, si aplica, el saldo total. La app lo descuenta sola en cada semana o quincena hasta que el saldo llega a cero.
 41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente.
+   **Quinta semana del mes:** en los meses con cinco pagos semanales, en la quinta semana solo se descuentan anticipos y ahorro navideño; los demás descuentos no.
 42. **Ahorro navideño:** voluntario, cada persona con su monto. La app lleva lo acumulado y se entrega la primera semana de diciembre.
-43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego Claudine, luego el préstamo hipotecario, luego el personal, luego las financieras (entre dos financieras, primero la más antigua) y por último la aseguradora. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea.
+43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego Claudin, luego el préstamo hipotecario, luego el personal, luego las financieras (entre dos financieras, primero la más antigua), luego la aseguradora y por último Otro. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea.
 
 ## I. Décimo tercer mes
 
