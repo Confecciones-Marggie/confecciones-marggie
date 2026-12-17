@@ -65,7 +65,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 ## E. Períodos de pago
 
 27. **Semana:** de jueves a miércoles; se paga el viernes siguiente.
-28. **Quincena:** del 1 al 15 se paga el 15; del 16 al fin de mes se paga el 30 (en febrero, el 28). Si el día de pago cae en sábado o domingo, se paga el día hábil anterior.
+28. **Quincena:** del 1 al 15 se paga el 15; del 16 al fin de mes se paga el 30 (en febrero, el 28). Si el día de pago cae en sábado, domingo o feriado, se paga el día hábil anterior.
 29. Cada semana y cada quincena se arma, se revisa y se cierra por separado. Ya cerrada no se cambia; si hubo un error, se corrige en la siguiente con un ajuste.
 30. **Honorarios:** cuadro aparte, semanal, sin descuentos de ley. Los del taller, por hora según el reloj; los de administración, monto fijo. Se les pueden hacer los mismos descuentos (anticipos, préstamos, etc.), pero no los de ley.
 
@@ -93,13 +93,14 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 | 2 | Préstamo hipotecario | Hipoteca con un banco |
 | 3 | Préstamo personal | Préstamo personal con un banco |
 | 4 | Financiera | Toda financiera de descuento directo, incluidas las de mueblería (Financomer, El Sol, Panacredit…) |
+| 5 | Aseguradora | Descuento directo a una aseguradora (ASEC…) |
 
-Cada descuento dice además a quién se le paga (el banco, la financiera…). «Casa» y «Mueblería» dejan de existir como tipos. El ahorro navideño no es una deuda: va aparte (regla 42). **Pregunta:** ¿dónde van la aseguradora (ASEC) y la óptica: como Financiera, como Interno o en un tipo «Otro» al final? Si una persona tiene dos financieras y no alcanza para las dos, ¿cuál va primero: la más antigua?
+Cada descuento dice además a quién se le paga (el banco, la financiera…). «Casa» y «Mueblería» dejan de existir como tipos. El ahorro navideño no es una deuda: va aparte (regla 42). La óptica ya no se usa. **Pregunta:** la aseguradora, ¿va al final, como en la tabla, o antes de algún otro?
 
 40. Cada descuento se registra una sola vez: persona, tipo, a quién se le paga (banco, financiera…), monto por pago y, si aplica, el saldo total. La app lo descuenta sola en cada semana o quincena hasta que el saldo llega a cero.
 41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente.
 42. **Ahorro navideño:** voluntario, cada persona con su monto. La app lleva lo acumulado y se entrega la primera semana de diciembre.
-43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego el préstamo hipotecario, luego el personal y por último las financieras. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea.
+43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego el préstamo hipotecario, luego el personal, luego las financieras (entre dos financieras, primero la más antigua) y por último la aseguradora. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea.
 
 ## I. Décimo tercer mes
 
@@ -121,8 +122,8 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. Es el mismo Excel que usan hoy (hoja TR_ACH: ID, nombre, ruta 71, cuenta, tipo de cuenta, monto, C y la adenda). La cuenta siempre va con sus 13 dígitos, sin perder el cero del inicio. Se sube tal cual a la Banca en Línea, sin cambios.
 54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl: cédula, apellido, nombre, sexo, número de empleado, salario del mes, renta retenida, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales. No se piden ni se guardan el número de Seguro Social, los dependientes ni el tipo de cotizante.
 55. Una semana que cae entre dos meses va completa al mes en que se paga. Ejemplo: del jueves 26 de noviembre al miércoles 1 de diciembre se paga el viernes 3 de diciembre, así que cuenta como la primera semana de diciembre.
-56. Pendiente (lo resuelve Carlos con Raúl): si el reporte se digita en la SIPE o se sube un archivo. Si es un archivo, la app lo genera en ese formato.
-57. Si el formato de la SIPE exige esas columnas, la app las llena sola igual para todos, como hoy: Seguro Social 999-9999 (la persona se identifica por la cédula) y tipo de cotizante 03.
+56. Pendiente: Carlos consigue la hoja real que se sube a la SIPE y, con ella, se define el formato exacto del reporte.
+57. Si la hoja real de la SIPE exige esas columnas, la app las llena sola igual para todos (como hoy: Seguro Social 999-9999 y tipo de cotizante 03). Se confirma con la regla 56.
 
 ## L. Quién usa la app
 
