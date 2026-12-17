@@ -95,7 +95,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 | 4 | Financiera | Toda financiera de descuento directo, incluidas las de mueblería (Financomer, El Sol, Panacredit…) |
 | 5 | Aseguradora | Descuento directo a una aseguradora (ASEC…) |
 
-Cada descuento dice además a quién se le paga (el banco, la financiera…). «Casa» y «Mueblería» dejan de existir como tipos. El ahorro navideño no es una deuda: va aparte (regla 42). La óptica ya no se usa. **Pregunta:** la aseguradora, ¿va al final, como en la tabla, o antes de algún otro?
+Cada descuento dice además a quién se le paga (el banco, la financiera…). «Casa» y «Mueblería» dejan de existir como tipos. El ahorro navideño no es una deuda: va aparte (regla 42). La óptica ya no se usa.
 
 40. Cada descuento se registra una sola vez: persona, tipo, a quién se le paga (banco, financiera…), monto por pago y, si aplica, el saldo total. La app lo descuenta sola en cada semana o quincena hasta que el saldo llega a cero.
 41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente.
