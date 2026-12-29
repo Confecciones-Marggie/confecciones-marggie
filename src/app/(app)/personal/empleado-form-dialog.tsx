@@ -20,7 +20,6 @@ import {
   EMAIL_RE,
   FRECUENCIAS,
   HORARIOS,
-  SEXOS,
   TIPOS_CONTRATO,
   VINCULOS,
   normalizeCedula,
@@ -28,11 +27,13 @@ import {
   type Frecuencia,
   type Horario,
 } from "@/lib/personal";
-import type { Cargo, Empleado, EmpleadoInput } from "@/types/personal";
+import type { Cargo, Empleado, EmpleadoInput, PagoInput, PersonaInput } from "@/types/personal";
 import { createEmpleadoAction, updateEmpleadoAction } from "./actions";
-import { areaLabel, contratoLabel, frecuenciaLabel, horarioHint, horarioLabel, sexoLabel, vinculoLabel } from "./labels";
+import { PAGO_VACIO, PagoFields, reglasPago, type PagoKey } from "./pago-fields";
+import { PersonaFields } from "./persona-fields";
+import { areaLabel, contratoLabel, frecuenciaLabel, horarioHint, horarioLabel, vinculoLabel } from "./labels";
 
-const EMPTY: EmpleadoInput = {
+export const EMPTY: EmpleadoInput = {
   numero: "",
   nombre: "",
   apellido: "",
@@ -84,22 +85,37 @@ function fromEmpleado(e: Empleado): EmpleadoInput {
   };
 }
 
-type Key = "nombre" | "apellido" | "cedula" | "numero" | "correo" | "ingreso" | "salida" | "cargo" | "horario" | "frecuencia";
+type Key = keyof PersonaInput | PagoKey | "numero" | "ingreso" | "salida" | "cargo" | "horario" | "frecuencia";
+
+export interface SolicitudEnRevision {
+  inicial: EmpleadoInput;
+  pago: PagoInput;
+  /** Avisos y foto, arriba del formulario. */
+  encabezado: React.ReactNode;
+  /** Devuelve false si no se pudo (el diálogo sigue abierto). */
+  onAprobar: (form: EmpleadoInput, pago: PagoInput) => Promise<boolean>;
+  onRechazar: () => Promise<void>;
+}
 
 /**
  * Agregar a una persona o editar su ficha (sin dinero: eso va en el diálogo
  * de Pago, solo Planilla). Al escoger el cargo se pone su horario; en una
  * persona nueva, también la frecuencia (Administración quincenal, el resto
  * semanal). Las dos se pueden cambiar.
+ *
+ * Con `solicitud` revisa a una persona que llenó /ingreso: llega con sus datos
+ * puestos, pide también el pago y el botón es Aprobar.
  */
 export function EmpleadoFormDialog({
   empleado,
+  solicitud,
   cargos,
   open,
   onOpenChange,
 }: {
   /** Sin empleado = agregar. */
   empleado?: Empleado;
+  solicitud?: SolicitudEnRevision;
   cargos: Cargo[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -109,16 +125,18 @@ export function EmpleadoFormDialog({
   const tt = (k: keyof typeof strings.personal) => t(lang, strings.personal[k]);
   const isNew = !empleado;
   const [form, setForm] = React.useState<EmpleadoInput>(EMPTY);
+  const [pago, setPago] = React.useState<PagoInput>(PAGO_VACIO);
   const [submitting, setSubmitting] = React.useState(false);
   const { error, validate, clear, reset } = useFormErrors<Key>();
-  const { isDirty, markSeeded } = useFormBaseline(() => JSON.stringify(form));
+  const { isDirty, markSeeded } = useFormBaseline(() => JSON.stringify([form, pago]));
   const close = React.useCallback(() => onOpenChange(false), [onOpenChange]);
   const { requestClose, dialog: discardDialog } = useDiscardGuard(isDirty, close);
 
   /* eslint-disable react-hooks/set-state-in-effect -- reset al abrir. */
   React.useEffect(() => {
     if (!open) return;
-    setForm(empleado ? fromEmpleado(empleado) : EMPTY);
+    setForm(solicitud?.inicial ?? (empleado ? fromEmpleado(empleado) : EMPTY));
+    setPago(solicitud?.pago ?? PAGO_VACIO);
     reset();
     setSubmitting(false);
     markSeeded();
@@ -143,6 +161,7 @@ export function EmpleadoFormDialog({
       horario: c?.horario ?? f.horario,
       frecuencia: isNew && c ? (c.area === "administracion" ? "quincenal" : "semanal") : f.frecuencia,
     }));
+    if (c) setPago((p) => ({ ...p, formaPago: c.area === "administracion" ? "fijo" : "hora" }));
     clear("cargo");
     clear("horario");
     clear("frecuencia");
@@ -163,11 +182,15 @@ export function EmpleadoFormDialog({
         ["cargo", !form.cargoId, tt("v_cargo")],
         ["horario", !form.horario, tt("v_horario")],
         ["frecuencia", !form.frecuencia, tt("v_frecuencia")],
+        ...(solicitud ? reglasPago(pago, tt) : []),
       ])
     )
       return;
     setSubmitting(true);
-    if (isNew) {
+    if (solicitud) {
+      if (await solicitud.onAprobar(form, pago)) onOpenChange(false);
+      else setSubmitting(false);
+    } else if (isNew) {
       const res = await createEmpleadoAction(form);
       if (!res.ok) {
         toast.error(res.error);
@@ -193,71 +216,16 @@ export function EmpleadoFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && void requestClose()}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto" onOpenAutoFocus={(e) => !isNew && e.preventDefault()}>
+      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto" onOpenAutoFocus={(e) => (!isNew || !!solicitud) && e.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>{isNew ? tt("dlg_new") : `${tt("dlg_edit")} ${empleado.nombre} ${empleado.apellido}`}</DialogTitle>
-          <DialogDescription>{isNew ? tt("dlg_new_desc") : empleado.cedula}</DialogDescription>
+          <DialogTitle>{solicitud ? `${tt("dlg_review")} ${solicitud.inicial.nombre} ${solicitud.inicial.apellido}` : isNew ? tt("dlg_new") : `${tt("dlg_edit")} ${empleado.nombre} ${empleado.apellido}`}</DialogTitle>
+          <DialogDescription>{solicitud ? tt("dlg_review_desc") : isNew ? tt("dlg_new_desc") : empleado.cedula}</DialogDescription>
         </DialogHeader>
 
         <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
-          <FormSection icon={ICON.owner} title={tt("sec_person")}>
-            <div className={grid}>
-              <Field label={tt("f_nombre")} required error={error("nombre")}>
-                <Input autoFocus={isNew} autoComplete="off" value={form.nombre} onChange={(ev) => set("nombre", ev.target.value, "nombre")} />
-              </Field>
-              <Field label={tt("f_apellido")} required error={error("apellido")}>
-                <Input autoComplete="off" value={form.apellido} onChange={(ev) => set("apellido", ev.target.value, "apellido")} />
-              </Field>
-              <Field label={tt("f_cedula")} icon={ICON.idDoc} required error={error("cedula")} hint={tt("f_cedula_hint")}>
-                <Input autoComplete="off" value={form.cedula} onChange={(ev) => set("cedula", ev.target.value, "cedula")} placeholder="8-123-4567" />
-              </Field>
-              <Field label={tt("f_nacimiento")} icon={ICON.date}>
-                <Input type="date" value={form.fechaNacimiento} onChange={(ev) => set("fechaNacimiento", ev.target.value)} />
-              </Field>
-              <Field label={tt("f_sexo")}>
-                <Select value={form.sexo || undefined} onValueChange={(v) => set("sexo", v as EmpleadoInput["sexo"])}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder={tt("choose")} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SEXOS.map((s) => (
-                      <SelectItem key={s} value={s}>
-                        {sexoLabel(lang, s)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </Field>
-            </div>
-          </FormSection>
+          {solicitud && solicitud.encabezado}
 
-          <FormSection icon={ICON.phone} title={tt("sec_contact")}>
-            <div className={grid}>
-              <Field label={tt("f_telefono")} icon={ICON.phone}>
-                <Input type="tel" inputMode="tel" autoComplete="off" value={form.telefono} onChange={(ev) => set("telefono", ev.target.value)} placeholder="6123-4567" />
-              </Field>
-              <Field label={tt("f_correo")} icon={ICON.email} error={error("correo")} hint={tt("f_correo_hint")}>
-                <Input type="email" inputMode="email" autoComplete="off" value={form.correo} onChange={(ev) => set("correo", ev.target.value, "correo")} />
-              </Field>
-            </div>
-            <Field label={tt("f_direccion")} icon={ICON.location}>
-              <Input autoComplete="off" value={form.direccion} onChange={(ev) => set("direccion", ev.target.value)} />
-            </Field>
-          </FormSection>
-
-          <FormSection icon={ICON.emergency} title={tt("sec_emergency")} quiet>
-            <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-3">
-              <Field label={tt("f_em_nombre")}>
-                <Input autoComplete="off" value={form.emergenciaNombre} onChange={(ev) => set("emergenciaNombre", ev.target.value)} />
-              </Field>
-              <Field label={tt("f_em_parentesco")}>
-                <Input autoComplete="off" value={form.emergenciaParentesco} onChange={(ev) => set("emergenciaParentesco", ev.target.value)} />
-              </Field>
-              <Field label={tt("f_em_telefono")} icon={ICON.phone}>
-                <Input type="tel" inputMode="tel" autoComplete="off" value={form.emergenciaTelefono} onChange={(ev) => set("emergenciaTelefono", ev.target.value)} />
-              </Field>
-            </div>
-          </FormSection>
+          <PersonaFields form={form} patch={(c) => setForm((f) => ({ ...f, ...c }))} error={error} clear={clear} autoFocus={isNew && !solicitud} />
 
           <FormSection icon={ICON.cargo} title={tt("sec_work")}>
             <div className={grid}>
@@ -360,6 +328,8 @@ export function EmpleadoFormDialog({
             </FormSection>
           )}
 
+          {solicitud && <PagoFields form={pago} setForm={setPago} error={error} clear={clear} cedula={form.cedula} />}
+
           <Field label={tt("f_notas")}>
             <Textarea value={form.notas} onChange={(ev) => set("notas", ev.target.value)} rows={3} />
           </Field>
@@ -368,8 +338,13 @@ export function EmpleadoFormDialog({
             <Button type="button" variant="outline" onClick={() => void requestClose()} disabled={submitting}>
               {tt("cancel")}
             </Button>
+            {solicitud && (
+              <Button type="button" variant="outline" className="text-destructive" onClick={() => void solicitud.onRechazar()} disabled={submitting}>
+                {tt("reject")}
+              </Button>
+            )}
             <Button type="submit" disabled={submitting}>
-              {submitting ? tt("saving") : tt("save")}
+              {submitting ? tt("saving") : solicitud ? tt("approve") : tt("save")}
             </Button>
           </DialogFooter>
         </form>

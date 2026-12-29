@@ -87,6 +87,7 @@ export const PERSONAL_PANEL: NavPanel = {
   title: strings.nav.personal,
   items: [
     { href: "/personal", icon: ICON.staff, label: strings.nav.personal, modules: ["personal"] },
+    { href: "/solicitudes", icon: ICON.intake, label: strings.nav.solicitudes, modules: ["planilla"] },
     { href: "/planilla", icon: ICON.payroll, label: strings.nav.planilla, modules: ["planilla"] },
     { href: "/descuentos", icon: ICON.deduction, label: strings.nav.descuentos, modules: ["planilla"] },
   ],

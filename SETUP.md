@@ -104,6 +104,7 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 FERIADOS_API_KEY=
 RESEND_API_KEY=      # comprobantes de pago; la de Marggie, con permiso de envío
+AVISOS_INGRESO=      # correos (separados por coma) que reciben los avisos de ingreso
 ```
 
 En `.env.local` para desarrollo y en Vercel (Production, Preview y

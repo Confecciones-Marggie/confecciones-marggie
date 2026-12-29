@@ -39,29 +39,33 @@ Falta:
 - Importar la hoja que completa Yolanda (personal, cuentas y descuentos).
 - Documentos de la persona.
 
-### Quehacer: ingreso formal de personal (definido por Carlos, 29-Dic-26)
+### Ingreso formal de personal (definido por Carlos, 29-Dic-26)
 
-**Problema:** la jefa de taller pone a alguien a trabajar y avisa después.
+**Problema:** la jefa de taller ponía a alguien a trabajar y avisaba después.
 También hay personas que vienen un día a la semana.
 
-**Cómo será:** un solo formulario y una aprobación.
-- [ ] **Formulario** público, el mismo enlace para todos, que se manda por
-      WhatsApp. La persona llena todo lo suyo: datos personales, contacto,
-      emergencia, cuenta de banco y foto de la cédula.
-- [ ] **Bandeja de entrada** en Personal: Yolanda o Lil revisa, completa lo que
-      la persona no sabe (cargo, vínculo, frecuencia, tarifa, fecha de ingreso,
-      número del reloj) y **aprueba o rechaza**. Al aprobar se crea la ficha.
-      Queda quién y cuándo. Avisa si la cédula ya existe (reingreso).
+- [x] **Formulario** público en `/ingreso`, el mismo enlace para todos, que se
+      manda por WhatsApp: datos personales, contacto, emergencia, cuenta de
+      banco y foto de la cédula. No pregunta ni muestra la tarifa.
+- [x] **Bandeja** en Personal → Solicitudes: se compara con la foto, se completa
+      cargo, fecha de ingreso, tarifa… y se **aprueba o rechaza**. Al aprobar se
+      crea la ficha con su pago; queda quién y cuándo. Un reingreso reactiva la
+      misma ficha y guarda las fechas anteriores en Notas.
+- [x] **Avisos por correo** al entrar una solicitud y al aprobarla, a los correos
+      de `AVISOS_INGRESO` (Vercel). Sin cédula, cuenta ni tarifa.
+
+**Permiso:** la bandeja exige Planilla (trae la cuenta y pone la tarifa); con
+que apruebe una persona basta.
+
+**Seguridad:** quien abre el enlace solo puede enviar, nunca leer; tope de 30
+envíos en 24 horas entre todos; la foto va en la base, solo la ve Planilla y se
+borra al rechazar.
 
 **Fuera de la app (lo ve Carlos):** Lil no agrega a nadie al reloj hasta que
-esté aprobado. Quienes vienen por días pasan por el mismo formulario.
+esté aprobado. Quienes vienen por días usan el mismo formulario.
 
-**Seguridad:** quien abre el enlace solo puede enviar, nunca leer; límite de
-envíos; fotos en almacenamiento privado; la tarifa no sale en el formulario.
-
-**Por decidir:** si aprueban las dos o solo una (hoy la tarifa y la cuenta
-exigen el módulo Planilla); contrato y Seguro Social de quien viene por días
-(confirmar con Raúl).
+**Por decidir:** contrato y Seguro Social de quien viene por días (confirmar
+con Raúl).
 
 ## Fase 3 — Asistencia
 

@@ -1,5 +1,5 @@
 import { requireModule } from "@/lib/auth/dal";
-import { correoConectado } from "@/services/comprobantes";
+import { correoConectado } from "@/services/correo";
 import { getPlanilla } from "@/services/planilla";
 import { PlanillaDetailClient } from "./planilla-detail-client";
 import { PlanillaNotFound } from "./not-found-view";

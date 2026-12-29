@@ -21,6 +21,7 @@ import {
   StickyNote,
   Tag,
   User,
+  UserPlus,
   Users,
   Wallet,
   Warehouse,
@@ -40,6 +41,8 @@ export const ICON = {
   people: Users,
   /** Personal (el módulo y la ficha de una persona). */
   staff: Contact,
+  /** Solicitudes de ingreso (personal nuevo por aprobar). */
+  intake: UserPlus,
   /** Cargo de una persona. */
   cargo: BriefcaseBusiness,
   /** Horario de trabajo. */

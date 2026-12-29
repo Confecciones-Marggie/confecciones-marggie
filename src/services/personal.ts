@@ -23,7 +23,7 @@ import {
   type Horario,
 } from "@/lib/personal";
 import type { Database } from "@/types/database";
-import type { Cargo, CargoInput, Empleado, EmpleadoInput, EmpleadoPago, PagoInput } from "@/types/personal";
+import type { Cargo, CargoInput, CuentaInput, Empleado, EmpleadoInput, EmpleadoPago, PagoInput, PersonaInput } from "@/types/personal";
 
 /**
  * Capa de datos de Personal: cargos, empleados y el pago de cada uno. La
@@ -69,7 +69,7 @@ function toEmpleado(r: EmpleadoRow): Empleado {
 }
 
 /** Mensaje claro para los choques de unicidad. */
-function friendly(error: { code?: string; message: string }): Error {
+export function friendly(error: { code?: string; message: string }): Error {
   if (error.code === "23505") {
     if (error.message.includes("numero")) return new Error("Ese número de empleado ya lo tiene otra persona");
     if (error.message.includes("cedula")) return new Error("Esa cédula ya está registrada");
@@ -150,26 +150,16 @@ const optDate = (s: string | null | undefined, what: string) => {
   return v;
 };
 
-function cleanEmpleado(input: EmpleadoInput) {
+/** Lo que la persona sabe de sí misma: lo comparten la ficha y el formulario público de ingreso. */
+export function cleanPersona(input: PersonaInput) {
   const nombre = titleCaseName(input.nombre);
   const apellido = titleCaseName(input.apellido);
   if (!nombre || !apellido) throw new Error("Pon el nombre y el apellido");
   const cedula = normalizeCedula(input.cedula);
   if (!cedula) throw new Error("La cédula no es válida");
-  const numero = parseNumeroEmpleado(input.numero);
-  if (Number.isNaN(numero)) throw new Error("El número de empleado debe ser un número (el del reloj)");
   const correo = opt(input.correo, 120, "Correo")?.toLowerCase() ?? null;
   if (correo && !EMAIL_RE.test(correo)) throw new Error("El correo no es válido");
-  const fechaIngreso = optDate(input.fechaIngreso, "Fecha de ingreso");
-  if (!fechaIngreso) throw new Error("Pon la fecha de ingreso");
-  const fechaSalida = input.activo ? null : optDate(input.fechaSalida, "Fecha de salida");
-  if (fechaSalida && fechaSalida < fechaIngreso) throw new Error("La fecha de salida es antes de la de ingreso");
-  if (!input.cargoId) throw new Error("Escoge el cargo");
-  if (!isOneOf(HORARIOS, input.horario)) throw new Error("Escoge el horario");
-  if (!isOneOf(VINCULOS, input.vinculo)) throw new Error("Escoge el vínculo");
-  if (!isOneOf(FRECUENCIAS, input.frecuencia)) throw new Error("Escoge la frecuencia de pago");
   return {
-    numero,
     nombre,
     apellido,
     cedula,
@@ -181,12 +171,30 @@ function cleanEmpleado(input: EmpleadoInput) {
     emergencia_nombre: opt(input.emergenciaNombre, 120, "Contacto de emergencia"),
     emergencia_parentesco: opt(input.emergenciaParentesco, 40, "Parentesco"),
     emergencia_telefono: opt(input.emergenciaTelefono, 40, "Teléfono de emergencia"),
+    jubilado: !!input.jubilado,
+  };
+}
+
+export function cleanEmpleado(input: EmpleadoInput) {
+  const persona = cleanPersona(input);
+  const numero = parseNumeroEmpleado(input.numero);
+  if (Number.isNaN(numero)) throw new Error("El número de empleado debe ser un número (el del reloj)");
+  const fechaIngreso = optDate(input.fechaIngreso, "Fecha de ingreso");
+  if (!fechaIngreso) throw new Error("Pon la fecha de ingreso");
+  const fechaSalida = input.activo ? null : optDate(input.fechaSalida, "Fecha de salida");
+  if (fechaSalida && fechaSalida < fechaIngreso) throw new Error("La fecha de salida es antes de la de ingreso");
+  if (!input.cargoId) throw new Error("Escoge el cargo");
+  if (!isOneOf(HORARIOS, input.horario)) throw new Error("Escoge el horario");
+  if (!isOneOf(VINCULOS, input.vinculo)) throw new Error("Escoge el vínculo");
+  if (!isOneOf(FRECUENCIAS, input.frecuencia)) throw new Error("Escoge la frecuencia de pago");
+  return {
+    ...persona,
+    numero,
     fecha_ingreso: fechaIngreso,
     cargo_id: input.cargoId,
     horario: input.horario,
     vinculo: input.vinculo,
     frecuencia: input.frecuencia,
-    jubilado: !!input.jubilado,
     tipo_contrato: isOneOf(TIPOS_CONTRATO, input.tipoContrato) ? input.tipoContrato : null,
     activo: !!input.activo,
     fecha_salida: fechaSalida,
@@ -225,25 +233,30 @@ export async function getPago(empleadoId: string): Promise<EmpleadoPago | null> 
   };
 }
 
-export async function savePago(empleadoId: string, input: PagoInput): Promise<void> {
+export function cleanCuenta(input: CuentaInput) {
+  const cuentaRaw = input.numeroCuenta.trim();
+  const cuenta = normalizeCuenta(cuentaRaw);
+  if (cuentaRaw && !cuenta) throw new Error("El número de cuenta no es válido");
+  return { banco: opt(input.banco, 60, "Banco"), tipo_cuenta: isOneOf(TIPOS_CUENTA, input.tipoCuenta) ? input.tipoCuenta : null, numero_cuenta: cuenta };
+}
+
+export function cleanPago(input: PagoInput) {
   if (!isOneOf(FORMAS_PAGO, input.formaPago)) throw new Error("Escoge la forma de pago");
   const tarifa = parseMoneyToCents(input.tarifaHora);
   const sueldo = parseMoneyToCents(input.sueldoMensual);
   if (input.formaPago === "hora" && !tarifa) throw new Error("Pon la tarifa por hora");
   if (input.formaPago === "fijo" && !sueldo) throw new Error("Pon el sueldo mensual");
-  const cuentaRaw = input.numeroCuenta.trim();
-  const cuenta = normalizeCuenta(cuentaRaw);
-  if (cuentaRaw && !cuenta) throw new Error("El número de cuenta no es válido");
-  const row = {
-    empleado_id: empleadoId,
+  return {
     forma_pago: input.formaPago,
     tarifa_hora_cents: input.formaPago === "hora" ? tarifa : null,
     sueldo_mensual_cents: input.formaPago === "fijo" ? sueldo : null,
-    banco: opt(input.banco, 60, "Banco"),
-    tipo_cuenta: isOneOf(TIPOS_CUENTA, input.tipoCuenta) ? input.tipoCuenta : null,
-    numero_cuenta: cuenta,
+    ...cleanCuenta(input),
     id_beneficiario: opt(input.idBeneficiario, 20, "ID del beneficiario")?.replace(/\s/g, "") ?? null,
   };
+}
+
+export async function savePago(empleadoId: string, input: PagoInput): Promise<void> {
+  const row = { empleado_id: empleadoId, ...cleanPago(input) };
   const supabase = await createClient();
   const { error } = await supabase.from("empleado_pago").upsert(row, { onConflict: "empleado_id" });
   if (error) throw friendly(error);

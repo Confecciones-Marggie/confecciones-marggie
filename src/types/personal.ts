@@ -39,9 +39,8 @@ export interface Empleado {
   notas: string | null;
 }
 
-/** Lo que manda el formulario (textos tal cual; el servidor los limpia y valida). */
-export interface EmpleadoInput {
-  numero: string;
+/** Lo que la persona sabe de sí misma (también lo llena en /ingreso). */
+export interface PersonaInput {
   nombre: string;
   apellido: string;
   cedula: string;
@@ -53,12 +52,17 @@ export interface EmpleadoInput {
   emergenciaNombre: string;
   emergenciaParentesco: string;
   emergenciaTelefono: string;
+  jubilado: boolean;
+}
+
+/** Lo que manda el formulario (textos tal cual; el servidor los limpia y valida). */
+export interface EmpleadoInput extends PersonaInput {
+  numero: string;
   fechaIngreso: string;
   cargoId: string;
   horario: Horario | "";
   vinculo: Vinculo;
   frecuencia: Frecuencia | "";
-  jubilado: boolean;
   tipoContrato: TipoContrato | "";
   activo: boolean;
   fechaSalida: string;
@@ -76,13 +80,16 @@ export interface EmpleadoPago {
   idBeneficiario: string | null;
 }
 
-export interface PagoInput {
-  formaPago: FormaPago;
-  tarifaHora: string;
-  sueldoMensual: string;
+export interface CuentaInput {
   banco: string;
   tipoCuenta: TipoCuenta | "";
   numeroCuenta: string;
+}
+
+export interface PagoInput extends CuentaInput {
+  formaPago: FormaPago;
+  tarifaHora: string;
+  sueldoMensual: string;
   idBeneficiario: string;
 }
 

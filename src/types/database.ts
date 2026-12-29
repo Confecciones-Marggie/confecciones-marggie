@@ -639,11 +639,102 @@ export type Database = {
         }
         Relationships: []
       }
+      solicitudes_ingreso: {
+        Row: {
+          apellido: string
+          banco: string | null
+          cedula: string
+          correo: string | null
+          created_at: string
+          direccion: string
+          emergencia_nombre: string
+          emergencia_parentesco: string | null
+          emergencia_telefono: string
+          empleado_id: string | null
+          estado: string
+          fecha_nacimiento: string
+          foto_cedula: string | null
+          id: string
+          jubilado: boolean
+          nombre: string
+          numero_cuenta: string | null
+          resuelta_at: string | null
+          resuelta_por: string | null
+          resuelta_por_nombre: string | null
+          sexo: string | null
+          telefono: string
+          tipo_cuenta: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          apellido: string
+          banco?: string | null
+          cedula: string
+          correo?: string | null
+          created_at?: string
+          direccion: string
+          emergencia_nombre: string
+          emergencia_parentesco?: string | null
+          emergencia_telefono: string
+          empleado_id?: string | null
+          estado?: string
+          fecha_nacimiento: string
+          foto_cedula?: string | null
+          id: string
+          jubilado?: boolean
+          nombre: string
+          numero_cuenta?: string | null
+          resuelta_at?: string | null
+          resuelta_por?: string | null
+          resuelta_por_nombre?: string | null
+          sexo?: string | null
+          telefono: string
+          tipo_cuenta?: string | null
+        }
+        Update: {
+          apellido?: string
+          banco?: string | null
+          cedula?: string
+          correo?: string | null
+          created_at?: string
+          direccion?: string
+          emergencia_nombre?: string
+          emergencia_parentesco?: string | null
+          emergencia_telefono?: string
+          empleado_id?: string | null
+          estado?: string
+          fecha_nacimiento?: string
+          foto_cedula?: string | null
+          id?: string
+          jubilado?: boolean
+          nombre?: string
+          numero_cuenta?: string | null
+          resuelta_at?: string | null
+          resuelta_por?: string | null
+          resuelta_por_nombre?: string | null
+          sexo?: string | null
+          telefono?: string
+          tipo_cuenta?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "solicitudes_ingreso_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: false
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      aprobar_solicitud: {
+        Args: { p_empleado: Json; p_id: string; p_pago: Json }
+        Returns: string
+      }
       cerrar_planilla: { Args: { p_id: string }; Returns: undefined }
     }
     Enums: {
