@@ -29,7 +29,7 @@ import { periodoLabel, tipoLabel } from "./labels";
 const hoy = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Panama" });
 
 /** La lista de pagos, el más reciente arriba. Cada fila abre su detalle. */
-export function PlanillaListClient({ planillas }: { planillas: PlanillaResumen[] }) {
+export function PlanillaListClient({ planillas, feriadosPorRevisar }: { planillas: PlanillaResumen[]; feriadosPorRevisar: number }) {
   const { lang } = useLang();
   const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
   const [adding, setAdding] = React.useState(false);
@@ -46,6 +46,15 @@ export function PlanillaListClient({ planillas }: { planillas: PlanillaResumen[]
           </Button>
         }
       />
+
+      {feriadosPorRevisar > 0 && (
+        <Badge asChild variant="warning" className="self-start">
+          <Link href="/settings/feriados">
+            <ICON.holiday />
+            {tt("feriados_revisar")}: {feriadosPorRevisar}
+          </Link>
+        </Badge>
+      )}
 
       {planillas.length === 0 ? (
         <EmptyState size="page" icon={ICON.payroll}>

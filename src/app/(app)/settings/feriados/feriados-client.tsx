@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import toast from "react-hot-toast";
-import { Plus } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,16 +16,27 @@ import { formatDateCompact, weekdayName } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { ICON } from "@/lib/ui/concepts";
 import { useFormErrors } from "@/lib/ui/use-form-errors";
-import type { Feriado, FeriadoInput } from "@/services/feriados";
+import type { Propuesta } from "@/lib/feriados-io";
+import type { Feriado, FeriadoInput, RevisionFeriados } from "@/services/feriados";
 import { deleteFeriadoAction, saveFeriadoAction } from "./actions";
 
 const VACIO: FeriadoInput = { fecha: "", nombre: "", seDescansa: "" };
 
 /** El calendario de feriados, por año. Tocar uno lo edita. */
-export function FeriadosClient({ feriados }: { feriados: Feriado[] }) {
+export function FeriadosClient({ feriados, revision }: { feriados: Feriado[]; revision: RevisionFeriados }) {
   const { lang } = useLang();
   const tf = (k: keyof typeof strings.feriados) => t(lang, strings.feriados[k]);
   const [editing, setEditing] = React.useState<Feriado | "new" | null>(null);
+  const [aplicando, setAplicando] = React.useState<string | null>(null);
+
+  async function aplicar({ id, ...input }: Propuesta) {
+    setAplicando(input.seDescansa);
+    const res = await saveFeriadoAction(id, input);
+    setAplicando(null);
+    if (!res.ok) toast.error(res.error);
+    else toast.success(t(lang, strings.planilla.saved));
+  }
+
   const anios = [...new Set(feriados.map((f) => f.fecha.slice(0, 4)))].sort().reverse();
 
   return (
@@ -40,6 +51,30 @@ export function FeriadosClient({ feriados }: { feriados: Feriado[] }) {
           </Button>
         }
       />
+
+      {revision.estado !== "ok" && <p className="text-sm text-muted-foreground">{tf(revision.estado)}</p>}
+      {revision.propuestas.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <SectionHeader title={tf("revisar")} subtitle={tf("revisar_hint")} />
+          <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+            {revision.propuestas.map((p) => (
+              <li key={p.seDescansa} className="flex items-center gap-3 px-4 py-2.5 text-sm">
+                <span className="min-w-0 flex-1 font-medium text-foreground">
+                  {p.nombre}
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    {weekdayName(lang, p.fecha)} {formatDateCompact(lang, p.fecha)}
+                    {p.seDescansa !== p.fecha && ` · ${tf("moved")} ${weekdayName(lang, p.seDescansa).toLowerCase()} ${formatDateCompact(lang, p.seDescansa)}`}
+                  </span>
+                </span>
+                <Button size="sm" variant="outline" disabled={aplicando !== null} onClick={() => void aplicar(p)}>
+                  <Check className="size-3.5" />
+                  {tf(p.id ? "cambiar" : "agregar")}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {anios.length === 0 ? (
         <EmptyState size="page" icon={ICON.holiday}>

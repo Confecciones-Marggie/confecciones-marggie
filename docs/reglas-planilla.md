@@ -60,7 +60,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 ## D. Feriados
 
 25. Los feriados no se trabajan y se pagan. Quien cobra por hora recibe las horas que le tocaban ese día según su horario, como un día completo (por ejemplo, 8 horas a una operaria).
-26. La app tiene un calendario del año con los feriados. Si se cambia un feriado por otro día (se trabaja el feriado y se descansa, por ejemplo, el lunes de carnaval), se marca en el calendario y la app paga el día de descanso en lugar del feriado.
+26. La app tiene un calendario del año con los feriados. Si se cambia un feriado por otro día (se trabaja el feriado y se descansa, por ejemplo, el lunes de carnaval), se marca en el calendario y la app paga el día de descanso en lugar del feriado. La app consulta feriados.io (como Ebony) y avisa de lo nuevo o trasladado; no cuenta hasta que se acepte.
 
 ## E. Períodos de pago
 
@@ -143,4 +143,4 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 - ¿Banco General revisa que el ID del archivo sea igual a la cédula? En 21 personas es distinto.
 - Respondido por Lil (28 de diciembre de 2026): el tiempo después de la salida y los sábados se pagan a tarifa normal; las horas extra las deciden el Sr. Henry y Videlka; toda tardanza se descuenta, y se puede compensar quedándose después de la salida.
 - Preguntado a Lil y Yolanda por correo: cómo redondean el tiempo después de la salida y las tardanzas, dónde se anotan las horas extra autorizadas, si se pagó el feriado del sábado 28 de noviembre a quien trabajó, y las dos primeras preguntas de esta lista. Faltan también los datos de tres personas sin ficha y la fecha de salida de tres inactivas.
-- Con esas respuestas, Carlos decide si la app suma sola el tiempo después de la salida o si Lil sigue confirmando cada caso (regla 21).
+- Decidido por Carlos (29 de diciembre de 2026): por ahora cada salida tarde se sigue revisando caso por caso (regla 21); la app no la suma sola.

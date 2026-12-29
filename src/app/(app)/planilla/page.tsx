@@ -1,4 +1,5 @@
 import { requireModule } from "@/lib/auth/dal";
+import { getFeriados, revisarFeriados } from "@/services/feriados";
 import { getPlanillas } from "@/services/planilla";
 import { PlanillaListClient } from "./planilla-list-client";
 
@@ -7,5 +8,6 @@ export const dynamic = "force-dynamic";
 
 export default async function PlanillaPage() {
   await requireModule("planilla");
-  return <PlanillaListClient planillas={await getPlanillas()} />;
+  const [planillas, revision] = await Promise.all([getPlanillas(), getFeriados().then(revisarFeriados)]);
+  return <PlanillaListClient planillas={planillas} feriadosPorRevisar={revision.propuestas.length} />;
 }

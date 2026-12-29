@@ -96,11 +96,13 @@ o se le reenvía la invitación desde la lista.
 
 ## 4. Variables de entorno
 
-Solo dos, las dos públicas (la anon key solo permite lo que deja la RLS):
+Las dos de Supabase son públicas (la anon key solo permite lo que deja la
+RLS). La de feriados.io es secreta: propia de Marggie, no la de Ebony.
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
+FERIADOS_API_KEY=
 ```
 
 En `.env.local` para desarrollo y en Vercel (Production, Preview y
