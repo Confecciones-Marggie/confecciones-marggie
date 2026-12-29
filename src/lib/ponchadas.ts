@@ -132,12 +132,27 @@ export function horasDelDia(horario: Horario, fecha: string): number {
   return t ? calcularDia(horario, fecha, [t.entrada, t.salida]).horas : 0;
 }
 
+/** Quién cambió un feriado: los anotados; sin anotar, todos los de planilla y nadie de honorarios (regla 26). */
+export const loCambio = (f: Pick<Feriado, "cambiaron">, e: { id: string; vinculo: string }) => f.cambiaron?.includes(e.id) ?? e.vinculo !== "honorarios";
+
 /**
- * Los días que se le pagan a una persona por estos feriados. Honorarios no los
- * cobra, y quien entró después del feriado tampoco (aunque se descanse luego).
+ * Los días del período que se le pagan a una persona por feriado: el que se
+ * descansa si lo cambió, o el feriado mismo si no. Honorarios solo cobra los
+ * que cambió, y quien entró después del feriado no lo cobra. Un feriado que da
+ * dos días libres sale dos veces: a quien no lo cambió se le paga una.
  */
-export const feriadosDe = (fs: Pick<Feriado, "fecha" | "seDescansa">[], e: { vinculo: string; fechaIngreso: string }): string[] =>
-  e.vinculo === "honorarios" ? [] : fs.filter((f) => f.fecha >= e.fechaIngreso).map((f) => f.seDescansa);
+export function feriadosDe(
+  fs: Pick<Feriado, "fecha" | "seDescansa" | "cambiaron">[],
+  e: { id: string; vinculo: string; fechaIngreso: string },
+  p: { desde: string; hasta: string }
+): string[] {
+  const dias = fs.flatMap((f) => {
+    if (f.fecha < e.fechaIngreso) return [];
+    if (f.fecha !== f.seDescansa && loCambio(f, e)) return [f.seDescansa];
+    return e.vinculo === "honorarios" ? [] : [f.fecha];
+  });
+  return [...new Set(dias)].filter((d) => d >= p.desde && d <= p.hasta);
+}
 
 /** Las horas de los feriados del período: cada uno como un día completo (regla 25). */
 export const horasFeriados = (horario: Horario, feriados: string[]) => feriados.reduce((s, f) => s + horasDelDia(horario, f), 0);

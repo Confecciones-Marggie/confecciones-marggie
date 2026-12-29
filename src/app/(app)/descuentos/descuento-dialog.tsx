@@ -18,7 +18,7 @@ import { useDiscardGuard } from "@/components/shared/discard-guard";
 import { Field } from "@/components/shared/field";
 import { FormSection } from "@/components/shared/form-section";
 import { useLang } from "@/context/language-context";
-import { llevaSaldo, type Descuento, type DescuentoInput } from "@/lib/descuentos";
+import { desdeSugerido, llevaSaldo, type Descuento, type DescuentoInput } from "@/lib/descuentos";
 import { formatDateCompact, hoyPanama } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { centsToInput, formatMoney, parseMoneyToCents } from "@/lib/personal";
@@ -46,8 +46,7 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
     acreedor: descuento?.acreedor ?? "",
     monto: centsToInput(descuento?.montoCents),
     saldo: centsToInput(descuento?.saldoCents),
-    pendiente: descuento?.pendienteCents ? centsToInput(descuento.pendienteCents) : "",
-    desde: descuento ? (descuento.desde ?? "") : hoyPanama(),
+    desde: descuento ? (descuento.desde ?? "") : desdeSugerido("interno", hoyPanama()),
     terminadoEl: descuento?.terminadoEl ?? "",
     notas: descuento?.notas ?? "",
   }));
@@ -60,6 +59,9 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
 
   const set = <K extends keyof DescuentoInput>(key: K, value: DescuentoInput[K]) => setForm((f) => ({ ...f, [key]: value }));
   const conSaldo = llevaSaldo(form.tipo);
+  // La fecha sugerida sigue al tipo mientras no la hayan cambiado.
+  const cambiarTipo = (tipo: TipoDescuento) =>
+    setForm((f) => ({ ...f, tipo, desde: !descuento && f.desde === desdeSugerido(f.tipo, hoyPanama()) ? desdeSugerido(tipo, hoyPanama()) : f.desde }));
 
   async function enviar(accion: () => Promise<{ ok: true } | { ok: false; error: string }>, listo: string) {
     setSubmitting(true);
@@ -112,7 +114,7 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
           )}
           <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
             <Field label={tt("f_tipo")} required>
-              <Select value={form.tipo} onValueChange={(v) => set("tipo", v as TipoDescuento)}>
+              <Select value={form.tipo} onValueChange={(v) => cambiarTipo(v as TipoDescuento)}>
                 <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
@@ -141,12 +143,7 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
             <Field label={tt("f_monto")} required error={error("monto")}>
               <MoneyInput value={form.monto} onValueChange={(v) => { set("monto", v); clear("monto"); }} />
             </Field>
-            {descuento && !conSaldo && (
-              <Field label={tt("f_pendiente")} hint={tt("f_pendiente_hint")}>
-                <MoneyInput value={form.pendiente} onValueChange={(v) => set("pendiente", v)} />
-              </Field>
-            )}
-            <Field label={tt("f_desde")} icon={ICON.date} hint={tt("f_desde_hint")}>
+            <Field label={tt("f_desde")} icon={ICON.date} hint={tt(form.tipo === "interno" ? "f_desde_hint_interno" : "f_desde_hint")}>
               <Input type="date" value={form.desde} onChange={(ev) => set("desde", ev.target.value)} />
             </Field>
             {descuento && (

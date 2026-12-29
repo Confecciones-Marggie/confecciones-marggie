@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { avance, cuotasPorVenir, estaTerminado, limpiarDescuento, type DescuentoInput } from "./descuentos";
+import { avance, cuotasPorVenir, desdeSugerido, estaTerminado, limpiarDescuento, type DescuentoInput } from "./descuentos";
 
-const base: DescuentoInput = { tipo: "interno", acreedor: " Anticipo ", monto: "25", saldo: "100", pendiente: "", desde: "2027-01-07", terminadoEl: "", notas: "" };
+const base: DescuentoInput = { tipo: "interno", acreedor: " Anticipo ", monto: "25", saldo: "100", desde: "2027-01-07", terminadoEl: "", notas: "" };
 
 describe("limpiarDescuento", () => {
   it("un anticipo lleva saldo y monto en centavos", () => {
@@ -16,13 +16,6 @@ describe("limpiarDescuento", () => {
   it("un banco no lleva saldo y exige a quién se le paga", () => {
     expect(limpiarDescuento({ ...base, tipo: "financiera", acreedor: "X", saldo: "100" }).saldo_cents).toBeNull();
     expect(() => limpiarDescuento({ ...base, tipo: "financiera", acreedor: " " })).toThrow();
-  });
-  it("lo atrasado: solo en los que no llevan saldo; vacío es cero", () => {
-    const banco = { ...base, tipo: "personal" as const, acreedor: "Banco" };
-    expect(limpiarDescuento(banco).pendiente_cents).toBe(0);
-    expect(limpiarDescuento({ ...banco, pendiente: "37.50" }).pendiente_cents).toBe(3750);
-    expect(limpiarDescuento({ ...base, pendiente: "37.50" }).pendiente_cents).toBe(0);
-    expect(() => limpiarDescuento({ ...banco, pendiente: "-1" })).toThrow();
   });
   it("rechaza montos y fechas inválidas", () => {
     expect(() => limpiarDescuento({ ...base, monto: "0" })).toThrow();
@@ -40,7 +33,7 @@ describe("estaTerminado", () => {
 });
 
 describe("cuotasPorVenir", () => {
-  const p = { tipo: "claudin" as const, montoCents: 2000, saldoCents: 9000, pendienteCents: 0, desde: null, terminadoEl: null };
+  const p = { tipo: "claudin" as const, montoCents: 2000, saldoCents: 9000, desde: null, terminadoEl: null };
   const fechas = (cs: { fechaPago: string; montoCents: number }[]) => cs.map((c) => [c.fechaPago, c.montoCents]);
   it("semanal: salta la quinta semana y la última cuota es lo que falta", () => {
     expect(fechas(cuotasPorVenir(p, "semanal", { hasta: "2026-12-31" }))).toEqual([
@@ -60,8 +53,8 @@ describe("cuotasPorVenir", () => {
       ["2027-02-15", 2000],
     ]);
   });
-  it("sin saldo: solo el próximo, con lo atrasado", () => {
-    expect(fechas(cuotasPorVenir({ ...p, tipo: "financiera", saldoCents: null, pendienteCents: 500 }, "semanal", { hasta: "2026-12-31" }))).toEqual([["2027-01-08", 2500]]);
+  it("sin saldo: solo el próximo", () => {
+    expect(fechas(cuotasPorVenir({ ...p, tipo: "financiera", saldoCents: null }, "semanal", { hasta: "2026-12-31" }))).toEqual([["2027-01-08", 2000]]);
   });
 });
 
@@ -70,4 +63,11 @@ describe("avance", () => {
     expect(avance({ saldoCents: 7500, descontadoCents: 2500 })).toBe(25);
     expect(avance({ saldoCents: null, descontadoCents: 2500 })).toBeNull();
   });
+});
+
+it("un anticipo dado jueves o viernes se descuenta la otra semana; lo demás, desde hoy", () => {
+  expect(desdeSugerido("interno", "2027-01-07")).toBe("2027-01-09"); // jueves
+  expect(desdeSugerido("interno", "2027-01-08")).toBe("2027-01-09"); // viernes
+  expect(desdeSugerido("interno", "2027-01-11")).toBe("2027-01-11"); // lunes
+  expect(desdeSugerido("financiera", "2027-01-07")).toBe("2027-01-07");
 });

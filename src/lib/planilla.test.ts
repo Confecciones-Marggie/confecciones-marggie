@@ -8,7 +8,6 @@ const d = (id: string, tipo: DescuentoVigente["tipo"], monto: number, saldo: num
   acreedor: null,
   montoCents: monto,
   saldoCents: saldo,
-  pendienteCents: 0,
   desde,
   createdAt: "2026-12-28T00:00:00Z",
 });
@@ -69,12 +68,9 @@ describe("descuentos", () => {
     expect(r.map((x) => x.montoCents)).toEqual([1_000, 0]);
     expect(r[1].motivo).toBe("quinta_semana");
   });
-  it("lo atrasado se suma a la cuota; si no cabe todo, cuotas completas", () => {
-    const f = { ...d("f", "financiera", 1_000), pendienteCents: 2_000 };
-    expect(aplicarDescuentos(5_000, [f], false)[0]).toMatchObject({ debidoCents: 3_000, atrasadoCents: 2_000, montoCents: 3_000 });
-    expect(aplicarDescuentos(2_500, [f], false)[0]).toMatchObject({ debidoCents: 3_000, montoCents: 2_000, motivo: "no_alcanzo" });
-    expect(aplicarDescuentos(900, [f], false)[0]).toMatchObject({ montoCents: 0, motivo: "no_alcanzo" });
-    expect(aplicarDescuentos(5_000, [f], true)[0]).toMatchObject({ montoCents: 0, motivo: "quinta_semana" });
+  it("lo que no cabe completo no se descuenta, aunque quede casi nada de neto", () => {
+    expect(aplicarDescuentos(3_200, [d("f", "financiera", 3_000)], false)[0]).toMatchObject({ montoCents: 3_000 });
+    expect(aplicarDescuentos(2_999, [d("f", "financiera", 3_000)], false)[0]).toMatchObject({ debidoCents: 3_000, montoCents: 0, motivo: "no_alcanzo" });
   });
   it("con saldo no hay cuotas de más: si no cabe la cuota, nada", () => {
     expect(aplicarDescuentos(2_500, [d("i", "interno", 1_000, 5_000)], false)[0].montoCents).toBe(1_000);

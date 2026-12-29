@@ -9,21 +9,35 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useConfirm } from "@/components/shared/confirm-dialog";
 import { Field } from "@/components/shared/field";
+import { FormSection } from "@/components/shared/form-section";
 import { useDiscardGuard, useFormBaseline } from "@/components/shared/discard-guard";
 import { ADD_BUTTON_CLASS, AddLabel, EmptyState, PAGE_CLASS, PageHeader, SectionHeader } from "@/components/shared/page-header";
 import { useLang } from "@/context/language-context";
 import { formatDateCompact, weekdayName } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { ICON } from "@/lib/ui/concepts";
+import { loCambio } from "@/lib/ponchadas";
+import { matchesSearch } from "@/lib/search";
 import { useFormErrors } from "@/lib/ui/use-form-errors";
 import type { Propuesta } from "@/lib/feriados-io";
 import type { Feriado, FeriadoInput, RevisionFeriados } from "@/services/feriados";
 import { deleteFeriadoAction, saveFeriadoAction } from "./actions";
 
-const VACIO: FeriadoInput = { fecha: "", nombre: "", seDescansa: "" };
+const VACIO: FeriadoInput = { fecha: "", nombre: "", seDescansa: "", cambiaron: null };
+
+/** Quien cobra por semana: los que pueden cambiar un feriado. */
+interface Persona {
+  id: string;
+  nombre: string;
+  vinculo: string;
+  fechaIngreso: string;
+}
+
+/** Se trabaja y se descansa otro día. Si cayó domingo no es un cambio: el lunes es de todos. */
+const esCambio = (f: Pick<FeriadoInput, "fecha" | "seDescansa">) => !!f.fecha && !!f.seDescansa && f.fecha !== f.seDescansa && new Date(`${f.fecha}T12:00:00Z`).getUTCDay() !== 0;
 
 /** El calendario de feriados, por año. Tocar uno lo edita. */
-export function FeriadosClient({ feriados, revision }: { feriados: Feriado[]; revision: RevisionFeriados }) {
+export function FeriadosClient({ feriados, personas, revision }: { feriados: Feriado[]; personas: Persona[]; revision: RevisionFeriados }) {
   const { lang } = useLang();
   const tf = (k: keyof typeof strings.feriados) => t(lang, strings.feriados[k]);
   const [editing, setEditing] = React.useState<Feriado | "new" | null>(null);
@@ -110,12 +124,12 @@ export function FeriadosClient({ feriados, revision }: { feriados: Feriado[]; re
         ))
       )}
 
-      <FeriadoDialog feriado={editing === "new" ? undefined : (editing ?? undefined)} open={editing !== null} onOpenChange={(o) => !o && setEditing(null)} />
+      <FeriadoDialog personas={personas} feriado={editing === "new" ? undefined : (editing ?? undefined)} open={editing !== null} onOpenChange={(o) => !o && setEditing(null)} />
     </div>
   );
 }
 
-function FeriadoDialog({ feriado, open, onOpenChange }: { feriado?: Feriado; open: boolean; onOpenChange: (open: boolean) => void }) {
+function FeriadoDialog({ feriado, personas, open, onOpenChange }: { feriado?: Feriado; personas: Persona[]; open: boolean; onOpenChange: (open: boolean) => void }) {
   const { lang } = useLang();
   const tf = (k: keyof typeof strings.feriados) => t(lang, strings.feriados[k]);
   const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
@@ -130,7 +144,7 @@ function FeriadoDialog({ feriado, open, onOpenChange }: { feriado?: Feriado; ope
   /* eslint-disable react-hooks/set-state-in-effect -- reset al abrir. */
   React.useEffect(() => {
     if (!open) return;
-    setForm(feriado ? { fecha: feriado.fecha, nombre: feriado.nombre, seDescansa: feriado.seDescansa } : VACIO);
+    setForm(feriado ? { fecha: feriado.fecha, nombre: feriado.nombre, seDescansa: feriado.seDescansa, cambiaron: feriado.cambiaron } : VACIO);
     reset();
     setSubmitting(false);
     markSeeded();
@@ -157,12 +171,12 @@ function FeriadoDialog({ feriado, open, onOpenChange }: { feriado?: Feriado; ope
       ])
     )
       return;
-    void act(() => saveFeriadoAction(feriado?.id ?? null, form), tt("saved"));
+    void act(() => saveFeriadoAction(feriado?.id ?? null, esCambio(form) ? form : { ...form, cambiaron: null }), tt("saved"));
   }
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && void requestClose()}>
-      <DialogContent className="max-w-md" onOpenAutoFocus={(e) => feriado && e.preventDefault()}>
+      <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto" onOpenAutoFocus={(e) => feriado && e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>{feriado ? tf("dlg_edit") : tf("add")}</DialogTitle>
         </DialogHeader>
@@ -201,6 +215,13 @@ function FeriadoDialog({ feriado, open, onOpenChange }: { feriado?: Feriado; ope
               }}
             />
           </Field>
+          {esCambio(form) && (
+            <Quienes
+              personas={personas.filter((p) => p.fechaIngreso <= form.fecha)}
+              cambiaron={form.cambiaron ?? null}
+              onChange={(cambiaron) => setForm((f) => ({ ...f, cambiaron }))}
+            />
+          )}
           <DialogFooter>
             {feriado && (
               <Button
@@ -228,5 +249,36 @@ function FeriadoDialog({ feriado, open, onOpenChange }: { feriado?: Feriado; ope
       {discardDialog}
       {confirmDialog}
     </Dialog>
+  );
+}
+
+/** Quiénes cambiaron el feriado. Al tocar la primera, la lista queda anotada con nombre propio. */
+function Quienes({ personas, cambiaron, onChange }: { personas: Persona[]; cambiaron: string[] | null; onChange: (ids: string[]) => void }) {
+  const { lang } = useLang();
+  const tf = (k: keyof typeof strings.feriados) => t(lang, strings.feriados[k]);
+  const [q, setQ] = React.useState("");
+  const marcados = personas.filter((p) => loCambio({ cambiaron }, p));
+  // Quien ya salió de la empresa no se ve aquí, pero sigue anotado.
+  const alternar = (id: string, si: boolean) => {
+    const ids = cambiaron ?? marcados.map((p) => p.id);
+    onChange(si ? [...ids, id] : ids.filter((x) => x !== id));
+  };
+  return (
+    <FormSection icon={ICON.people} title={`${tf("quienes")} ${marcados.length} / ${personas.length}`} note={tf("quienes_hint")}>
+      <Input type="search" value={q} onChange={(ev) => setQ(ev.target.value)} placeholder={tf("quienes_buscar")} aria-label={tf("quienes_buscar")} />
+      <ul className="max-h-60 divide-y divide-border overflow-y-auto rounded-lg border border-border text-sm">
+        {personas
+          .filter((p) => matchesSearch(p.nombre, q))
+          .map((p) => (
+            <li key={p.id}>
+              <label className="flex cursor-pointer items-center gap-3 px-3 py-2">
+                <input type="checkbox" className="size-4 accent-primary" checked={loCambio({ cambiaron }, p)} onChange={(ev) => alternar(p.id, ev.target.checked)} />
+                <span className="min-w-0 flex-1">{p.nombre}</span>
+                {p.vinculo === "honorarios" && <span className="shrink-0 text-xs text-muted-foreground">{t(lang, strings.planilla.tipo_honorarios)}</span>}
+              </label>
+            </li>
+          ))}
+      </ul>
+    </FormSection>
   );
 }

@@ -80,11 +80,25 @@ describe("feriados (regla 25)", () => {
     const r = calcularPersona("taller_40", dia(VIERNES), [VIERNES]);
     expect([r.horas, r.dias[0].revisar]).toEqual([8, "feriado"]);
   });
-  it("cambiado: lo cobra quien ya trabajaba en el feriado; honorarios no cobra ninguno", () => {
-    const fs = [{ fecha: "2026-11-05", seDescansa: "2027-01-04" }];
-    expect(feriadosDe(fs, { vinculo: "planilla", fechaIngreso: "2026-11-05" })).toEqual(["2027-01-04"]);
-    expect(feriadosDe(fs, { vinculo: "planilla", fechaIngreso: "2026-11-06" })).toEqual([]);
-    expect(feriadosDe(fs, { vinculo: "honorarios", fechaIngreso: "2020-01-01" })).toEqual([]);
+  const enero = { desde: "2026-12-31", hasta: "2027-01-06" };
+  const noviembre = { desde: "2026-11-05", hasta: "2026-11-11" };
+  const ana = { id: "ana", vinculo: "planilla", fechaIngreso: "2026-11-05" };
+  const eva = { id: "eva", vinculo: "honorarios", fechaIngreso: "2020-01-01" };
+  const cambiado = (cambiaron: string[] | null) => [{ fecha: "2026-11-05", seDescansa: "2027-01-04", cambiaron }];
+  it("cambiado, sin anotar quiénes: todos los de planilla que ya trabajaban; honorarios no", () => {
+    expect(feriadosDe(cambiado(null), ana, enero)).toEqual(["2027-01-04"]);
+    expect(feriadosDe(cambiado(null), { ...ana, fechaIngreso: "2026-11-06" }, enero)).toEqual([]);
+    expect(feriadosDe(cambiado(null), eva, enero)).toEqual([]);
+  });
+  it("quien no lo cambió cobra el feriado en su fecha, no el otro día; honorarios solo si lo cambió", () => {
+    expect(feriadosDe(cambiado(["eva"]), ana, enero)).toEqual([]);
+    expect(feriadosDe(cambiado(["eva"]), ana, noviembre)).toEqual(["2026-11-05"]);
+    expect(feriadosDe(cambiado(["eva"]), eva, enero)).toEqual(["2027-01-04"]);
+    expect(feriadosDe(cambiado(["eva"]), eva, noviembre)).toEqual([]);
+  });
+  it("un feriado que dio dos días libres se paga una sola vez a quien no lo cambió", () => {
+    const dos = [...cambiado([]), { fecha: "2026-11-05", seDescansa: "2027-02-08", cambiaron: [] }];
+    expect(feriadosDe(dos, ana, noviembre)).toEqual(["2026-11-05"]);
   });
 });
 

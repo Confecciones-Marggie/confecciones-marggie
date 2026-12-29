@@ -13,15 +13,18 @@ export interface Feriado {
   nombre: string;
   /** El día que se descansa y se paga: el mismo, o por el que se cambió. */
   seDescansa: string;
+  /** Quiénes lo cambiaron por `seDescansa`; null = todos los de planilla, nadie de honorarios. */
+  cambiaron: string[] | null;
 }
 
-export type FeriadoInput = Omit<Feriado, "id">;
+/** Sin `cambiaron`, lo anotado queda igual. */
+export type FeriadoInput = Omit<Feriado, "id" | "cambiaron"> & Partial<Pick<Feriado, "cambiaron">>;
 
 export async function getFeriados(): Promise<Feriado[]> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("feriados").select("*").order("fecha");
   if (error) throw new Error(error.message);
-  return data.map((f) => ({ id: f.id, fecha: f.fecha, nombre: f.nombre, seDescansa: f.se_descansa }));
+  return data.map((f) => ({ id: f.id, fecha: f.fecha, nombre: f.nombre, seDescansa: f.se_descansa, cambiaron: f.cambiaron }));
 }
 
 /** Un año de feriados.io, guardado un día: el plan gratis tiene un límite de consultas al mes. Un error no se guarda. */
@@ -54,13 +57,15 @@ export async function revisarFeriados(propios: Feriado[]): Promise<RevisionFeria
   }
 }
 
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const esFecha = (s: unknown) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
 export async function saveFeriado(id: string | null, input: FeriadoInput): Promise<void> {
   const nombre = input.nombre.trim();
   if (!esFecha(input.fecha) || !esFecha(input.seDescansa)) throw new Error("Escoge la fecha");
   if (!nombre || nombre.length > 80) throw new Error("Pon el nombre del feriado (hasta 80 letras)");
-  const row = { fecha: input.fecha, nombre, se_descansa: input.seDescansa };
+  if (input.cambiaron && (input.cambiaron.length > 1000 || !input.cambiaron.every((x) => UUID.test(x)))) throw new Error("La lista de personas no es válida");
+  const row = { fecha: input.fecha, nombre, se_descansa: input.seDescansa, cambiaron: input.fecha === input.seDescansa ? null : input.cambiaron };
   const supabase = await createClient();
   const { error } = id ? await supabase.from("feriados").update(row).eq("id", id) : await supabase.from("feriados").insert(row);
   if (error?.code === "23505") throw new Error("Ya hay un feriado que se descansa ese día");

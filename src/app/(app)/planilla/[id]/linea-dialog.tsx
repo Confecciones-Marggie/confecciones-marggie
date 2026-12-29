@@ -105,7 +105,7 @@ export function LineaDialog({ planillaId, linea, readOnly, onOpenChange, onImpri
       : []),
     ...linea.descuentos.map(
       (d) => [
-        [d.acreedor ?? tt(`d_${d.tipo}`), d.atrasadoCents && `${tt("d_atrasado")} ${formatMoney(d.atrasadoCents)}`, d.motivo && `${tt(d.motivo === "quinta_semana" ? "d_quinta" : "no_alcanzo")} (${formatMoney(d.debidoCents)})`].filter(Boolean).join(" · "),
+        [d.acreedor ?? tt(`d_${d.tipo}`), d.motivo && `${tt(d.motivo === "quinta_semana" ? "d_quinta" : "no_alcanzo")} (${formatMoney(d.debidoCents)})`].filter(Boolean).join(" · "),
         -d.montoCents,
       ] as [string, number]
     ),
