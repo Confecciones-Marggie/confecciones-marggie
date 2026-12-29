@@ -21,6 +21,8 @@ import type { Linea, PlanillaDetalle } from "@/services/planilla";
 import { cerrarAction, eliminarAction, recalcularAction } from "../actions";
 import { periodoLabel, tipoLabel } from "../labels";
 import { ArchivoBanco } from "./archivo-banco";
+import { ComprobantesDialog } from "./comprobantes-dialog";
+import { ComprobantesImpresion } from "./comprobantes-impresion";
 import { HojaImpresion } from "./hoja-impresion";
 import { ImportarPonchadas } from "./importar-ponchadas";
 import { LineaDialog } from "./linea-dialog";
@@ -31,7 +33,7 @@ const COLS = "md:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0
  * Un pago: una línea por persona con lo que gana, lo de ley, los descuentos y
  * el neto. En borrador, cada línea se abre para poner horas, días o un ajuste.
  */
-export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetalle }) {
+export function PlanillaDetailClient({ planilla: p, correoListo }: { planilla: PlanillaDetalle; correoListo: boolean }) {
   const { lang } = useLang();
   const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
   const router = useRouter();
@@ -39,6 +41,15 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
   const [query, setQuery] = React.useState("");
   const [editing, setEditing] = React.useState<Linea | null>(null);
   const [busy, setBusy] = React.useState(false);
+  /** Los comprobantes que se están imprimiendo; vacío = la hoja de la planilla. */
+  const [comprobantes, setComprobantes] = React.useState<Linea[]>([]);
+  React.useEffect(() => {
+    if (comprobantes.length === 0) return;
+    const listo = () => setComprobantes([]);
+    window.addEventListener("afterprint", listo);
+    window.print();
+    return () => window.removeEventListener("afterprint", listo);
+  }, [comprobantes]);
   const abierta = p.estado === "borrador";
 
   const rows = p.lineas.filter(
@@ -136,6 +147,7 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
                     <Printer className="size-3.5" />
                     {tt("print")}
                   </Button>
+                  <ComprobantesDialog planillaId={p.id} lineas={p.lineas} correoListo={correoListo} onImprimir={setComprobantes} />
                   <ArchivoBanco planillaId={p.id} archivo={`ACH ${p.tipo} ${p.fechaPago}.xls`} />
                 </>
               )}
@@ -235,10 +247,13 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
           </div>
         )}
 
-        <LineaDialog planillaId={p.id} linea={editing} readOnly={!abierta} onOpenChange={(o) => !o && setEditing(null)} />
+        <LineaDialog planillaId={p.id} linea={editing} readOnly={!abierta} onOpenChange={(o) => !o && setEditing(null)} onImprimir={(l) => {
+          setEditing(null);
+          setComprobantes([l]);
+        }} />
         {confirmDialog}
       </div>
-      <HojaImpresion lang={lang} planilla={p} />
+      {comprobantes.length > 0 ? <ComprobantesImpresion planilla={p} lineas={comprobantes} /> : <HojaImpresion lang={lang} planilla={p} />}
     </>
   );
 }

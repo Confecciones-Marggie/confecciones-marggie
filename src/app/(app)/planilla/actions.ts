@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { requireModule } from "@/lib/auth/dal";
 import type { Ponchada } from "@/lib/ponchadas";
+import { enviarComprobantes } from "@/services/comprobantes";
 import * as planilla from "@/services/planilla";
 
 // Cada action exige Planilla al entrar (además de la RLS) y devuelve el error
@@ -77,6 +78,18 @@ export async function archivoBancoAction(id: string): Promise<({ ok: true } & Aw
     return { ok: true, ...(await planilla.getArchivoBanco(id)) };
   } catch (err) {
     return { ok: false, error: message(err) };
+  }
+}
+
+export async function enviarComprobantesAction(id: string): Promise<{ ok: true; enviados: number } | { ok: false; error: string }> {
+  await requireModule("planilla");
+  try {
+    return { ok: true, enviados: await enviarComprobantes(id) };
+  } catch (err) {
+    return { ok: false, error: message(err) };
+  } finally {
+    // También si falla: un lote anterior pudo haber salido.
+    revalidatePath(`/planilla/${id}`);
   }
 }
 

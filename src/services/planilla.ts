@@ -47,6 +47,9 @@ export interface Linea {
   numero: number | null;
   nombre: string;
   cedula: string;
+  correo: string | null;
+  /** A qué correo se le mandó ya su comprobante. */
+  enviadoA: string | null;
   vinculo: Vinculo;
   formaPago: FormaPago;
   tarifaHoraCents: number | null;
@@ -101,8 +104,8 @@ export async function getPlanilla(id: string): Promise<PlanillaDetalle | null> {
   const { data: p, error } = await supabase.from("planillas").select("*").eq("id", id).maybeSingle();
   if (error) fail(error);
   if (!p) return null;
-  const rows = await selectAllRows<LineaRow & { empleados: { numero: number | null; nombre: string; apellido: string; cedula: string } | null }>((from, to) =>
-    supabase.from("planilla_lineas").select("*, empleados(numero, nombre, apellido, cedula)").eq("planilla_id", id).order("id").range(from, to)
+  const rows = await selectAllRows<LineaRow & { empleados: { numero: number | null; nombre: string; apellido: string; cedula: string; correo: string | null } | null; comprobante_envios: { correo: string } | null }>((from, to) =>
+    supabase.from("planilla_lineas").select("*, empleados(numero, nombre, apellido, cedula, correo), comprobante_envios(correo)").eq("planilla_id", id).order("id").range(from, to)
   );
   const lineas: Linea[] = rows
     .map((l) => ({
@@ -111,6 +114,8 @@ export async function getPlanilla(id: string): Promise<PlanillaDetalle | null> {
       numero: l.empleados?.numero ?? null,
       nombre: l.empleados ? `${l.empleados.apellido}, ${l.empleados.nombre}` : "",
       cedula: l.empleados?.cedula ?? "",
+      correo: l.empleados?.correo ?? null,
+      enviadoA: l.comprobante_envios?.correo ?? null,
       vinculo: l.vinculo as Vinculo,
       formaPago: l.forma_pago as FormaPago,
       tarifaHoraCents: l.tarifa_hora_cents,

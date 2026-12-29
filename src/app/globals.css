@@ -391,6 +391,11 @@ a,
     height: auto !important;
     overflow: visible !important;
   }
+  /* Una ventana que se está cerrando no sale en el papel. */
+  [data-slot="dialog-overlay"],
+  [data-slot="dialog-content"] {
+    display: none !important;
+  }
 }
 
 /* Pantalla de inicio (app instalada) mientras el servidor arma la sesión: la marca en el centro y

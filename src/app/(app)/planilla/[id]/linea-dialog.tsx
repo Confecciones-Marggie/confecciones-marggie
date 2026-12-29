@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Printer } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { Field } from "@/components/shared/field";
 import { FormSection } from "@/components/shared/form-section";
 import { useDiscardGuard, useFormBaseline } from "@/components/shared/discard-guard";
 import { useLang } from "@/context/language-context";
+import { llevaComprobante } from "@/lib/comprobante";
 import { t, strings } from "@/lib/i18n";
 import { centsToInput, formatMoney, parseMoneyToCents } from "@/lib/personal";
 import { ICON } from "@/lib/ui/concepts";
@@ -35,7 +37,7 @@ const num = (raw: string, max: number) => {
  * Una persona en un pago: horas (por hora) o días sin justificar (sueldo
  * fijo), un ajuste con su motivo, y cómo sale el neto. Cerrada, solo se ve.
  */
-export function LineaDialog({ planillaId, linea, readOnly, onOpenChange }: { planillaId: string; linea: Linea | null; readOnly: boolean; onOpenChange: (o: boolean) => void }) {
+export function LineaDialog({ planillaId, linea, readOnly, onOpenChange, onImprimir }: { planillaId: string; linea: Linea | null; readOnly: boolean; onOpenChange: (o: boolean) => void; onImprimir: (l: Linea) => void }) {
   const { lang } = useLang();
   const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
   const open = linea != null;
@@ -157,6 +159,14 @@ export function LineaDialog({ planillaId, linea, readOnly, onOpenChange }: { pla
             </dl>
           </FormSection>
 
+          {readOnly && llevaComprobante(linea) && (
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => onImprimir(linea)}>
+                <Printer className="size-3.5" />
+                {tt("c_print_uno")}
+              </Button>
+            </DialogFooter>
+          )}
           {!readOnly && (
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => void requestClose()} disabled={submitting}>

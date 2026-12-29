@@ -103,6 +103,7 @@ RLS). La de feriados.io es secreta: propia de Marggie, no la de Ebony.
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 FERIADOS_API_KEY=
+RESEND_API_KEY=      # comprobantes de pago; la de Marggie, con permiso de envío
 ```
 
 En `.env.local` para desarrollo y en Vercel (Production, Preview y

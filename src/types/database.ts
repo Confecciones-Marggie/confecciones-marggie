@@ -88,6 +88,36 @@ export type Database = {
         }
         Relationships: []
       }
+      comprobante_envios: {
+        Row: {
+          correo: string
+          enviado_at: string
+          enviado_por: string | null
+          linea_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correo: string
+          enviado_at?: string
+          enviado_por?: string | null
+          linea_id: string
+        }
+        Update: {
+          correo?: string
+          enviado_at?: string
+          enviado_por?: string | null
+          linea_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comprobante_envios_linea_id_fkey"
+            columns: ["linea_id"]
+            isOneToOne: true
+            referencedRelation: "planilla_lineas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       descuento_pagos: {
         Row: {
           created_at: string

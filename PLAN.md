@@ -56,6 +56,8 @@ Falta:
 - [x] Préstamos y descuentos: pantalla propia y bloque en la ficha (agregar,
   editar, terminar con el paz y salvo). Lo que no alcanza pasa
   al siguiente pago (regla 43).
+- [x] Comprobantes de pago: por correo (Resend) o impresos, desde la planilla
+  cerrada.
 
 ## Fase 5 — Almacén
 

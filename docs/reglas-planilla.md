@@ -126,7 +126,7 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 50. La app calcula las horas y muestra los días «por revisar». Lil los resuelve.
 51. La app arma la planilla con todos los descuentos. Lil la revisa.
 52. Se imprime para la firma del Sr. Henry.
-53. Lil la cierra. La app manda a cada persona su comprobante por correo y genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. Es el mismo Excel que usan hoy (hoja TR_ACH: ID, nombre, ruta 71, cuenta, tipo de cuenta, monto, C y la adenda). La cuenta siempre va con sus 13 dígitos, sin perder el cero del inicio. Se sube tal cual a la Banca en Línea, sin cambios.
+53. Lil la cierra. Con «Comprobantes» se le manda a cada persona el suyo por correo (o se imprime a quien no tiene), y la app genera el **archivo de pago masivo de Banco General**, que Lil sube a la Banca en Línea para enviar los pagos. Es el mismo Excel que usan hoy (hoja TR_ACH: ID, nombre, ruta 71, cuenta, tipo de cuenta, monto, C y la adenda). La cuenta siempre va con sus 13 dígitos, sin perder el cero del inicio. Se sube tal cual a la Banca en Línea, sin cambios.
 54. **Reporte mensual del Seguro Social (SIPE)**, para Raúl: cédula, apellido, nombre, sexo, número de empleado, salario del mes, renta retenida, décimo tercer mes, otros ingresos y observaciones. Junta a semanales y quincenales. No se piden ni se guardan el número de Seguro Social, los dependientes ni el tipo de cotizante.
 55. Una semana que cae entre dos meses va completa al mes en que se paga. Ejemplo: del jueves 26 de noviembre al miércoles 1 de diciembre se paga el viernes 3 de diciembre, así que cuenta como la primera semana de diciembre.
 56. Pendiente: Carlos consigue la hoja real que se sube a la SIPE y, con ella, se define el formato exacto del reporte.
@@ -146,3 +146,5 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 - Faltan los datos de tres personas de honorarios sin ficha (Gloria Ramos, Nathacha Cano, Xenia Moron) y la lista completa de honorarios.
 - Decidido por Carlos (29 de diciembre de 2026): por ahora cada salida tarde se sigue revisando caso por caso (regla 21); la app no la suma sola.
 - Por verificar con el equipo (Carlos, 29 de diciembre de 2026): ¿todas las operarias cambian los feriados en conjunto? La app lo aplica a todos los de planilla por hora. Si hay excepciones, agregar a cada feriado «¿quiénes lo cambiaron?».
+- Por decidir con Lil (Carlos, 29 de diciembre de 2026): lo atrasado de un descuento se cobra todo junto apenas alcance, aunque el neto quede casi en cero. ¿Máximo una cuota atrasada por pago, o dejarle siempre un mínimo a la persona? Conviene saberlo antes del pago del 8 de enero de 2027.
+- Por preguntar a Lil: un anticipo dado un jueves, ¿se descuenta al día siguiente o desde la otra semana? Hoy la fecha sale puesta en el día en que se anota.
