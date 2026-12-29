@@ -43,8 +43,7 @@ export function filasComprobante(tipo: TipoPlanilla, l: Linea): { gana: FilaComp
   if (l.isrCents) descuenta.push([s.isr.es, l.isrCents]);
   for (const d of l.descuentos) {
     if (d.motivo === "quinta_semana") continue;
-    const falta = d.debidoCents - d.montoCents;
-    const nota = [d.atrasadoCents && d.montoCents > 0 && s.d_atrasado.es, falta > 0 && `${s.c_falta.es} ${formatMoney(falta)}`].filter(Boolean).join("; ");
+    const nota = d.motivo === "no_alcanzo" && `${s.c_falta.es} ${formatMoney(d.debidoCents)}`;
     descuenta.push([`${d.acreedor ?? s[`d_${d.tipo}`].es}${nota ? ` (${nota})` : ""}`, d.montoCents]);
   }
   return { gana, descuenta };

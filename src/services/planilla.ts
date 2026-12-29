@@ -138,7 +138,7 @@ export async function getPlanilla(id: string): Promise<PlanillaDetalle | null> {
     }))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   const r = resumen(p, rows);
-  return { ...r, quintaSemana: esQuintaSemana(r.tipo, r), feriados: r.tipo === "honorarios" ? [] : enPeriodo(await getFeriados(), r), lineas };
+  return { ...r, quintaSemana: esQuintaSemana(r.tipo, r), feriados: enPeriodo(await getFeriados(), r).filter((f) => r.tipo !== "honorarios" || f.cambiaron?.length), lineas };
 }
 
 /** Los descuentos que tocan en un pago con esta fecha (regla 40), por persona. */
@@ -159,7 +159,6 @@ async function descuentosVigentes(empleadoIds: string[], fechaPago: string): Pro
       acreedor: d.acreedor,
       montoCents: d.monto_cents,
       saldoCents: d.saldo_cents,
-      pendienteCents: d.pendiente_cents,
       desde: d.desde,
       createdAt: d.created_at,
     });
@@ -224,7 +223,6 @@ export async function crearPlanilla(tipoRaw: string, fecha: string): Promise<str
   const per = periodoDe(tipo, fecha, feriados.flatMap((f) => [f.fecha, f.seDescansa]));
   const anio = per.hasta.slice(0, 4);
   if (!feriados.some((f) => f.fecha.startsWith(anio))) throw new Error(`Falta el calendario de feriados de ${anio}: agrégalo en Settings → Feriados`);
-  const delPeriodo = enPeriodo(feriados, per);
   const supabase = await createClient();
   const { data: p, error } = await supabase
     .from("planillas")
@@ -248,7 +246,7 @@ export async function crearPlanilla(tipoRaw: string, fecha: string): Promise<str
       empleado_id: e.id,
       vinculo: e.vinculo,
       forma_pago: e.empleado_pago!.forma_pago,
-      horas: e.empleado_pago!.forma_pago === "hora" ? horasFeriados(e.horario as Horario, feriadosDe(delPeriodo, { vinculo: e.vinculo, fechaIngreso: e.fecha_ingreso })) : 0,
+      horas: e.empleado_pago!.forma_pago === "hora" ? horasFeriados(e.horario as Horario, feriadosDe(feriados, { id: e.id, vinculo: e.vinculo, fechaIngreso: e.fecha_ingreso }, per)) : 0,
       tarifa_hora_cents: e.empleado_pago!.tarifa_hora_cents,
       sueldo_mensual_cents: e.empleado_pago!.sueldo_mensual_cents,
       banco: e.empleado_pago!.banco,
@@ -356,7 +354,7 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
   const rows = await selectAllRows<LineaRow & { empleados: { numero: number | null; horario: string; nombre: string; apellido: string; fecha_ingreso: string } | null }>((from, to) =>
     supabase.from("planilla_lineas").select("*, empleados(numero, horario, nombre, apellido, fecha_ingreso)").eq("planilla_id", id).order("id").range(from, to)
   );
-  const feriados = enPeriodo(await getFeriados(), p);
+  const feriados = await getFeriados();
   const delPeriodo = ponchadas.filter((x) => x.fecha >= p.desde && x.fecha <= p.hasta);
   const porNumero = new Map<number, Ponchada[]>();
   for (const x of delPeriodo) porNumero.set(x.numero, [...(porNumero.get(x.numero) ?? []), x]);
@@ -373,7 +371,7 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
       continue;
     }
     usados.add(e.numero!);
-    const r = calcularPersona(e.horario as Horario, ps, feriadosDe(feriados, { vinculo: l.vinculo, fechaIngreso: e.fecha_ingreso }));
+    const r = calcularPersona(e.horario as Horario, ps, feriadosDe(feriados, { id: l.empleado_id, vinculo: l.vinculo, fechaIngreso: e.fecha_ingreso }, p));
     const que = alCargar({ horas: Number(l.horas), aMano: l.horas_a_mano }, r.horas);
     if (que === "respetar") resumen.respetadas.push({ lineaId: l.id, nombre, horas: Number(l.horas), reloj: r.horas });
     if (que !== "cargar") continue;

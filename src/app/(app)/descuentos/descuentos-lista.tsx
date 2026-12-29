@@ -51,11 +51,6 @@ export function DescuentosLista({ descuentos, conPersona = false, className }: {
                         {d.terminadoEl && ` ${formatDateCompact(lang, d.terminadoEl)}`}
                       </Badge>
                     )}
-                    {!terminado && d.pendienteCents > 0 && (
-                      <Badge variant="destructive" className="font-normal">
-                        {tt("f_pendiente")} {formatMoney(d.pendienteCents)}
-                      </Badge>
-                    )}
                   </span>
                   {detalle.length > 0 && <span className="block text-xs text-muted-foreground">{detalle.join(" · ")}</span>}
                   {pct != null && (

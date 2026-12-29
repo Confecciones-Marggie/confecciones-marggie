@@ -59,8 +59,8 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 
 ## D. Feriados
 
-25. Los feriados no se trabajan y se pagan. Quien cobra por hora recibe las horas que le tocaban ese día según su horario, como un día completo (por ejemplo, 8 horas a una operaria). **Honorarios no cobra feriados** (Lil, 28 de diciembre de 2026).
-26. La app tiene un calendario del año con los feriados. Si se cambia un feriado por otro día (se trabaja el feriado y se descansa, por ejemplo, el lunes de carnaval), se marca en el calendario y la app paga el día de descanso en lugar del feriado, a quien ya trabajaba en la fecha del feriado. Un feriado trabajado entre semana vale día y medio: el 5 y el 10 de noviembre de 2026 dieron tres días (4 de enero, lunes de carnaval y miércoles de ceniza); el sábado 28 de noviembre dio el sábado de carnaval a quien trabaja los sábados. La app consulta feriados.io (como Ebony) y avisa de lo nuevo o trasladado; no cuenta hasta que se acepte.
+25. Los feriados no se trabajan y se pagan. Quien cobra por hora recibe las horas que le tocaban ese día según su horario, como un día completo (por ejemplo, 8 horas a una operaria). **Honorarios no cobra feriados**, salvo el que haya cambiado por otro día (regla 26).
+26. La app tiene un calendario del año con los feriados. Si se cambia un feriado por otro día (se trabaja el feriado y se descansa, por ejemplo, el lunes de carnaval), se marca en el calendario y la app paga el día de descanso en lugar del feriado, a quien ya trabajaba en la fecha del feriado. **El cambio no es obligatorio:** en el mismo feriado se marca quiénes lo cambiaron. Quien no lo cambió cobra el feriado en su fecha y no cobra el otro día si no lo trabaja; honorarios solo cobra si lo cambió. Si no se marca a nadie, vale para todos los de planilla. Un feriado trabajado entre semana vale día y medio: el 5 y el 10 de noviembre de 2026 dieron tres días (4 de enero, lunes de carnaval y miércoles de ceniza); el sábado 28 de noviembre dio el sábado de carnaval a quien trabaja los sábados. La app consulta feriados.io (como Ebony) y avisa de lo nuevo o trasladado; no cuenta hasta que se acepte.
 
 ## E. Períodos de pago
 
@@ -102,10 +102,10 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 40. Cada descuento se registra una sola vez: persona, tipo, a quién se le paga (banco, financiera…), monto por pago y desde cuándo. La app lo descuenta sola en cada pago. Cuándo termina depende del tipo:
    - **Interno y Claudin:** se conoce el saldo. Se anota al registrarlo y la app lo va bajando; al llegar a cero, deja de descontar sola. La app muestra una barra con lo pagado, en qué pago toca cada cuota, de cuánto es y cuándo termina (estimado).
    - **Todos los demás (bancos, financieras, aseguradoras, Otro):** no se conoce el saldo ni cuándo termina. Se descuenta sin fin hasta que el acreedor manda el **paz y salvo**; entonces Lil marca el descuento como terminado, con la fecha del paz y salvo, y deja de descontarse desde el siguiente pago. La app lleva cuánto se le ha descontado en total, por si hace falta cuadrar con el acreedor.
-41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente.
+41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente, desde el pago de la semana siguiente (no en el de ese viernes). La app ya propone esa fecha.
    **Quinta semana del mes:** en los meses con cinco pagos semanales, en la quinta semana solo se descuentan anticipos y ahorro navideño; los demás descuentos no.
 42. **Ahorro navideño:** voluntario, cada persona con su monto. La app lleva lo acumulado y se entrega la primera semana de diciembre.
-43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego Claudin, luego el préstamo hipotecario, luego el personal, luego las financieras (entre dos financieras, primero la más antigua), luego la aseguradora y por último Otro. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea. Lo atrasado se cobra en cuotas completas junto con la del pago; en la quinta semana no se toca. Interno y Claudin no se duplican: se siguen descontando hasta saldar.
+43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego Claudin, luego el préstamo hipotecario, luego el personal, luego las financieras (entre dos financieras, primero la más antigua), luego la aseguradora y por último Otro. Una cuota que no cabe completa no se descuenta y la app la marca para que Lil la vea. **No se cobra doble en el siguiente pago:** la persona lo resuelve con el banco o la financiera. Interno y Claudin se siguen descontando hasta saldar. No hay un mínimo que se le deje a la persona: si le quedan B/. 2.00, eso cobra (Lil, 29 de diciembre de 2026).
 
 ## I. Décimo tercer mes
 
@@ -138,14 +138,13 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 
 ## M. Preguntas pendientes
 
-- Honorarios que sí cambiaron feriados de noviembre: Lil arma el listado. Mientras tanto la app no les paga esos días; se ponen a mano en la línea.
-- ¿La Tienda también cambió los feriados de noviembre? La app aplica el cambio a todos los que cobran por hora en planilla.
-- ID del archivo del banco: en 16 personas activas el archivo actual lleva un número distinto a la cédula. Carlos decidió no copiarlo a las fichas (la app manda la cédula); se verifica después si a Banco General le importa.
-- Respondido por Lil (28 de diciembre de 2026): el tiempo después de la salida y los sábados se pagan a tarifa normal; las horas extra las deciden el Sr. Henry y Videlka; toda tardanza se descuenta, y se puede compensar quedándose después de la salida.
-- Respondido por Lil (28 de diciembre de 2026): después de la salida se paga por medias horas (4:20 no cuenta; 4:30, 5:00, 5:30 sí); llegar 7:40 paga 7.75 horas; las horas extra las decide Videlka y no se anotan. Zuleika Carrera, Omaira Moreno y Yara Santimateo trabajaron hasta la semana que cerró el 2 de diciembre. Honorarios se paga cada semana, aparte de la planilla.
-- Tres personas de honorarios siguen sin ficha (Gloria Ramos, Natacha Cano, Xenia Moron): Yolanda las agregó al cuadro el 29 de diciembre de 2026, pero incompletas. Falta también confirmar la lista de honorarios y cómo se les paga.
-- **Preguntado por correo a Lil y Yolanda el 29 de diciembre de 2026** (sin respuesta aún): datos de esas tres personas, lista de honorarios, quiénes cambiaron los feriados, cobro de lo atrasado, anticipos dados un jueves e ID del archivo del banco.
-- Decidido por Carlos (29 de diciembre de 2026): por ahora cada salida tarde se sigue revisando caso por caso (regla 21); la app no la suma sola.
-- Por verificar con el equipo (Carlos, 29 de diciembre de 2026): ¿todas las operarias cambian los feriados en conjunto? La app lo aplica a todos los de planilla por hora. Si hay excepciones, agregar a cada feriado «¿quiénes lo cambiaron?».
-- Por decidir con Lil (Carlos, 29 de diciembre de 2026): lo atrasado de un descuento se cobra todo junto apenas alcance, aunque el neto quede casi en cero. ¿Máximo una cuota atrasada por pago, o dejarle siempre un mínimo a la persona? Conviene saberlo antes del pago del 8 de enero de 2027.
-- Por preguntar a Lil: un anticipo dado un jueves, ¿se descuenta al día siguiente o desde la otra semana? Hoy la fecha sale puesta en el día en que se anota.
+- **¿Quiénes cambiaron los feriados de noviembre?** No todos lo hicieron (Lil, 29 de diciembre de 2026). La Tienda sí, completa. Falta la lista, también la de honorarios. Se marca en Settings → Feriados, en cada uno: 5, 10 y 28 de noviembre. El lunes 4 de enero entra en el pago del 8 de enero de 2027; sin lista, la app se lo paga a todos los de planilla por hora y a nadie de honorarios.
+- **Fondo de horas de la Tienda:** tienen horas acumuladas de los domingos y con ellas compensan ausencias (Lil, 29 de diciembre de 2026). La app no lo lleva: mientras tanto Lil pone las horas a mano. Falta saber cuántas tiene cada una y quién lleva la cuenta.
+- **Sharon, Denia y Maria Ilsa:** sus horas de cada semana salen del libro del Sr. Henry, no del reloj. Se ponen a mano en la planilla.
+
+### Respondido
+
+- Lil (28 de diciembre de 2026): el tiempo después de la salida y los sábados se pagan a tarifa normal, por medias horas (4:20 no cuenta; 4:30, 5:00, 5:30 sí). Las horas extra las decide Videlka y no se anotan. Toda tardanza se descuenta (llegar 7:40 paga 7.75 horas) y se puede compensar quedándose después. Zuleika Carrera, Omaira Moreno y Yara Santimateo trabajaron hasta la semana que cerró el 2 de diciembre.
+- Carlos (29 de diciembre de 2026): cada salida tarde se revisa caso por caso (regla 21); la app no la suma sola.
+- Lil (29 de diciembre de 2026): la lista de honorarios está completa (las 14 personas más Gloria Ramos, Natacha Cano y Xenia Moron). Se les paga por ACH, cada semana, aparte de la planilla. Enelda Nuñez cobra por hora y es el 1114 en el reloj.
+- Yolanda (29 de diciembre de 2026): completó en el cuadro los datos de Gloria, Natacha y Xenia. En los depósitos el banco solo mira el número de cuenta, no la cédula: el ID distinto de algunas personas no importa.

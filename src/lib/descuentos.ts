@@ -15,8 +15,6 @@ export interface Descuento {
   acreedor: string | null;
   montoCents: number;
   saldoCents: number | null;
-  /** Lo que no alcanzó en pagos anteriores: se suma al próximo. */
-  pendienteCents: number;
   desde: string | null;
   terminadoEl: string | null;
   notas: string | null;
@@ -36,8 +34,6 @@ export interface DescuentoInput {
   acreedor: string;
   monto: string;
   saldo: string;
-  /** Vacío = nada atrasado. Solo los que no llevan saldo. */
-  pendiente: string;
   desde: string;
   terminadoEl: string;
   notas: string;
@@ -49,6 +45,18 @@ export const llevaSaldo = (tipo: TipoDescuento) => tipo === "interno" || tipo ==
 export const estaTerminado = (d: Pick<Descuento, "terminadoEl" | "saldoCents">, hoy: string) =>
   d.saldoCents === 0 || (d.terminadoEl != null && d.terminadoEl <= hoy);
 
+/**
+ * Desde cuándo descontar uno nuevo: hoy. Un anticipo dado jueves o viernes se
+ * descuenta en el pago de la otra semana, no en el de ese viernes (regla 41).
+ */
+export function desdeSugerido(tipo: TipoDescuento, hoy: string): string {
+  const d = new Date(`${hoy}T00:00:00Z`);
+  const dia = d.getUTCDay();
+  if (tipo !== "interno" || dia < 4 || dia > 5) return hoy;
+  d.setUTCDate(d.getUTCDate() + 6 - dia);
+  return d.toISOString().slice(0, 10);
+}
+
 /** Más de esto no se lista (casi 10 años de semanas): el fin queda sin calcular. */
 const MAX_CUOTAS = 500;
 
@@ -57,19 +65,19 @@ const MAX_CUOTAS = 500;
  * 40 y 41). `ultimo` es el último período ya cerrado de su planilla.
  */
 export function cuotasPorVenir(
-  d: Pick<Descuento, "tipo" | "montoCents" | "saldoCents" | "pendienteCents" | "desde" | "terminadoEl">,
+  d: Pick<Descuento, "tipo" | "montoCents" | "saldoCents" | "desde" | "terminadoEl">,
   tipo: TipoPlanilla,
   ultimo: Pick<Periodo, "hasta">,
   libres: string[] = []
 ): Cuota[] {
   const cuotas: Cuota[] = [];
-  let falta = d.saldoCents ?? d.montoCents + d.pendienteCents;
+  let falta = d.saldoCents ?? d.montoCents;
   let p = periodoSiguiente(tipo, ultimo, libres);
   while (d.desde && p.fechaPago < d.desde) p = periodoSiguiente(tipo, p, libres);
   for (; falta > 0 && cuotas.length < MAX_CUOTAS; p = periodoSiguiente(tipo, p, libres)) {
     if (d.terminadoEl && p.fechaPago >= d.terminadoEl) break;
     if (d.tipo !== "interno" && esQuintaSemana(tipo, p)) continue;
-    const montoCents = d.saldoCents == null ? falta : Math.min(d.montoCents, falta);
+    const montoCents = Math.min(d.montoCents, falta);
     cuotas.push({ ...p, montoCents });
     falta -= montoCents;
   }
@@ -103,15 +111,11 @@ export function limpiarDescuento(input: DescuentoInput) {
     if (!saldo && terminadoEl && /^0*(\.0*)?$/.test(input.saldo.trim())) saldo = 0;
     if (saldo == null || saldo >= 1_000_000_000) throw new Error("Pon cuánto debe en total");
   }
-  const pendienteTexto = llevaSaldo(input.tipo) ? "" : input.pendiente.trim();
-  const pendiente = /^0*(\.0*)?$/.test(pendienteTexto) ? 0 : parseMoneyToCents(pendienteTexto);
-  if (pendiente == null || pendiente >= 100_000_000) throw new Error("Lo atrasado no es válido");
   return {
     tipo: input.tipo,
     acreedor,
     monto_cents: monto,
     saldo_cents: saldo,
-    pendiente_cents: pendiente,
     desde: fecha(input.desde),
     terminado_el: terminadoEl,
     notas: input.notas.trim().slice(0, 500) || null,

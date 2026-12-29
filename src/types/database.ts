@@ -164,7 +164,6 @@ export type Database = {
           id: string
           monto_cents: number
           notas: string | null
-          pendiente_cents: number
           saldo_cents: number | null
           terminado_el: string | null
           tipo: string
@@ -179,7 +178,6 @@ export type Database = {
           id?: string
           monto_cents: number
           notas?: string | null
-          pendiente_cents?: number
           saldo_cents?: number | null
           terminado_el?: string | null
           tipo: string
@@ -193,7 +191,6 @@ export type Database = {
           id?: string
           monto_cents?: number
           notas?: string | null
-          pendiente_cents?: number
           saldo_cents?: number | null
           terminado_el?: string | null
           tipo?: string
@@ -355,6 +352,7 @@ export type Database = {
       }
       feriados: {
         Row: {
+          cambiaron: string[] | null
           created_at: string
           fecha: string
           id: string
@@ -364,6 +362,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          cambiaron?: string[] | null
           created_at?: string
           fecha: string
           id?: string
@@ -372,6 +371,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          cambiaron?: string[] | null
           created_at?: string
           fecha?: string
           id?: string

@@ -8,7 +8,8 @@ const linea: Linea = {
   vinculo: "planilla", formaPago: "hora", tarifaHoraCents: 313, sueldoMensualCents: null, horas: 40, horasAMano: false, diasDescontados: 0,
   ajusteCents: 500, ajusteMotivo: "Bono", brutoCents: 13_020, cssCents: 1_269, seCents: 163, isrCents: 0, descuentosCents: 2_000, netoCents: 9_588, sinCuenta: false,
   descuentos: [
-    { id: "a", tipo: "financiera", acreedor: "Fin", debidoCents: 3_000, atrasadoCents: 2_000, montoCents: 2_000, motivo: "no_alcanzo" },
+    { id: "a", tipo: "financiera", acreedor: "Fin", debidoCents: 2_000, montoCents: 2_000 },
+    { id: "c", tipo: "financiera", acreedor: "Fin 2", debidoCents: 1_000, montoCents: 0, motivo: "no_alcanzo" },
     { id: "b", tipo: "personal", acreedor: "Banco", debidoCents: 900, montoCents: 0, motivo: "quinta_semana" },
   ],
 };
@@ -20,7 +21,7 @@ describe("comprobante", () => {
     const { gana, descuenta } = filasComprobante("semanal", linea);
     expect(suma(gana)).toBe(linea.brutoCents);
     expect(suma(gana) - suma(descuenta)).toBe(linea.netoCents);
-    expect(descuenta.map(([l]) => l)).toEqual(["Seguro Social 9.75 %", "Seguro Educativo 1.25 %", "Fin (incluye atrasado; quedó pendiente $10.00)"]);
+    expect(descuenta.map(([l]) => l)).toEqual(["Seguro Social 9.75 %", "Seguro Educativo 1.25 %", "Fin", "Fin 2 (el pago no alcanzó para $10.00)"]);
   });
   it("sueldo fijo con un día descontado", () => {
     const l = { ...linea, formaPago: "fijo" as const, sueldoMensualCents: 70_000, diasDescontados: 1, ajusteCents: 0 };
