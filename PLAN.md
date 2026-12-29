@@ -53,7 +53,9 @@ Falta:
 - Mismas reglas que Ebony (CSS, seguro educativo, décimo, vacaciones, horas
   extra), con **períodos semanales además de quincenales**.
 - Cada período se arma desde Asistencia, se revisa y se cierra.
-- Préstamos/descuentos en cuotas por período.
+- [x] Préstamos y descuentos: pantalla propia y bloque en la ficha (agregar,
+  editar, terminar con el paz y salvo). Falta pasar al siguiente pago lo que
+  no alcanzó (regla 43).
 
 ## Fase 5 — Almacén
 

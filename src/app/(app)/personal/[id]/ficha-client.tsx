@@ -1,20 +1,23 @@
 "use client";
 
 import * as React from "react";
-import { Pencil } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FormSection } from "@/components/shared/form-section";
-import { BackLink, EmptyState, PAGE_CLASS } from "@/components/shared/page-header";
+import { BackLink, EmptyState, PAGE_CLASS, ShowToggle } from "@/components/shared/page-header";
 import { useLang } from "@/context/language-context";
-import { formatDateCompact } from "@/lib/format";
+import { estaTerminado, type Descuento } from "@/lib/descuentos";
+import { formatDateCompact, hoyPanama } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { cedulaSinGuiones, formatMoney } from "@/lib/personal";
 import { ICON } from "@/lib/ui/concepts";
 import { cn } from "@/lib/utils";
 import type { Cargo, Empleado, EmpleadoPago } from "@/types/personal";
+import { DescuentoDialog } from "../../descuentos/descuento-dialog";
+import { DescuentosLista } from "../../descuentos/descuentos-lista";
 import { EmpleadoFormDialog } from "../empleado-form-dialog";
 import { areaLabel, contratoLabel, formaPagoLabel, frecuenciaLabel, horarioHint, horarioLabel, sexoLabel, tipoCuentaLabel, vinculoLabel } from "../labels";
 import { PagoDialog } from "./pago-dialog";
@@ -35,7 +38,7 @@ const GRID = "grid grid-cols-1 gap-x-8 gap-y-4 min-[480px]:grid-cols-2 lg:grid-c
 const CARD = "rounded-lg border border-border bg-card p-4";
 const LINK = "text-primary hover:underline";
 
-export function FichaClient({ empleado: e, cargos, pago, canPay }: { empleado: Empleado; cargos: Cargo[]; pago: EmpleadoPago | null; canPay: boolean }) {
+export function FichaClient({ empleado: e, cargos, pago, descuentos, canPay }: { empleado: Empleado; cargos: Cargo[]; pago: EmpleadoPago | null; descuentos: Descuento[]; canPay: boolean }) {
   const { lang } = useLang();
   const tt = (k: keyof typeof strings.personal) => t(lang, strings.personal[k]);
   const date = (iso: string | null) => (iso ? formatDateCompact(lang, iso) : null);
@@ -134,6 +137,8 @@ export function FichaClient({ empleado: e, cargos, pago, canPay }: { empleado: E
         </div>
       )}
 
+      {canPay && <DescuentosBloque empleado={e} descuentos={descuentos} />}
+
       <div className={CARD}>
         <FormSection icon={ICON.owner} title={tt("sec_person")}>
           <dl className={GRID}>
@@ -159,6 +164,34 @@ export function FichaClient({ empleado: e, cargos, pago, canPay }: { empleado: E
 
       <EmpleadoFormDialog empleado={e} cargos={cargos} open={editing} onOpenChange={setEditing} />
       {canPay && <PagoDialog empleado={e} pago={pago} open={editingPay} onOpenChange={setEditingPay} />}
+    </div>
+  );
+}
+
+/** Lo que se le descuenta en cada pago: lo vigente; lo terminado, solo si se pide. */
+function DescuentosBloque({ empleado: e, descuentos }: { empleado: Empleado; descuentos: Descuento[] }) {
+  const { lang } = useLang();
+  const tt = (k: keyof typeof strings.descuentos) => t(lang, strings.descuentos[k]);
+  const [adding, setAdding] = React.useState(false);
+  const [terminados, setTerminados] = React.useState(false);
+  const vigentes = descuentos.filter((d) => !estaTerminado(d, hoyPanama()));
+  const rows = terminados ? descuentos : vigentes;
+  return (
+    <div className={CARD}>
+      <FormSection
+        icon={ICON.deduction}
+        title={tt("title")}
+        action={
+          <Button size="sm" variant="outline" className="h-7 px-2 text-xs" onClick={() => setAdding(true)}>
+            <Plus className="size-3.5" />
+            {tt("add_short")}
+          </Button>
+        }
+      >
+        {rows.length === 0 ? <EmptyState>{tt("empty_person")}</EmptyState> : <DescuentosLista descuentos={rows} />}
+        {vigentes.length < descuentos.length && <ShowToggle checked={terminados} onChange={setTerminados} label={tt("show_terminados")} />}
+      </FormSection>
+      {adding && <DescuentoDialog persona={{ id: e.id, nombre: `${e.nombre} ${e.apellido}` }} onClose={() => setAdding(false)} />}
     </div>
   );
 }

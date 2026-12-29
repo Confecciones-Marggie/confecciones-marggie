@@ -49,3 +49,6 @@ export function formatDateTimeCompact(lang: Lang, iso: string): string {
   const time = d.toLocaleTimeString(lang === "en" ? "en-US" : "es-PA", { hour: "numeric", minute: "2-digit", timeZone: "America/Panama" });
   return `${formatDateCompact(lang, day)}, ${time}`;
 }
+
+/** Hoy en Panamá, `YYYY-MM-DD`. */
+export const hoyPanama = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Panama" });

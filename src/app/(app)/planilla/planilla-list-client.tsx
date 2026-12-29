@@ -15,7 +15,7 @@ import { Field } from "@/components/shared/field";
 import { ADD_BUTTON_CLASS, AddLabel, EmptyState, PAGE_CLASS, PageHeader } from "@/components/shared/page-header";
 import { RowIcon } from "@/components/shared/row-icon";
 import { useLang } from "@/context/language-context";
-import { formatDateCompact } from "@/lib/format";
+import { formatDateCompact, hoyPanama } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { formatMoney } from "@/lib/personal";
 import { TIPOS_PLANILLA, periodoDe, type TipoPlanilla } from "@/lib/planilla";
@@ -24,9 +24,6 @@ import { useFormErrors } from "@/lib/ui/use-form-errors";
 import type { PlanillaResumen } from "@/services/planilla";
 import { crearPlanillaAction } from "./actions";
 import { periodoLabel, tipoLabel } from "./labels";
-
-/** Hoy en Panamá, `YYYY-MM-DD`. */
-const hoy = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Panama" });
 
 /** La lista de pagos, el más reciente arriba. Cada fila abre su detalle. */
 export function PlanillaListClient({ planillas, feriadosPorRevisar }: { planillas: PlanillaResumen[]; feriadosPorRevisar: number }) {
@@ -99,7 +96,7 @@ function NuevaPlanillaDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
   const router = useRouter();
   const [tipo, setTipo] = React.useState<TipoPlanilla>("semanal");
-  const [fecha, setFecha] = React.useState(hoy);
+  const [fecha, setFecha] = React.useState(hoyPanama);
   const [submitting, setSubmitting] = React.useState(false);
   const { error, validate, clear } = useFormErrors<"fecha">();
 
