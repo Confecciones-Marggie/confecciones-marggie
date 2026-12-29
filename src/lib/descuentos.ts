@@ -10,6 +10,8 @@ export interface Descuento {
   acreedor: string | null;
   montoCents: number;
   saldoCents: number | null;
+  /** Lo que no alcanzó en pagos anteriores: se suma al próximo. */
+  pendienteCents: number;
   desde: string | null;
   terminadoEl: string | null;
   notas: string | null;
@@ -25,6 +27,8 @@ export interface DescuentoInput {
   acreedor: string;
   monto: string;
   saldo: string;
+  /** Vacío = nada atrasado. Solo los que no llevan saldo. */
+  pendiente: string;
   desde: string;
   terminadoEl: string;
   notas: string;
@@ -57,11 +61,15 @@ export function limpiarDescuento(input: DescuentoInput) {
     if (!saldo && terminadoEl && /^0*(\.0*)?$/.test(input.saldo.trim())) saldo = 0;
     if (saldo == null || saldo >= 1_000_000_000) throw new Error("Pon cuánto debe en total");
   }
+  const pendienteTexto = llevaSaldo(input.tipo) ? "" : input.pendiente.trim();
+  const pendiente = /^0*(\.0*)?$/.test(pendienteTexto) ? 0 : parseMoneyToCents(pendienteTexto);
+  if (pendiente == null || pendiente >= 100_000_000) throw new Error("Lo atrasado no es válido");
   return {
     tipo: input.tipo,
     acreedor,
     monto_cents: monto,
     saldo_cents: saldo,
+    pendiente_cents: pendiente,
     desde: fecha(input.desde),
     terminado_el: terminadoEl,
     notas: input.notas.trim().slice(0, 500) || null,

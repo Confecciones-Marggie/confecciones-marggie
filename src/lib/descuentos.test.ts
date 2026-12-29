@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { estaTerminado, limpiarDescuento, type DescuentoInput } from "./descuentos";
 
-const base: DescuentoInput = { tipo: "interno", acreedor: " Anticipo ", monto: "25", saldo: "100", desde: "2027-01-07", terminadoEl: "", notas: "" };
+const base: DescuentoInput = { tipo: "interno", acreedor: " Anticipo ", monto: "25", saldo: "100", pendiente: "", desde: "2027-01-07", terminadoEl: "", notas: "" };
 
 describe("limpiarDescuento", () => {
   it("un anticipo lleva saldo y monto en centavos", () => {
@@ -16,6 +16,13 @@ describe("limpiarDescuento", () => {
   it("un banco no lleva saldo y exige a quién se le paga", () => {
     expect(limpiarDescuento({ ...base, tipo: "financiera", acreedor: "X", saldo: "100" }).saldo_cents).toBeNull();
     expect(() => limpiarDescuento({ ...base, tipo: "financiera", acreedor: " " })).toThrow();
+  });
+  it("lo atrasado: solo en los que no llevan saldo; vacío es cero", () => {
+    const banco = { ...base, tipo: "personal" as const, acreedor: "Banco" };
+    expect(limpiarDescuento(banco).pendiente_cents).toBe(0);
+    expect(limpiarDescuento({ ...banco, pendiente: "37.50" }).pendiente_cents).toBe(3750);
+    expect(limpiarDescuento({ ...base, pendiente: "37.50" }).pendiente_cents).toBe(0);
+    expect(() => limpiarDescuento({ ...banco, pendiente: "-1" })).toThrow();
   });
   it("rechaza montos y fechas inválidas", () => {
     expect(() => limpiarDescuento({ ...base, monto: "0" })).toThrow();

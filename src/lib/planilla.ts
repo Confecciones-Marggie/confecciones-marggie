@@ -113,6 +113,8 @@ export interface DescuentoVigente {
   montoCents: number;
   /** Solo interno y Claudin. */
   saldoCents: number | null;
+  /** Cuotas de pagos anteriores que no alcanzaron (solo los que no llevan saldo). */
+  pendienteCents: number;
   /** Para desempatar dentro del mismo tipo: el más antiguo primero. */
   desde: string | null;
   createdAt: string;
@@ -122,8 +124,10 @@ export interface DescuentoAplicado {
   id: string;
   tipo: TipoDescuento;
   acreedor: string | null;
-  /** Lo que tocaba descontar. */
+  /** Lo que tocaba descontar, con lo atrasado. */
   debidoCents: number;
+  /** La parte que viene de pagos anteriores. */
+  atrasadoCents?: number;
   /** Lo que se descontó (0 si no alcanzó o no toca esta semana). */
   montoCents: number;
   motivo?: "no_alcanzo" | "quinta_semana";
@@ -140,19 +144,22 @@ function ordenar(ds: DescuentoVigente[]): DescuentoVigente[] {
 }
 
 /**
- * Descuenta en orden de prioridad mientras alcance el neto. Un descuento que
- * no cabe completo no se hace y queda marcado («no alcanzó») para que Lil lo
- * vea; los de menor prioridad que sí caben se siguen descontando.
+ * Descuenta en orden de prioridad mientras alcance el neto. Una cuota que no
+ * cabe completa no se hace: queda marcada («no alcanzó») y, al cerrar, pasa al
+ * siguiente pago (regla 43). Lo atrasado se cobra junto con la cuota, en
+ * cuotas completas. Los de menor prioridad que sí caben se siguen descontando.
  */
 export function aplicarDescuentos(disponibleCents: number, ds: DescuentoVigente[], quintaSemana: boolean): DescuentoAplicado[] {
   let libre = Math.max(0, disponibleCents);
   return ordenar(ds).map((d) => {
     const debido = d.saldoCents == null ? d.montoCents : Math.min(d.montoCents, d.saldoCents);
-    const base = { id: d.id, tipo: d.tipo, acreedor: d.acreedor, debidoCents: debido };
+    const atrasado = d.saldoCents == null ? d.pendienteCents : 0;
+    const total = debido + atrasado;
+    const base = { id: d.id, tipo: d.tipo, acreedor: d.acreedor, debidoCents: total, ...(atrasado > 0 && { atrasadoCents: atrasado }) };
     if (quintaSemana && d.tipo !== "interno") return { ...base, montoCents: 0, motivo: "quinta_semana" as const };
-    if (debido > libre) return { ...base, montoCents: 0, motivo: "no_alcanzo" as const };
-    libre -= debido;
-    return { ...base, montoCents: debido };
+    const monto = total <= libre ? total : Math.floor(libre / debido) * debido;
+    libre -= monto;
+    return monto === total ? { ...base, montoCents: monto } : { ...base, montoCents: monto, motivo: "no_alcanzo" as const };
   });
 }
 

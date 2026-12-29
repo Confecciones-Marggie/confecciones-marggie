@@ -54,8 +54,8 @@ Falta:
   extra), con **períodos semanales además de quincenales**.
 - Cada período se arma desde Asistencia, se revisa y se cierra.
 - [x] Préstamos y descuentos: pantalla propia y bloque en la ficha (agregar,
-  editar, terminar con el paz y salvo). Falta pasar al siguiente pago lo que
-  no alcanzó (regla 43).
+  editar, terminar con el paz y salvo). Lo que no alcanza pasa
+  al siguiente pago (regla 43).
 
 ## Fase 5 — Almacén
 

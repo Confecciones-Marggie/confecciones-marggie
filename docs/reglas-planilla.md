@@ -105,7 +105,7 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente.
    **Quinta semana del mes:** en los meses con cinco pagos semanales, en la quinta semana solo se descuentan anticipos y ahorro navideño; los demás descuentos no.
 42. **Ahorro navideño:** voluntario, cada persona con su monto. La app lleva lo acumulado y se entrega la primera semana de diciembre.
-43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego Claudin, luego el préstamo hipotecario, luego el personal, luego las financieras (entre dos financieras, primero la más antigua), luego la aseguradora y por último Otro. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea.
+43. Si en un pago el neto no alcanza para todos los descuentos, se descuentan en el orden de la regla 39: primero lo interno (el anticipo antes que nada), luego Claudin, luego el préstamo hipotecario, luego el personal, luego las financieras (entre dos financieras, primero la más antigua), luego la aseguradora y por último Otro. Lo que no alcanzó se pasa al siguiente pago y la app lo marca para que Lil lo vea. Lo atrasado se cobra en cuotas completas junto con la del pago; en la quinta semana no se toca. Interno y Claudin no se duplican: se siguen descontando hasta saldar.
 
 ## I. Décimo tercer mes
 

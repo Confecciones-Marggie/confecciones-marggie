@@ -29,6 +29,7 @@ export async function getDescuentos(empleadoId?: string): Promise<Descuento[]> {
       acreedor: d.acreedor,
       montoCents: d.monto_cents,
       saldoCents: d.saldo_cents,
+      pendienteCents: d.pendiente_cents,
       desde: d.desde,
       terminadoEl: d.terminado_el,
       notas: d.notas,

@@ -43,6 +43,7 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
     acreedor: descuento?.acreedor ?? "",
     monto: centsToInput(descuento?.montoCents),
     saldo: centsToInput(descuento?.saldoCents),
+    pendiente: descuento?.pendienteCents ? centsToInput(descuento.pendienteCents) : "",
     desde: descuento ? (descuento.desde ?? "") : hoyPanama(),
     terminadoEl: descuento?.terminadoEl ?? "",
     notas: descuento?.notas ?? "",
@@ -137,6 +138,11 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
             <Field label={tt("f_monto")} required error={error("monto")}>
               <MoneyInput value={form.monto} onValueChange={(v) => { set("monto", v); clear("monto"); }} />
             </Field>
+            {descuento && !conSaldo && (
+              <Field label={tt("f_pendiente")} hint={tt("f_pendiente_hint")}>
+                <MoneyInput value={form.pendiente} onValueChange={(v) => set("pendiente", v)} />
+              </Field>
+            )}
             <Field label={tt("f_desde")} icon={ICON.date} hint={tt("f_desde_hint")}>
               <Input type="date" value={form.desde} onChange={(ev) => set("desde", ev.target.value)} />
             </Field>

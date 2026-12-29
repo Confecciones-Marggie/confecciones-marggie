@@ -151,6 +151,7 @@ async function descuentosVigentes(empleadoIds: string[], fechaPago: string): Pro
       acreedor: d.acreedor,
       montoCents: d.monto_cents,
       saldoCents: d.saldo_cents,
+      pendienteCents: d.pendiente_cents,
       desde: d.desde,
       createdAt: d.created_at,
     });

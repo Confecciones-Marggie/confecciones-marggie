@@ -134,6 +134,7 @@ export type Database = {
           id: string
           monto_cents: number
           notas: string | null
+          pendiente_cents: number
           saldo_cents: number | null
           terminado_el: string | null
           tipo: string
@@ -148,6 +149,7 @@ export type Database = {
           id?: string
           monto_cents: number
           notas?: string | null
+          pendiente_cents?: number
           saldo_cents?: number | null
           terminado_el?: string | null
           tipo: string
@@ -161,6 +163,7 @@ export type Database = {
           id?: string
           monto_cents?: number
           notas?: string | null
+          pendiente_cents?: number
           saldo_cents?: number | null
           terminado_el?: string | null
           tipo?: string
