@@ -30,6 +30,8 @@ Hecho (migración `20261212120000_personal.sql`):
   reloj, cargo, horario, vínculo, frecuencia, jubilado, contrato, activo /
   salida) y `empleado_pago` (forma de pago, tarifa o sueldo en centavos,
   banco y cuenta del ACH; RLS solo `planilla`).
+- Ficha con la forma de Ebony: tarjeta de la persona arriba (cargo, área y
+  tarifa) y debajo Trabajo, Pago y Datos personales en columnas.
 - Lista con búsqueda (nombre, cédula, número) y filtros (área, frecuencia,
   inactivos); ficha; alta y edición; diálogo de Pago para Planilla.
 

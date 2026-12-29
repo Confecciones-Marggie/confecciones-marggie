@@ -217,6 +217,8 @@ export const strings = {
     f_banco: { es: "Banco", en: "Bank" },
     f_tipo_cuenta: { es: "Tipo de cuenta", en: "Account type" },
     f_cuenta: { es: "Número de cuenta", en: "Account number" },
+    f_cuenta_banco: { es: "Cuenta de banco", en: "Bank account" },
+    not_set: { es: "Sin dato", en: "Not set" },
     f_beneficiario: { es: "ID del beneficiario", en: "Beneficiary ID" },
     f_beneficiario_hint: { es: "Solo si en el banco no es la cédula sin guiones.", en: "Only if the bank doesn't use the ID number without dashes." },
     choose: { es: "Escoger", en: "Choose" },
