@@ -1,0 +1,186 @@
+"use client";
+
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import toast from "react-hot-toast";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useConfirm } from "@/components/shared/confirm-dialog";
+import { EmptyState, PAGE_CLASS, PageHeader } from "@/components/shared/page-header";
+import { useLang } from "@/context/language-context";
+import { formatDateCompact } from "@/lib/format";
+import { t, strings } from "@/lib/i18n";
+import { formatMoney } from "@/lib/personal";
+import { matchesSearch } from "@/lib/search";
+import type { Linea, PlanillaDetalle } from "@/services/planilla";
+import { cerrarAction, eliminarAction, recalcularAction } from "../actions";
+import { periodoLabel, tipoLabel } from "../labels";
+import { ImportarPonchadas } from "./importar-ponchadas";
+import { LineaDialog } from "./linea-dialog";
+
+const COLS = "md:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]";
+
+/**
+ * Un pago: una línea por persona con lo que gana, lo de ley, los descuentos y
+ * el neto. En borrador, cada línea se abre para poner horas, días o un ajuste.
+ */
+export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetalle }) {
+  const { lang } = useLang();
+  const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
+  const router = useRouter();
+  const { confirm, dialog: confirmDialog } = useConfirm();
+  const [query, setQuery] = React.useState("");
+  const [editing, setEditing] = React.useState<Linea | null>(null);
+  const [busy, setBusy] = React.useState(false);
+  const abierta = p.estado === "borrador";
+
+  const rows = p.lineas.filter(
+    (l) => !query.trim() || matchesSearch(l.nombre, query) || l.cedula.includes(query.trim().toUpperCase()) || String(l.numero ?? "") === query.trim()
+  );
+  const sum = (f: (l: Linea) => number) => p.lineas.reduce((s, l) => s + f(l), 0);
+  const ley = (l: Linea) => l.cssCents + l.seCents + l.isrCents;
+  const pendientes = p.lineas.filter((l) => l.descuentos.some((d) => d.motivo === "no_alcanzo")).length;
+
+  async function act(fn: () => Promise<{ ok: true } | { ok: false; error: string }>, ok: string) {
+    setBusy(true);
+    const res = await fn();
+    setBusy(false);
+    if (res.ok) toast.success(ok);
+    else toast.error(res.error);
+    return res.ok;
+  }
+
+  return (
+    <div className={PAGE_CLASS}>
+      <PageHeader
+        back={{ href: "/planilla", label: tt("back") }}
+        title={
+          <>
+            {tipoLabel(lang, p.tipo)}
+            <Badge variant={abierta ? "warning" : "success"} className="font-normal">
+              {tt(p.estado)}
+            </Badge>
+          </>
+        }
+        meta={`${periodoLabel(lang, p)} · ${tt("pago")} ${formatDateCompact(lang, p.fechaPago)}`}
+        action={
+          abierta && (
+            <>
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={busy}
+                onClick={async () => {
+                  if (!(await confirm({ title: tt("delete_title"), message: tt("delete_msg"), confirmLabel: tt("delete"), destructive: true }))) return;
+                  if (await act(() => eliminarAction(p.id), tt("deleted"))) router.push("/planilla");
+                }}
+              >
+                {tt("delete")}
+              </Button>
+              {p.lineas.some((l) => l.formaPago === "hora") && <ImportarPonchadas planillaId={p.id} disabled={busy} />}
+              <Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => recalcularAction(p.id), tt("recalc_done"))}>
+                {tt("recalc")}
+              </Button>
+              <Button
+                size="sm"
+                disabled={busy}
+                onClick={async () => {
+                  if (!(await confirm({ title: tt("close_title"), message: tt("close_msg"), confirmLabel: tt("close") }))) return;
+                  await act(() => cerrarAction(p.id), tt("closed_ok"));
+                }}
+              >
+                {tt("close")}
+              </Button>
+            </>
+          )
+        }
+      />
+
+      {(p.quintaSemana || pendientes > 0) && (
+        <div className="flex flex-wrap gap-2 text-sm">
+          {p.quintaSemana && <Badge variant="secondary">{tt("quinta")}</Badge>}
+          {pendientes > 0 && (
+            <Badge variant="destructive">
+              {tt("pendientes")}: {pendientes}
+            </Badge>
+          )}
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          [tt("col_bruto"), sum((l) => l.brutoCents)],
+          [tt("col_ley"), sum(ley)],
+          [tt("col_desc"), sum((l) => l.descuentosCents)],
+          [tt("col_neto"), sum((l) => l.netoCents)],
+        ].map(([label, cents]) => (
+          <div key={label} className="rounded-lg border border-border bg-card px-4 py-3">
+            <p className="text-xs text-muted-foreground">{label}</p>
+            <p className="text-lg font-semibold text-foreground tabular-nums">{formatMoney(cents as number)}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="relative">
+        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input className="pl-9" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tt("search")} aria-label={tt("search")} />
+      </div>
+
+      {rows.length === 0 ? (
+        <EmptyState>{tt("no_results")}</EmptyState>
+      ) : (
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className={`hidden gap-4 border-b border-border px-4 py-2.5 text-xs text-muted-foreground md:grid ${COLS}`}>
+            <span>{tt("col_person")}</span>
+            <span className="text-right">{tt("col_horas")}</span>
+            <span className="text-right">{tt("col_bruto")}</span>
+            <span className="text-right">{tt("col_ley")}</span>
+            <span className="text-right">{tt("col_desc")}</span>
+            <span className="text-right">{tt("col_neto")}</span>
+          </div>
+          <ul className="divide-y divide-border">
+            {rows.map((l) => (
+              <li key={l.id}>
+                <button
+                  type="button"
+                  onClick={() => setEditing(l)}
+                  className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 text-left text-sm transition-colors hover:bg-muted/40 ${COLS}`}
+                >
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-2 font-medium text-foreground">
+                      <span className="truncate">{l.nombre}</span>
+                      {l.sinCuenta && <Badge variant="warning" className="font-normal">{tt("sin_cuenta")}</Badge>}
+                      {l.descuentos.some((d) => d.motivo === "no_alcanzo") && <Badge variant="destructive" className="font-normal">{tt("no_alcanzo")}</Badge>}
+                    </span>
+                    <span className="block truncate text-xs text-muted-foreground">
+                      {l.numero != null && `#${l.numero} · `}
+                      {l.cedula}
+                    </span>
+                  </span>
+                  <span className="hidden text-right text-muted-foreground tabular-nums md:block">
+                    {l.formaPago === "hora" ? `${l.horas} ${tt("horas")}` : l.diasDescontados ? `−${l.diasDescontados} d` : tt("sueldo_fijo")}
+                  </span>
+                  <span className="hidden text-right tabular-nums md:block">{formatMoney(l.brutoCents)}</span>
+                  <span className="hidden text-right text-muted-foreground tabular-nums md:block">{formatMoney(ley(l))}</span>
+                  <span className="hidden text-right text-muted-foreground tabular-nums md:block">{formatMoney(l.descuentosCents)}</span>
+                  <span className="text-right font-medium text-foreground tabular-nums">
+                    {formatMoney(l.netoCents)}
+                    <span className="block text-xs font-normal text-muted-foreground md:hidden">
+                      {l.formaPago === "hora" ? `${l.horas} ${tt("horas")}` : tt("sueldo_fijo")}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <LineaDialog planillaId={p.id} linea={editing} readOnly={!abierta} onOpenChange={(o) => !o && setEditing(null)} />
+      {confirmDialog}
+    </div>
+  );
+}

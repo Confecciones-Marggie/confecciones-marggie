@@ -88,6 +88,94 @@ export type Database = {
         }
         Relationships: []
       }
+      descuento_pagos: {
+        Row: {
+          created_at: string
+          descuento_id: string
+          monto_cents: number
+          planilla_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          descuento_id: string
+          monto_cents: number
+          planilla_id: string
+        }
+        Update: {
+          created_at?: string
+          descuento_id?: string
+          monto_cents?: number
+          planilla_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "descuento_pagos_descuento_id_fkey"
+            columns: ["descuento_id"]
+            isOneToOne: false
+            referencedRelation: "descuentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "descuento_pagos_planilla_id_fkey"
+            columns: ["planilla_id"]
+            isOneToOne: false
+            referencedRelation: "planillas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      descuentos: {
+        Row: {
+          acreedor: string | null
+          created_at: string
+          desde: string | null
+          empleado_id: string
+          id: string
+          monto_cents: number
+          notas: string | null
+          saldo_cents: number | null
+          terminado_el: string | null
+          tipo: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          acreedor?: string | null
+          created_at?: string
+          desde?: string | null
+          empleado_id: string
+          id?: string
+          monto_cents: number
+          notas?: string | null
+          saldo_cents?: number | null
+          terminado_el?: string | null
+          tipo: string
+          updated_at?: string
+        }
+        Update: {
+          acreedor?: string | null
+          created_at?: string
+          desde?: string | null
+          empleado_id?: string
+          id?: string
+          monto_cents?: number
+          notas?: string | null
+          saldo_cents?: number | null
+          terminado_el?: string | null
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "descuentos_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: false
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       empleado_pago: {
         Row: {
           banco: string | null
@@ -232,6 +320,224 @@ export type Database = {
           },
         ]
       }
+      ganado_mensual: {
+        Row: {
+          created_at: string
+          cuenta_prestaciones: boolean
+          decimo_cents: number
+          empleado_id: string
+          ganado_cents: number
+          mes: string
+          notas: string | null
+          updated_at: string
+          vacaciones_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          cuenta_prestaciones?: boolean
+          decimo_cents?: number
+          empleado_id: string
+          ganado_cents?: number
+          mes: string
+          notas?: string | null
+          updated_at?: string
+          vacaciones_cents?: number
+        }
+        Update: {
+          created_at?: string
+          cuenta_prestaciones?: boolean
+          decimo_cents?: number
+          empleado_id?: string
+          ganado_cents?: number
+          mes?: string
+          notas?: string | null
+          updated_at?: string
+          vacaciones_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ganado_mensual_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: false
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      planilla_lineas: {
+        Row: {
+          ajuste_cents: number
+          ajuste_motivo: string | null
+          banco: string | null
+          bruto_cents: number
+          created_at: string
+          css_cents: number
+          descuentos: NonNullable<Json>
+          descuentos_cents: number
+          dias_descontados: number
+          empleado_id: string
+          forma_pago: string
+          horas: number
+          id: string
+          isr_cents: number
+          neto_cents: number
+          numero_cuenta: string | null
+          planilla_id: string
+          se_cents: number
+          sueldo_mensual_cents: number | null
+          tarifa_hora_cents: number | null
+          tipo_cuenta: string | null
+          updated_at: string
+          vinculo: string
+        }
+        ComputedFields: never
+        Insert: {
+          ajuste_cents?: number
+          ajuste_motivo?: string | null
+          banco?: string | null
+          bruto_cents?: number
+          created_at?: string
+          css_cents?: number
+          descuentos?: NonNullable<Json>
+          descuentos_cents?: number
+          dias_descontados?: number
+          empleado_id: string
+          forma_pago: string
+          horas?: number
+          id?: string
+          isr_cents?: number
+          neto_cents?: number
+          numero_cuenta?: string | null
+          planilla_id: string
+          se_cents?: number
+          sueldo_mensual_cents?: number | null
+          tarifa_hora_cents?: number | null
+          tipo_cuenta?: string | null
+          updated_at?: string
+          vinculo: string
+        }
+        Update: {
+          ajuste_cents?: number
+          ajuste_motivo?: string | null
+          banco?: string | null
+          bruto_cents?: number
+          created_at?: string
+          css_cents?: number
+          descuentos?: NonNullable<Json>
+          descuentos_cents?: number
+          dias_descontados?: number
+          empleado_id?: string
+          forma_pago?: string
+          horas?: number
+          id?: string
+          isr_cents?: number
+          neto_cents?: number
+          numero_cuenta?: string | null
+          planilla_id?: string
+          se_cents?: number
+          sueldo_mensual_cents?: number | null
+          tarifa_hora_cents?: number | null
+          tipo_cuenta?: string | null
+          updated_at?: string
+          vinculo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "planilla_lineas_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: false
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "planilla_lineas_planilla_id_fkey"
+            columns: ["planilla_id"]
+            isOneToOne: false
+            referencedRelation: "planillas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      planillas: {
+        Row: {
+          cerrada_at: string | null
+          cerrada_por: string | null
+          created_at: string
+          desde: string
+          estado: string
+          fecha_pago: string
+          hasta: string
+          id: string
+          notas: string | null
+          tipo: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cerrada_at?: string | null
+          cerrada_por?: string | null
+          created_at?: string
+          desde: string
+          estado?: string
+          fecha_pago: string
+          hasta: string
+          id?: string
+          notas?: string | null
+          tipo: string
+          updated_at?: string
+        }
+        Update: {
+          cerrada_at?: string | null
+          cerrada_por?: string | null
+          created_at?: string
+          desde?: string
+          estado?: string
+          fecha_pago?: string
+          hasta?: string
+          id?: string
+          notas?: string | null
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      prestaciones_arranque: {
+        Row: {
+          created_at: string
+          dias_vacaciones_pendientes: number
+          empleado_id: string
+          ganado_16_31_dic_cents: number
+          notas: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dias_vacaciones_pendientes?: number
+          empleado_id: string
+          ganado_16_31_dic_cents?: number
+          notas?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          dias_vacaciones_pendientes?: number
+          empleado_id?: string
+          ganado_16_31_dic_cents?: number
+          notas?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prestaciones_arranque_empleado_id_fkey"
+            columns: ["empleado_id"]
+            isOneToOne: true
+            referencedRelation: "empleados"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -274,7 +580,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      cerrar_planilla: { Args: { p_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

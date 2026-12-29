@@ -6,6 +6,7 @@ import {
   Hash,
   IdCard,
   Landmark,
+  Banknote,
   LifeBuoy,
   List,
   Mail,
@@ -56,4 +57,6 @@ export const ICON = {
   notes: StickyNote,
   note: MessageSquare,
   files: Paperclip,
+  /** Planilla (el módulo y cada pago). */
+  payroll: Banknote,
 } satisfies Record<string, LucideIcon>;

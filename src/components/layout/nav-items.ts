@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, Contact, Home, Settings, UserCog, type LucideIcon } from "lucide-react";
+import { Banknote, BriefcaseBusiness, Contact, Home, Settings, UserCog, type LucideIcon } from "lucide-react";
 import { t, strings } from "@/lib/i18n";
 import { hasAnyModule, hasModules, type AccessSubject, type AppModule } from "@/lib/auth/modules";
 
@@ -83,7 +83,10 @@ export const PERSONAL_PANEL: NavPanel = {
   key: "personal",
   icon: Contact,
   title: strings.nav.personal,
-  items: [{ href: "/personal", icon: Contact, label: strings.nav.personal, modules: ["personal"] }],
+  items: [
+    { href: "/personal", icon: Contact, label: strings.nav.personal, modules: ["personal"] },
+    { href: "/planilla", icon: Banknote, label: strings.nav.planilla, modules: ["planilla"] },
+  ],
 };
 
 export const WORK_PANELS: NavPanel[] = [PERSONAL_PANEL];

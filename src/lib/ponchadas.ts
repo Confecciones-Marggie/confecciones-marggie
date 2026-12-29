@@ -1,0 +1,137 @@
+import type { Horario } from "./personal";
+
+/**
+ * Las ponchadas del reloj ZKTeco → horas pagadas, con las reglas de
+ * docs/reglas-planilla.md (sección C). Puro: sin base ni red.
+ *
+ * El reloj exporta una hoja con: Número, Nombre, Tiempo ("11/26/2026 7:32:58 a. m."),
+ * Estado (Entrada/Salida), Dispositivos, Tipo de Registro.
+ */
+
+export interface Ponchada {
+  numero: number;
+  nombre: string;
+  /** `YYYY-MM-DD`. */
+  fecha: string;
+  /** Minutos desde la medianoche (los segundos no cuentan: 7:30:58 es 7:30). */
+  minuto: number;
+}
+
+/** "11/26/2026 7:32:58 a. m." (mes/día/año, 12 h) → fecha y minuto; null si no se entiende. */
+export function parseTiempo(raw: string): { fecha: string; minuto: number } | null {
+  const s = raw.replace(/\s+/g, " ").trim().toLowerCase();
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4}) (\d{1,2}):(\d{2})(?::\d{2})? ?([ap])\.? ?m\.?$/.exec(s);
+  if (!m) return null;
+  const [, mes, dia, anio, h, min, ap] = m;
+  let hora = Number(h) % 12;
+  if (ap === "p") hora += 12;
+  if (Number(mes) > 12 || Number(dia) > 31 || Number(min) > 59) return null;
+  return { fecha: `${anio}-${mes.padStart(2, "0")}-${dia.padStart(2, "0")}`, minuto: hora * 60 + Number(min) };
+}
+
+/** Las filas de la hoja (con encabezado) → ponchadas; las filas que no se entienden se cuentan aparte. */
+export function leerHoja(rows: unknown[][]): { ponchadas: Ponchada[]; ilegibles: number } {
+  const head = (rows[0] ?? []).map((c) => String(c ?? "").trim().toLowerCase());
+  const iNum = head.findIndex((h) => h.startsWith("n") && h.includes("mero"));
+  const iNom = head.indexOf("nombre");
+  const iTie = head.indexOf("tiempo");
+  if (iNum < 0 || iTie < 0) throw new Error("El archivo no parece del reloj: faltan las columnas «Número» y «Tiempo»");
+  const ponchadas: Ponchada[] = [];
+  let ilegibles = 0;
+  for (const r of rows.slice(1)) {
+    if (r.every((c) => c == null || String(c).trim() === "")) continue;
+    const numero = Number(String(r[iNum] ?? "").trim());
+    const t = parseTiempo(String(r[iTie] ?? ""));
+    if (!Number.isInteger(numero) || numero <= 0 || !t) {
+      ilegibles++;
+      continue;
+    }
+    ponchadas.push({ numero, nombre: String(r[iNom] ?? "").trim(), ...t });
+  }
+  return { ponchadas, ilegibles };
+}
+
+/** El horario de un día: entrada, salida y almuerzo (minutos); null si ese día no se trabaja. */
+export interface Turno {
+  entrada: number;
+  salida: number;
+  almuerzo: [number, number] | null;
+}
+
+const hm = (h: number, m = 0) => h * 60 + m;
+const TALLER_ALMUERZO: [number, number] = [hm(12, 30), hm(13)];
+
+/** Día de la semana de una fecha `YYYY-MM-DD` (0 = domingo). */
+const diaSemana = (fecha: string) => new Date(`${fecha}T12:00:00Z`).getUTCDay();
+
+/** Regla 11: el horario de cada cargo. Administración no poncha. */
+export function turnoDe(horario: Horario, fecha: string): Turno | null {
+  const d = diaSemana(fecha);
+  if (d === 0) return null;
+  switch (horario) {
+    case "taller_40":
+      return d <= 5 ? { entrada: hm(7, 30), salida: hm(16), almuerzo: TALLER_ALMUERZO } : null;
+    case "taller_48":
+      if (d <= 4) return { entrada: hm(7, 30), salida: hm(16, 30), almuerzo: TALLER_ALMUERZO };
+      if (d === 5) return { entrada: hm(7, 30), salida: hm(16), almuerzo: TALLER_ALMUERZO };
+      return { entrada: hm(7, 30), salida: hm(13, 30), almuerzo: null };
+    case "tienda":
+      // 1 hora de almuerzo por turnos: se resta una hora, sin ventana fija.
+      return d <= 5 ? { entrada: hm(8, 30), salida: hm(18), almuerzo: [0, 60] } : { entrada: hm(8, 30), salida: hm(14), almuerzo: null };
+    case "administracion":
+      return null;
+  }
+}
+
+export type MotivoRevisar = "falta_ponchada" | "salida_tarde" | "dia_libre";
+
+export interface DiaCalculado {
+  fecha: string;
+  /** Primera y última ponchada del día (minutos). */
+  entrada: number;
+  salida: number;
+  horas: number;
+  revisar?: MotivoRevisar;
+}
+
+/** Ponchadas a menos de esto se toman como la misma (marcó dos veces seguidas). */
+const REPETIDA = 10;
+
+/**
+ * Un día de una persona (reglas 15–22). Si queda «por revisar», `horas` es lo
+ * que se puede contar sin adivinar: 0 si falta una ponchada o no le tocaba
+ * trabajar; hasta su hora de salida si salió 30 min o más tarde.
+ */
+export function calcularDia(horario: Horario, fecha: string, minutos: number[]): DiaCalculado {
+  const ms = [...minutos].sort((a, b) => a - b);
+  const entrada = ms[0];
+  const salida = ms[ms.length - 1];
+  const base = { fecha, entrada, salida };
+  const turno = turnoDe(horario, fecha);
+  if (!turno) return { ...base, horas: 0, revisar: "dia_libre" };
+  if (salida - entrada < REPETIDA) return { ...base, horas: 0, revisar: "falta_ponchada" };
+
+  // Llegar antes no suma; tarde, al cuarto de hora hacia arriba.
+  const desde = entrada <= turno.entrada ? turno.entrada : Math.ceil(entrada / 15) * 15;
+  // Salir tarde no suma; temprano, al cuarto de hora hacia abajo.
+  const hasta = salida >= turno.salida ? turno.salida : Math.floor(salida / 15) * 15;
+  let min = Math.max(0, hasta - desde);
+  if (turno.almuerzo) {
+    const [a, b] = turno.almuerzo;
+    // Tienda: una hora corrida si trabajó más de medio día; taller: lo que se cruce con 12:30–1:00.
+    min -= a === 0 ? (min > 5 * 60 ? b : 0) : Math.max(0, Math.min(hasta, b) - Math.max(desde, a));
+  }
+  const horas = Math.max(0, min) / 60;
+  return salida >= turno.salida + 30 ? { ...base, horas, revisar: "salida_tarde" } : { ...base, horas };
+}
+
+/** Todas las ponchadas de una persona en un período → sus días y el total de horas. */
+export function calcularPersona(horario: Horario, ponchadas: Pick<Ponchada, "fecha" | "minuto">[]): { dias: DiaCalculado[]; horas: number } {
+  const porDia = new Map<string, number[]>();
+  for (const p of ponchadas) porDia.set(p.fecha, [...(porDia.get(p.fecha) ?? []), p.minuto]);
+  const dias = [...porDia].sort(([a], [b]) => a.localeCompare(b)).map(([f, ms]) => calcularDia(horario, f, ms));
+  return { dias, horas: Math.round(dias.reduce((s, d) => s + d.horas, 0) * 100) / 100 };
+}
+
+/** 452 → "7:32". */
+export const horaTexto = (min: number) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
