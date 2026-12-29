@@ -138,6 +138,8 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 
 ## M. Preguntas pendientes
 
+**Preguntado por correo a Lil y Yolanda el 29 de diciembre de 2026** (sin respuesta aún): los tres puntos de abajo, si la Tienda descansa los mismos días que el taller y si incluye a Enelda, y si a quien no cambió el feriado no se le paga el 4 de enero.
+
 - **¿Quiénes cambiaron los feriados de noviembre?** No todos lo hicieron (Lil, 29 de diciembre de 2026). La Tienda sí, completa. Falta la lista, también la de honorarios. Se marca en Settings → Feriados, en cada uno: 5, 10 y 28 de noviembre. El lunes 4 de enero entra en el pago del 8 de enero de 2027; sin lista, la app se lo paga a todos los de planilla por hora y a nadie de honorarios.
 - **Fondo de horas de la Tienda:** tienen horas acumuladas de los domingos y con ellas compensan ausencias (Lil, 29 de diciembre de 2026). La app no lo lleva: mientras tanto Lil pone las horas a mano. Falta saber cuántas tiene cada una y quién lleva la cuenta.
 - **Sharon, Denia y Maria Ilsa:** sus horas de cada semana salen del libro del Sr. Henry, no del reloj. Se ponen a mano en la planilla.
