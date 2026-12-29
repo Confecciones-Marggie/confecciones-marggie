@@ -57,8 +57,8 @@ export function periodoDe(tipo: TipoPlanilla, fecha: string, libres: string[] = 
 }
 
 /** El período siguiente al dado. */
-export function periodoSiguiente(tipo: TipoPlanilla, p: Periodo): Periodo {
-  return periodoDe(tipo, addDays(p.hasta, 1));
+export function periodoSiguiente(tipo: TipoPlanilla, p: Pick<Periodo, "hasta">, libres: string[] = []): Periodo {
+  return periodoDe(tipo, addDays(p.hasta, 1), libres);
 }
 
 /**

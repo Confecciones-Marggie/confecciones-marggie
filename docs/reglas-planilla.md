@@ -100,7 +100,7 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 Cada descuento dice además a quién se le paga (el banco, la financiera…). «Casa» y «Mueblería» dejan de existir como tipos. El ahorro navideño no es una deuda: va aparte (regla 42). La óptica ya no se usa.
 
 40. Cada descuento se registra una sola vez: persona, tipo, a quién se le paga (banco, financiera…), monto por pago y desde cuándo. La app lo descuenta sola en cada pago. Cuándo termina depende del tipo:
-   - **Interno y Claudin:** se conoce el saldo. Se anota al registrarlo y la app lo va bajando; al llegar a cero, deja de descontar sola.
+   - **Interno y Claudin:** se conoce el saldo. Se anota al registrarlo y la app lo va bajando; al llegar a cero, deja de descontar sola. La app muestra una barra con lo pagado, en qué pago toca cada cuota, de cuánto es y cuándo termina (estimado).
    - **Todos los demás (bancos, financieras, aseguradoras, Otro):** no se conoce el saldo ni cuándo termina. Se descuenta sin fin hasta que el acreedor manda el **paz y salvo**; entonces Lil marca el descuento como terminado, con la fecha del paz y salvo, y deja de descontarse desde el siguiente pago. La app lleva cuánto se le ha descontado en total, por si hace falta cuadrar con el acreedor.
 41. **Anticipos y préstamos internos:** se dan jueves o viernes y se descuentan semanalmente.
    **Quinta semana del mes:** en los meses con cinco pagos semanales, en la quinta semana solo se descuentan anticipos y ahorro navideño; los demás descuentos no.

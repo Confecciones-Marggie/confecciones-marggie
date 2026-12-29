@@ -1,5 +1,10 @@
 import { ISO_DATE_RE, parseMoneyToCents } from "@/lib/personal";
-import { TIPOS_DESCUENTO, type TipoDescuento } from "@/lib/planilla";
+import { esQuintaSemana, periodoSiguiente, TIPOS_DESCUENTO, type Periodo, type TipoDescuento, type TipoPlanilla } from "@/lib/planilla";
+
+/** Lo que se descuenta en un pago: ya cerrado o por venir. */
+export interface Cuota extends Periodo {
+  montoCents: number;
+}
 
 /** Un préstamo o descuento de una persona, con lo que ya se le ha descontado (reglas H). */
 export interface Descuento {
@@ -17,6 +22,10 @@ export interface Descuento {
   notas: string | null;
   /** Suma de los pagos cerrados: para cuadrar con el acreedor. */
   descontadoCents: number;
+  /** Lo descontado en cada planilla cerrada, del más viejo al más nuevo. */
+  pagos: Cuota[];
+  /** En qué pagos se descuenta lo que falta; sin saldo conocido, solo el próximo. */
+  porVenir: Cuota[];
   /** Para no pisar un cambio hecho mientras se editaba (ej. cerrar una planilla baja el saldo). */
   updatedAt: string;
 }
@@ -39,6 +48,39 @@ export const llevaSaldo = (tipo: TipoDescuento) => tipo === "interno" || tipo ==
 
 export const estaTerminado = (d: Pick<Descuento, "terminadoEl" | "saldoCents">, hoy: string) =>
   d.saldoCents === 0 || (d.terminadoEl != null && d.terminadoEl <= hoy);
+
+/** Más de esto no se lista (casi 10 años de semanas): el fin queda sin calcular. */
+const MAX_CUOTAS = 500;
+
+/**
+ * Los pagos en que se va a descontar lo que falta, si el neto alcanza (reglas
+ * 40 y 41). `ultimo` es el último período ya cerrado de su planilla.
+ */
+export function cuotasPorVenir(
+  d: Pick<Descuento, "tipo" | "montoCents" | "saldoCents" | "pendienteCents" | "desde" | "terminadoEl">,
+  tipo: TipoPlanilla,
+  ultimo: Pick<Periodo, "hasta">,
+  libres: string[] = []
+): Cuota[] {
+  const cuotas: Cuota[] = [];
+  let falta = d.saldoCents ?? d.montoCents + d.pendienteCents;
+  let p = periodoSiguiente(tipo, ultimo, libres);
+  while (d.desde && p.fechaPago < d.desde) p = periodoSiguiente(tipo, p, libres);
+  for (; falta > 0 && cuotas.length < MAX_CUOTAS; p = periodoSiguiente(tipo, p, libres)) {
+    if (d.terminadoEl && p.fechaPago >= d.terminadoEl) break;
+    if (d.tipo !== "interno" && esQuintaSemana(tipo, p)) continue;
+    const montoCents = d.saldoCents == null ? falta : Math.min(d.montoCents, falta);
+    cuotas.push({ ...p, montoCents });
+    falta -= montoCents;
+  }
+  return cuotas;
+}
+
+/** Cuánto va pagado de lo que se debía, de 0 a 100. Null si no se conoce el saldo o ya terminó. */
+export function avance(d: Pick<Descuento, "saldoCents" | "descontadoCents">): number | null {
+  if (!d.saldoCents) return null;
+  return Math.floor((d.descontadoCents / (d.descontadoCents + d.saldoCents)) * 100);
+}
 
 /** Limpia y valida lo mismo que exige la base; lanza un mensaje para la persona. */
 export function limpiarDescuento(input: DescuentoInput) {

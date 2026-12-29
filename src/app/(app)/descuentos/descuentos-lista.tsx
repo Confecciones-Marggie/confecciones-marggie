@@ -3,8 +3,9 @@
 import * as React from "react";
 
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import { useLang } from "@/context/language-context";
-import { estaTerminado, type Descuento } from "@/lib/descuentos";
+import { avance, estaTerminado, type Descuento } from "@/lib/descuentos";
 import { formatDateCompact, hoyPanama } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { formatMoney } from "@/lib/personal";
@@ -30,6 +31,10 @@ export function DescuentosLista({ descuentos, conPersona = false, className }: {
             !terminado && d.terminadoEl && `${tt("hasta")} ${formatDateCompact(lang, d.terminadoEl)}`,
             d.descontadoCents > 0 && `${tt("descontado")} ${formatMoney(d.descontadoCents)}`,
           ].filter(Boolean);
+          const pct = terminado ? null : avance(d);
+          const proxima = d.porVenir[0];
+          const ultima = d.porVenir[d.porVenir.length - 1];
+          const calculado = d.porVenir.reduce((s, c) => s + c.montoCents, 0) === d.saldoCents;
           return (
             <li key={d.id}>
               <button
@@ -53,6 +58,20 @@ export function DescuentosLista({ descuentos, conPersona = false, className }: {
                     )}
                   </span>
                   {detalle.length > 0 && <span className="block text-xs text-muted-foreground">{detalle.join(" · ")}</span>}
+                  {pct != null && (
+                    <span className="mt-1.5 block text-xs text-muted-foreground">
+                      <span className="flex max-w-sm items-center gap-2">
+                        <Progress value={pct} aria-label={tt("avance")} className="h-1.5" />
+                        <span className="shrink-0 tabular-nums">{calculado ? `${d.pagos.length} ${tt("de")} ${d.pagos.length + d.porVenir.length}` : `${pct} %`}</span>
+                      </span>
+                      {proxima && (
+                        <span className="mt-1 block">
+                          {tt("proxima")} {formatDateCompact(lang, proxima.fechaPago)}: {formatMoney(proxima.montoCents)}
+                          {calculado && ` · ${tt("termina")} ${formatDateCompact(lang, ultima.fechaPago)}`}
+                        </span>
+                      )}
+                    </span>
+                  )}
                 </span>
                 <span className="shrink-0 text-right">
                   <span className="block text-sm font-medium text-foreground tabular-nums">{formatMoney(d.montoCents)}</span>

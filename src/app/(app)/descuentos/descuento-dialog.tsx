@@ -4,6 +4,7 @@ import * as React from "react";
 import { ChevronsUpDown, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -15,15 +16,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { useConfirm } from "@/components/shared/confirm-dialog";
 import { useDiscardGuard } from "@/components/shared/discard-guard";
 import { Field } from "@/components/shared/field";
+import { FormSection } from "@/components/shared/form-section";
 import { useLang } from "@/context/language-context";
 import { llevaSaldo, type Descuento, type DescuentoInput } from "@/lib/descuentos";
-import { hoyPanama } from "@/lib/format";
+import { formatDateCompact, hoyPanama } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { centsToInput, formatMoney, parseMoneyToCents } from "@/lib/personal";
 import { TIPOS_DESCUENTO, type TipoDescuento } from "@/lib/planilla";
 import { matchesSearch } from "@/lib/search";
 import { ICON } from "@/lib/ui/concepts";
 import { useFormErrors } from "@/lib/ui/use-form-errors";
+import { periodoLabel } from "../planilla/labels";
 import { createDescuentoAction, deleteDescuentoAction, updateDescuentoAction } from "./actions";
 
 export interface Persona {
@@ -155,6 +158,7 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
           <Field label={tt("f_notas")}>
             <Textarea rows={2} maxLength={500} value={form.notas} onChange={(ev) => set("notas", ev.target.value)} />
           </Field>
+          {descuento && descuento.pagos.length + descuento.porVenir.length > 0 && <Cuotas descuento={descuento} />}
           {/* Uno que ya se descontó no se borra: se termina, para no perder lo pagado. */}
           {descuento && descuento.descontadoCents === 0 && (
             <Button type="button" variant="ghost" size="sm" className="self-start text-destructive" disabled={submitting} onClick={() => void borrar(descuento)}>
@@ -175,6 +179,37 @@ export function DescuentoDialog({ descuento, persona, personas, onClose }: { des
       {discardDialog}
       {confirmDialog}
     </Dialog>
+  );
+}
+
+/** En qué pago se descontó o se va a descontar, y cuánto. */
+function Cuotas({ descuento: d }: { descuento: Descuento }) {
+  const { lang } = useLang();
+  const tt = (k: keyof typeof strings.descuentos) => t(lang, strings.descuentos[k]);
+  const filas = [...d.pagos.map((c) => ({ ...c, pagada: true })), ...d.porVenir.map((c) => ({ ...c, pagada: false }))];
+  return (
+    <FormSection icon={ICON.schedule} title={tt("cuotas")} note={d.saldoCents == null ? tt("cuotas_sin_fin") : tt("cuotas_hint")}>
+      <ul className="max-h-60 divide-y divide-border overflow-y-auto rounded-lg border border-border text-sm">
+        {filas.map((c) => (
+          <li key={c.desde} className="flex items-center justify-between gap-3 px-3 py-2">
+            <span className="min-w-0">
+              <span className="block">{periodoLabel(lang, c)}</span>
+              <span className="block text-xs text-muted-foreground">
+                {t(lang, strings.planilla.pago)} {formatDateCompact(lang, c.fechaPago)}
+              </span>
+            </span>
+            <span className="flex shrink-0 items-center gap-2">
+              {c.pagada && (
+                <Badge variant="secondary" className="font-normal">
+                  {tt("descontado")}
+                </Badge>
+              )}
+              <span className="tabular-nums">{formatMoney(c.montoCents)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </FormSection>
   );
 }
 
