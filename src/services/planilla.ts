@@ -16,7 +16,7 @@ import {
 } from "@/lib/planilla";
 import { filasAch } from "@/lib/banco";
 import { getFeriados, type Feriado } from "@/services/feriados";
-import { calcularPersona, horasFeriados, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
+import { calcularPersona, feriadosDe, horasFeriados, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
 import type { Horario } from "@/lib/personal";
 import type { Database, Json } from "@/types/database";
 
@@ -78,9 +78,6 @@ function fail(error: { message: string }): never {
 
 const enPeriodo = (fs: Feriado[], p: { desde: string; hasta: string }) => fs.filter((f) => f.seDescansa >= p.desde && f.seDescansa <= p.hasta);
 
-/** Los feriados que le tocan a una persona: los de antes de entrar no. */
-const feriadosDe = (fs: Feriado[], fechaIngreso: string) => fs.map((f) => f.seDescansa).filter((d) => d >= fechaIngreso);
-
 const resumen = (p: PlanillaRow, lineas: Pick<LineaRow, "neto_cents">[]): PlanillaResumen => ({
   id: p.id,
   tipo: p.tipo as TipoPlanilla,
@@ -133,7 +130,7 @@ export async function getPlanilla(id: string): Promise<PlanillaDetalle | null> {
     }))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   const r = resumen(p, rows);
-  return { ...r, quintaSemana: esQuintaSemana(r.tipo, r), feriados: enPeriodo(await getFeriados(), r), lineas };
+  return { ...r, quintaSemana: esQuintaSemana(r.tipo, r), feriados: r.tipo === "honorarios" ? [] : enPeriodo(await getFeriados(), r), lineas };
 }
 
 /** Los descuentos que tocan en un pago con esta fecha (regla 40), por persona. */
@@ -242,7 +239,7 @@ export async function crearPlanilla(tipoRaw: string, fecha: string): Promise<str
       empleado_id: e.id,
       vinculo: e.vinculo,
       forma_pago: e.empleado_pago!.forma_pago,
-      horas: e.empleado_pago!.forma_pago === "hora" ? horasFeriados(e.horario as Horario, feriadosDe(delPeriodo, e.fecha_ingreso)) : 0,
+      horas: e.empleado_pago!.forma_pago === "hora" ? horasFeriados(e.horario as Horario, feriadosDe(delPeriodo, { vinculo: e.vinculo, fechaIngreso: e.fecha_ingreso })) : 0,
       tarifa_hora_cents: e.empleado_pago!.tarifa_hora_cents,
       sueldo_mensual_cents: e.empleado_pago!.sueldo_mensual_cents,
       banco: e.empleado_pago!.banco,
@@ -354,7 +351,7 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
       continue;
     }
     usados.add(e.numero!);
-    const r = calcularPersona(e.horario as Horario, ps, feriadosDe(feriados, e.fecha_ingreso));
+    const r = calcularPersona(e.horario as Horario, ps, feriadosDe(feriados, { vinculo: l.vinculo, fechaIngreso: e.fecha_ingreso }));
     for (const d of r.dias) if (d.revisar) resumen.revisar.push({ nombre, fecha: d.fecha, entrada: d.entrada, salida: d.salida, horas: d.horas, motivo: d.revisar });
     cambiadas.push({ ...l, horas: r.horas });
   }

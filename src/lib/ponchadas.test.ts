@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calcularDia, calcularPersona, leerHoja, parseTiempo, horasFeriados } from "./ponchadas";
+import { calcularDia, calcularPersona, feriadosDe, leerHoja, parseTiempo, horasFeriados } from "./ponchadas";
 
 const m = (h: number, min = 0) => h * 60 + min;
 const JUEVES = "2026-11-26";
@@ -79,5 +79,11 @@ describe("feriados (regla 25)", () => {
   it("si ponchó el feriado no se paga doble: por revisar", () => {
     const r = calcularPersona("taller_40", dia(VIERNES), [VIERNES]);
     expect([r.horas, r.dias[0].revisar]).toEqual([8, "feriado"]);
+  });
+  it("cambiado: lo cobra quien ya trabajaba en el feriado; honorarios no cobra ninguno", () => {
+    const fs = [{ fecha: "2026-11-05", seDescansa: "2027-01-04" }];
+    expect(feriadosDe(fs, { vinculo: "planilla", fechaIngreso: "2026-11-05" })).toEqual(["2027-01-04"]);
+    expect(feriadosDe(fs, { vinculo: "planilla", fechaIngreso: "2026-11-06" })).toEqual([]);
+    expect(feriadosDe(fs, { vinculo: "honorarios", fechaIngreso: "2020-01-01" })).toEqual([]);
   });
 });

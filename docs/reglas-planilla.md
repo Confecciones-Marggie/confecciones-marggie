@@ -59,12 +59,12 @@ Ejemplos con una operaria (horario 7:30 a 4:00, media hora de almuerzo):
 
 ## D. Feriados
 
-25. Los feriados no se trabajan y se pagan. Quien cobra por hora recibe las horas que le tocaban ese día según su horario, como un día completo (por ejemplo, 8 horas a una operaria).
-26. La app tiene un calendario del año con los feriados. Si se cambia un feriado por otro día (se trabaja el feriado y se descansa, por ejemplo, el lunes de carnaval), se marca en el calendario y la app paga el día de descanso en lugar del feriado. La app consulta feriados.io (como Ebony) y avisa de lo nuevo o trasladado; no cuenta hasta que se acepte.
+25. Los feriados no se trabajan y se pagan. Quien cobra por hora recibe las horas que le tocaban ese día según su horario, como un día completo (por ejemplo, 8 horas a una operaria). **Honorarios no cobra feriados** (Lil, 28 de diciembre de 2026).
+26. La app tiene un calendario del año con los feriados. Si se cambia un feriado por otro día (se trabaja el feriado y se descansa, por ejemplo, el lunes de carnaval), se marca en el calendario y la app paga el día de descanso en lugar del feriado, a quien ya trabajaba en la fecha del feriado. Un feriado trabajado entre semana vale día y medio: el 5 y el 10 de noviembre de 2026 dieron tres días (4 de enero, lunes de carnaval y miércoles de ceniza); el sábado 28 de noviembre dio el sábado de carnaval a quien trabaja los sábados. La app consulta feriados.io (como Ebony) y avisa de lo nuevo o trasladado; no cuenta hasta que se acepte.
 
 ## E. Períodos de pago
 
-27. **Semana:** de jueves a miércoles; se paga el viernes siguiente.
+27. **Semana:** de jueves a miércoles; se paga el viernes siguiente. Si ese viernes es feriado, se paga el jueves.
 28. **Quincena:** del 1 al 15 se paga el 15; del 16 al fin de mes se paga el 30 (en febrero, el 28). Si el día de pago cae en sábado, domingo o feriado, se paga el día hábil anterior.
 29. Cada semana y cada quincena se arma, se revisa y se cierra por separado. Ya cerrada no se cambia; si hubo un error, se corrige en la siguiente con un ajuste.
 30. **Honorarios:** cuadro aparte, semanal, sin descuentos de ley. Los del taller, por hora según el reloj; los de administración, monto fijo. Se les pueden hacer los mismos descuentos (anticipos, préstamos, etc.), pero no los de ley.
@@ -138,9 +138,10 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 
 ## M. Preguntas pendientes
 
-- ¿A quienes cobran honorarios por hora se les pagan los feriados? Mientras tanto, la app sí se los paga.
-- Si el viernes de pago cae en feriado, ¿la semanal se paga el jueves? Mientras tanto, la app deja el viernes. El primer caso es el viernes 26 de marzo de 2027.
+- Honorarios que sí cambiaron feriados de noviembre: Lil arma el listado. Mientras tanto la app no les paga esos días; se ponen a mano en la línea.
+- ¿La Tienda también cambió los feriados de noviembre? La app aplica el cambio a todos los que cobran por hora en planilla.
 - ID del archivo del banco: en 16 personas activas el archivo actual lleva un número distinto a la cédula. Carlos decidió no copiarlo a las fichas (la app manda la cédula); se verifica después si a Banco General le importa.
 - Respondido por Lil (28 de diciembre de 2026): el tiempo después de la salida y los sábados se pagan a tarifa normal; las horas extra las deciden el Sr. Henry y Videlka; toda tardanza se descuenta, y se puede compensar quedándose después de la salida.
-- Preguntado a Lil y Yolanda por correo: cómo redondean el tiempo después de la salida y las tardanzas, dónde se anotan las horas extra autorizadas, si se pagó el feriado del sábado 28 de noviembre a quien trabajó, y las dos primeras preguntas de esta lista. Faltan también los datos de tres personas sin ficha y la fecha de salida de tres inactivas.
+- Respondido por Lil (28 de diciembre de 2026): después de la salida se paga por medias horas (4:20 no cuenta; 4:30, 5:00, 5:30 sí); llegar 7:40 paga 7.75 horas; las horas extra las decide Videlka y no se anotan. Zuleika Carrera, Omaira Moreno y Yara Santimateo trabajaron hasta la semana que cerró el 2 de diciembre. Honorarios se paga cada semana, aparte de la planilla.
+- Faltan los datos de tres personas de honorarios sin ficha (Gloria Ramos, Nathacha Cano, Xenia Moron) y la lista completa de honorarios.
 - Decidido por Carlos (29 de diciembre de 2026): por ahora cada salida tarde se sigue revisando caso por caso (regla 21); la app no la suma sola.

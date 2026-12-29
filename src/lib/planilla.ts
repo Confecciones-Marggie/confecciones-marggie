@@ -34,17 +34,17 @@ export function diaHabilAnterior(s: string, libres: string[] = []): string {
 
 /**
  * El período que contiene `fecha`:
- * - semanal y honorarios: jueves a miércoles, se paga el viernes siguiente;
+ * - semanal y honorarios: jueves a miércoles, se paga el viernes siguiente (feriado: el jueves);
  * - quincenal: 1–15 (paga el 15) o 16–fin (paga el 30; en febrero, el último día);
  * - mensual: el mes, se paga el 30 (o el último día).
- * Quincena y mes: si el pago cae en fin de semana o en `libres`, el día hábil anterior.
+ * Si el pago cae en fin de semana o en `libres`, el día hábil anterior.
  */
 export function periodoDe(tipo: TipoPlanilla, fecha: string, libres: string[] = []): Periodo {
   const d = utc(fecha);
   if (tipo === "semanal" || tipo === "honorarios") {
     const back = (d.getUTCDay() - 4 + 7) % 7; // días desde el jueves
     const desde = addDays(fecha, -back);
-    return { desde, hasta: addDays(desde, 6), fechaPago: addDays(desde, 8) };
+    return { desde, hasta: addDays(desde, 6), fechaPago: diaHabilAnterior(addDays(desde, 8), libres) };
   }
   const y = d.getUTCFullYear();
   const m0 = d.getUTCMonth();
@@ -66,7 +66,7 @@ export function periodoSiguiente(tipo: TipoPlanilla, p: Periodo): Periodo {
  * mes. Ahí solo se descuentan anticipos (interno) y ahorro navideño.
  */
 export function esQuintaSemana(tipo: TipoPlanilla, p: Periodo): boolean {
-  return (tipo === "semanal" || tipo === "honorarios") && Number(p.fechaPago.slice(8)) >= 29;
+  return (tipo === "semanal" || tipo === "honorarios") && Number(addDays(p.hasta, 2).slice(8)) >= 29;
 }
 
 /** Pagos por año, contando el décimo (13 meses): para proyectar la renta (regla 36-37). */

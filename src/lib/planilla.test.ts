@@ -30,6 +30,10 @@ describe("períodos", () => {
     expect(periodoDe("quincenal", "2027-01-10", ["2027-01-14", "2027-01-15"]).fechaPago).toBe("2027-01-13");
     expect(periodoDe("mensual", "2027-01-10", ["2027-01-29"]).fechaPago).toBe("2027-01-28");
   });
+  it("semana: viernes feriado → se paga el jueves, y la quinta semana no cambia", () => {
+    expect(periodoDe("semanal", "2027-03-24", ["2027-03-26"]).fechaPago).toBe("2027-03-25");
+    expect(esQuintaSemana("semanal", periodoDe("semanal", "2027-01-27", ["2027-01-29"]))).toBe(true);
+  });
   it("quinta semana: el quinto viernes del mes", () => {
     expect(esQuintaSemana("semanal", periodoDe("semanal", "2027-01-27"))).toBe(true); // paga 29-ene
     expect(esQuintaSemana("semanal", periodoDe("semanal", "2027-01-01"))).toBe(false);

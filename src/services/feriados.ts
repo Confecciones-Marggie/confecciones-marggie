@@ -63,7 +63,7 @@ export async function saveFeriado(id: string | null, input: FeriadoInput): Promi
   const row = { fecha: input.fecha, nombre, se_descansa: input.seDescansa };
   const supabase = await createClient();
   const { error } = id ? await supabase.from("feriados").update(row).eq("id", id) : await supabase.from("feriados").insert(row);
-  if (error?.code === "23505") throw new Error("Ya hay un feriado con esa fecha o ese día de descanso");
+  if (error?.code === "23505") throw new Error("Ya hay un feriado que se descansa ese día");
   if (error) throw new Error(error.message);
 }
 

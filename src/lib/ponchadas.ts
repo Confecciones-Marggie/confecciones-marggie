@@ -1,3 +1,4 @@
+import type { Feriado } from "@/services/feriados";
 import type { Horario } from "./personal";
 
 /**
@@ -130,6 +131,13 @@ export function horasDelDia(horario: Horario, fecha: string): number {
   const t = turnoDe(horario, fecha);
   return t ? calcularDia(horario, fecha, [t.entrada, t.salida]).horas : 0;
 }
+
+/**
+ * Los días que se le pagan a una persona por estos feriados. Honorarios no los
+ * cobra, y quien entró después del feriado tampoco (aunque se descanse luego).
+ */
+export const feriadosDe = (fs: Pick<Feriado, "fecha" | "seDescansa">[], e: { vinculo: string; fechaIngreso: string }): string[] =>
+  e.vinculo === "honorarios" ? [] : fs.filter((f) => f.fecha >= e.fechaIngreso).map((f) => f.seDescansa);
 
 /** Las horas de los feriados del período: cada uno como un día completo (regla 25). */
 export const horasFeriados = (horario: Horario, feriados: string[]) => feriados.reduce((s, f) => s + horasDelDia(horario, f), 0);
