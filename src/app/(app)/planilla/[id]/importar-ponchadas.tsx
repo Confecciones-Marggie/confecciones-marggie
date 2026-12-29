@@ -86,6 +86,18 @@ export function ImportarPonchadas({ planillaId, disabled }: { planillaId: string
                 )}
               </ul>
 
+              {r.cambios.length > 0 && (
+                <FormSection icon={ICON.holiday} title={tt("import_cambios")} note={tt("import_cambios_hint")}>
+                  <ul className="flex flex-col gap-0.5">
+                    {r.cambios.map((x) => (
+                      <li key={x.nombre + x.fecha}>
+                        {x.nombre}, {formatDateCompact(lang, x.fecha)}: <span className="font-medium tabular-nums">{x.personas}</span> {tt("personas")}
+                      </li>
+                    ))}
+                  </ul>
+                </FormSection>
+              )}
+
               {r.respetadas.length > 0 && (
                 <FormSection icon={ICON.notes} title={`${tt("import_respetadas")} (${r.respetadas.length})`} note={tt("import_respetadas_hint")}>
                   <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border">

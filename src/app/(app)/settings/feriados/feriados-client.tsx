@@ -4,6 +4,7 @@ import * as React from "react";
 import toast from "react-hot-toast";
 import { Check, Plus } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -13,10 +14,10 @@ import { FormSection } from "@/components/shared/form-section";
 import { useDiscardGuard, useFormBaseline } from "@/components/shared/discard-guard";
 import { ADD_BUTTON_CLASS, AddLabel, EmptyState, PAGE_CLASS, PageHeader, SectionHeader } from "@/components/shared/page-header";
 import { useLang } from "@/context/language-context";
-import { formatDateCompact, weekdayName } from "@/lib/format";
+import { formatDateCompact, hoyPanama, weekdayName } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { ICON } from "@/lib/ui/concepts";
-import { loCambio } from "@/lib/ponchadas";
+import { esCambio, faltaMarcar, loCambio } from "@/lib/ponchadas";
 import { matchesSearch } from "@/lib/search";
 import { useFormErrors } from "@/lib/ui/use-form-errors";
 import type { Propuesta } from "@/lib/feriados-io";
@@ -33,8 +34,6 @@ interface Persona {
   fechaIngreso: string;
 }
 
-/** Se trabaja y se descansa otro día. Si cayó domingo no es un cambio: el lunes es de todos. */
-const esCambio = (f: Pick<FeriadoInput, "fecha" | "seDescansa">) => !!f.fecha && !!f.seDescansa && f.fecha !== f.seDescansa && new Date(`${f.fecha}T12:00:00Z`).getUTCDay() !== 0;
 
 /** El calendario de feriados, por año. Tocar uno lo edita. */
 export function FeriadosClient({ feriados, personas, revision }: { feriados: Feriado[]; personas: Persona[]; revision: RevisionFeriados }) {
@@ -115,6 +114,11 @@ export function FeriadosClient({ feriados, personas, revision }: { feriados: Fer
                           {f.seDescansa !== f.fecha && ` · ${tf("moved")} ${weekdayName(lang, f.seDescansa).toLowerCase()} ${formatDateCompact(lang, f.seDescansa)}`}
                         </span>
                       </span>
+                      {faltaMarcar(f, hoyPanama()) && (
+                        <Badge variant="warning" className="font-normal">
+                          {tf("sin_marcar")}
+                        </Badge>
+                      )}
                       <span className="shrink-0 text-muted-foreground">{formatDateCompact(lang, f.fecha)}</span>
                     </button>
                   </li>
@@ -138,6 +142,9 @@ function FeriadoDialog({ feriado, personas, open, onOpenChange }: { feriado?: Fe
   const { error, validate, clear, reset } = useFormErrors<"fecha" | "nombre" | "seDescansa">();
   const { isDirty, markSeeded } = useFormBaseline(() => JSON.stringify(form));
   const close = React.useCallback(() => onOpenChange(false), [onOpenChange]);
+  // Antes del feriado no se sabe quién lo va a trabajar: se marca después.
+  const marcable = esCambio(form) && form.fecha < hoyPanama();
+  const candidatas = personas.filter((p) => p.fechaIngreso <= form.fecha);
   const { requestClose, dialog: discardDialog } = useDiscardGuard(isDirty, close);
   const { confirm, dialog: confirmDialog } = useConfirm();
 
@@ -171,7 +178,7 @@ function FeriadoDialog({ feriado, personas, open, onOpenChange }: { feriado?: Fe
       ])
     )
       return;
-    void act(() => saveFeriadoAction(feriado?.id ?? null, esCambio(form) ? form : { ...form, cambiaron: null }), tt("saved"));
+    void act(() => saveFeriadoAction(feriado?.id ?? null, { ...form, cambiaron: marcable ? (form.cambiaron ?? candidatas.filter((p) => loCambio({ cambiaron: null }, p)).map((p) => p.id)) : null }), tt("saved"));
   }
 
   return (
@@ -215,9 +222,10 @@ function FeriadoDialog({ feriado, personas, open, onOpenChange }: { feriado?: Fe
               }}
             />
           </Field>
-          {esCambio(form) && (
+          {esCambio(form) && !marcable && <p className="text-sm text-muted-foreground">{tf("quienes_luego")}</p>}
+          {marcable && (
             <Quienes
-              personas={personas.filter((p) => p.fechaIngreso <= form.fecha)}
+              personas={candidatas}
               cambiaron={form.cambiaron ?? null}
               onChange={(cambiaron) => setForm((f) => ({ ...f, cambiaron }))}
             />

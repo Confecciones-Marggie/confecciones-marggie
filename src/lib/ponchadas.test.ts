@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { alCargar, calcularDia, calcularPersona, feriadosDe, leerHoja, parseTiempo, horasFeriados } from "./ponchadas";
+import { alCargar, calcularDia, calcularPersona, faltaMarcar, feriadosDe, trabajaronFeriado, leerHoja, parseTiempo, horasFeriados } from "./ponchadas";
 
 const m = (h: number, min = 0) => h * 60 + min;
 const JUEVES = "2026-11-26";
@@ -99,6 +99,26 @@ describe("feriados (regla 25)", () => {
   it("un feriado que dio dos días libres se paga una sola vez a quien no lo cambió", () => {
     const dos = [...cambiado([]), { fecha: "2026-11-05", seDescansa: "2027-02-08", cambiaron: [] }];
     expect(feriadosDe(dos, ana, noviembre)).toEqual(["2026-11-05"]);
+  });
+});
+
+describe("marcar quiénes cambiaron un feriado", () => {
+  it("se pide después del feriado, no antes; ni si ya se marcó o si cayó domingo", () => {
+    const f = { fecha: "2026-11-05", seDescansa: "2027-01-04", cambiaron: null };
+    expect(faltaMarcar(f, "2026-11-05")).toBe(false);
+    expect(faltaMarcar(f, "2026-11-06")).toBe(true);
+    expect(faltaMarcar({ ...f, cambiaron: [] }, "2026-11-06")).toBe(false);
+    expect(faltaMarcar({ ...f, fecha: "2026-12-20", seDescansa: "2026-12-21" }, "2026-12-30")).toBe(false);
+  });
+  it("lo cambió quien vino ese día y le tocaba; 40 h un sábado es extra", () => {
+    const personas = [
+      { id: "vino", numero: 1, horario: "taller_48" as const },
+      { id: "falto", numero: 2, horario: "taller_48" as const },
+      { id: "extra", numero: 3, horario: "taller_40" as const },
+      { id: "sin-reloj", numero: null, horario: "taller_48" as const },
+    ];
+    const ps = [{ numero: 1, fecha: SABADO }, { numero: 3, fecha: SABADO }, { numero: 2, fecha: JUEVES }];
+    expect(trabajaronFeriado(SABADO, ps, personas)).toEqual(["vino"]);
   });
 });
 

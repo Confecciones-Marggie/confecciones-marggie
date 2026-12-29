@@ -132,6 +132,21 @@ export function horasDelDia(horario: Horario, fecha: string): number {
   return t ? calcularDia(horario, fecha, [t.entrada, t.salida]).horas : 0;
 }
 
+/** Se trabaja y se descansa otro día. Si cayó domingo no es un cambio: el lunes es de todos. */
+export const esCambio = (f: Pick<Feriado, "fecha" | "seDescansa">) => !!f.fecha && !!f.seDescansa && f.fecha !== f.seDescansa && diaSemana(f.fecha) !== 0;
+
+/** Ya pasó el feriado y falta marcar quiénes lo cambiaron: antes no se sabe quién lo va a trabajar. */
+export const faltaMarcar = (f: Pick<Feriado, "fecha" | "seDescansa" | "cambiaron">, hoy: string) => esCambio(f) && !f.cambiaron && f.fecha < hoy;
+
+/**
+ * Quiénes trabajaron un feriado cambiado, según el reloj: ese es el cambio.
+ * Venir en un día que no le toca (40 h un sábado) no cuenta: es hora extra.
+ */
+export const trabajaronFeriado = (fecha: string, ponchadas: Pick<Ponchada, "numero" | "fecha">[], personas: { id: string; numero: number | null; horario: Horario }[]): string[] => {
+  const vino = new Set(ponchadas.filter((p) => p.fecha === fecha).map((p) => p.numero));
+  return personas.filter((e) => e.numero != null && vino.has(e.numero) && horasDelDia(e.horario, fecha) > 0).map((e) => e.id);
+};
+
 /** Quién cambió un feriado: los anotados; sin anotar, todos los de planilla y nadie de honorarios (regla 26). */
 export const loCambio = (f: Pick<Feriado, "cambiaron">, e: { id: string; vinculo: string }) => f.cambiaron?.includes(e.id) ?? e.vinculo !== "honorarios";
 
