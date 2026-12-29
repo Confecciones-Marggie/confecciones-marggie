@@ -44,7 +44,7 @@ paga así…»). Donde dice **Pregunta**, necesitamos su respuesta.
 19. **Salida temprano:** se redondea hacia abajo al cuarto de hora: 3:50 cuenta como 3:45.
 20. **Salida tarde:** se cuenta solo hasta la hora de salida del horario: 4:10 cuenta como 4:00.
 21. Si poncha **30 minutos o más** después de su hora de salida, el día queda **«por revisar»**: Lil confirma con la jefa del taller si fueron horas autorizadas (extra o de reponer) y lo marca en la app.
-22. Si falta una ponchada (se le olvidó marcar), el día queda «por revisar» y Lil pone la hora correcta, con el motivo.
+22. Si falta una ponchada (se le olvidó marcar), el día queda «por revisar» y Lil pone la hora correcta, con el motivo. Volver a cargar las ponchadas no cambia lo que ella corrigió: la app le muestra dónde el reloj dice otra cosa.
 23. Toda corrección queda guardada: quién la hizo, cuándo y por qué.
 24. **Horas extra:** se autorizan antes, se ponchan igual y se pagan a tarifa normal. La app las muestra aparte para que se vea cuántas hubo.
 

@@ -14,7 +14,7 @@ import { t, strings } from "@/lib/i18n";
 import { horaTexto, leerHoja } from "@/lib/ponchadas";
 import { ICON } from "@/lib/ui/concepts";
 import type { ResumenPonchadas } from "@/services/planilla";
-import { importarPonchadasAction } from "../actions";
+import { importarPonchadasAction, usarHorasRelojAction } from "../actions";
 
 /**
  * «Cargar ponchadas»: el archivo que se baja del reloj (Excel) se lee aquí en
@@ -42,6 +42,15 @@ export function ImportarPonchadas({ planillaId, disabled }: { planillaId: string
       setBusy(false);
       if (input.current) input.current.value = "";
     }
+  }
+
+  async function usarReloj(x: ResumenPonchadas["respetadas"][number]) {
+    setBusy(true);
+    const res = await usarHorasRelojAction(planillaId, x.lineaId, x.reloj);
+    setBusy(false);
+    if (!res.ok) return void toast.error(res.error);
+    setResumen((v) => v && { ...v, respetadas: v.respetadas.filter((y) => y.lineaId !== x.lineaId) });
+    toast.success(tt("saved"));
   }
 
   const r = resumen;
@@ -76,6 +85,26 @@ export function ImportarPonchadas({ planillaId, disabled }: { planillaId: string
                   </li>
                 )}
               </ul>
+
+              {r.respetadas.length > 0 && (
+                <FormSection icon={ICON.notes} title={`${tt("import_respetadas")} (${r.respetadas.length})`} note={tt("import_respetadas_hint")}>
+                  <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border">
+                    {r.respetadas.map((x) => (
+                      <li key={x.lineaId} className="flex items-center justify-between gap-3 px-3 py-2">
+                        <span className="min-w-0">
+                          <span className="block truncate font-medium">{x.nombre}</span>
+                          <span className="block text-xs text-muted-foreground tabular-nums">
+                            {tt("import_a_mano")}: {x.horas} {tt("horas")} · {tt("import_reloj")}: {x.reloj} {tt("horas")}
+                          </span>
+                        </span>
+                        <Button size="sm" variant="outline" disabled={busy} onClick={() => void usarReloj(x)}>
+                          {tt("import_usar_reloj")}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                </FormSection>
+              )}
 
               {r.revisar.length > 0 && (
                 <FormSection icon={ICON.schedule} title={`${tt("import_revisar")} (${r.revisar.length})`}>

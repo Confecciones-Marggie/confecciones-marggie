@@ -440,6 +440,7 @@ export type Database = {
           empleado_id: string
           forma_pago: string
           horas: number
+          horas_a_mano: boolean
           id: string
           isr_cents: number
           neto_cents: number
@@ -466,6 +467,7 @@ export type Database = {
           empleado_id: string
           forma_pago: string
           horas?: number
+          horas_a_mano?: boolean
           id?: string
           isr_cents?: number
           neto_cents?: number
@@ -491,6 +493,7 @@ export type Database = {
           empleado_id?: string
           forma_pago?: string
           horas?: number
+          horas_a_mano?: boolean
           id?: string
           isr_cents?: number
           neto_cents?: number

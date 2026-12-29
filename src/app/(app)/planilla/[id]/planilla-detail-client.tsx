@@ -75,6 +75,11 @@ export function PlanillaDetailClient({ planilla: p, correoListo }: { planilla: P
 
   const avisos = (l: Linea) => (
     <>
+      {abierta && l.horasAMano && (
+        <Badge variant="secondary" className="font-normal">
+          {tt("a_mano")}
+        </Badge>
+      )}
       {l.sinCuenta && (
         <Badge variant="warning" className="font-normal">
           {tt("sin_cuenta")}

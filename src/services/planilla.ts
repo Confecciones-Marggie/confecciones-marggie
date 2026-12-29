@@ -16,7 +16,7 @@ import {
 } from "@/lib/planilla";
 import { filasAch } from "@/lib/banco";
 import { getFeriados, type Feriado } from "@/services/feriados";
-import { calcularPersona, feriadosDe, horasFeriados, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
+import { alCargar, calcularPersona, feriadosDe, horasFeriados, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
 import type { Horario } from "@/lib/personal";
 import type { Database, Json } from "@/types/database";
 
@@ -55,6 +55,8 @@ export interface Linea {
   tarifaHoraCents: number | null;
   sueldoMensualCents: number | null;
   horas: number;
+  /** Corregidas por Lil: cargar ponchadas no las cambia. */
+  horasAMano: boolean;
   diasDescontados: number;
   ajusteCents: number;
   ajusteMotivo: string | null;
@@ -121,6 +123,7 @@ export async function getPlanilla(id: string): Promise<PlanillaDetalle | null> {
       tarifaHoraCents: l.tarifa_hora_cents,
       sueldoMensualCents: l.sueldo_mensual_cents,
       horas: Number(l.horas),
+      horasAMano: l.horas_a_mano,
       diasDescontados: Number(l.dias_descontados),
       ajusteCents: l.ajuste_cents,
       ajusteMotivo: l.ajuste_motivo,
@@ -280,12 +283,23 @@ export async function updateLinea(lineaId: string, input: LineaInput): Promise<v
   if (input.ajusteCents !== 0 && !motivo) throw new Error("Escribe el motivo del ajuste");
 
   const supabase = await createClient();
+  const { data: antes, error: e1 } = await supabase.from("planilla_lineas").select("horas, horas_a_mano").eq("id", lineaId).single();
+  if (e1) fail(e1);
   const { data: l, error } = await supabase
     .from("planilla_lineas")
-    .update({ horas, dias_descontados: dias, ajuste_cents: input.ajusteCents, ajuste_motivo: input.ajusteCents ? motivo : null })
+    .update({ horas, horas_a_mano: antes.horas_a_mano || Number(antes.horas) !== horas, dias_descontados: dias, ajuste_cents: input.ajusteCents, ajuste_motivo: input.ajusteCents ? motivo : null })
     .eq("id", lineaId)
     .select("*")
     .single();
+  if (error) fail(error);
+  await recalcular(await planillaRow(l.planilla_id), [l]);
+}
+
+/** Quita la corrección a mano: la línea vuelve a las horas del reloj. */
+export async function usarHorasReloj(lineaId: string, horas: number): Promise<void> {
+  if (!Number.isFinite(horas) || horas < 0 || horas > 200) throw new Error("Las horas deben estar entre 0 y 200");
+  const supabase = await createClient();
+  const { data: l, error } = await supabase.from("planilla_lineas").update({ horas, horas_a_mano: false }).eq("id", lineaId).select("*").single();
   if (error) fail(error);
   await recalcular(await planillaRow(l.planilla_id), [l]);
 }
@@ -320,6 +334,8 @@ export async function eliminarPlanilla(id: string): Promise<void> {
 
 export interface ResumenPonchadas {
   actualizadas: number;
+  /** Corregidas a mano que se dejaron como estaban, aunque el reloj dice otra cosa. */
+  respetadas: { lineaId: string; nombre: string; horas: number; reloj: number }[];
   fueraDelPeriodo: number;
   /** Cobran por hora en este pago y no tienen ninguna ponchada en el período. */
   sinPonchadas: string[];
@@ -331,7 +347,7 @@ export interface ResumenPonchadas {
 /**
  * Las ponchadas del archivo del reloj → las horas de cada quien en este pago
  * (reglas C). Los días «por revisar» cuentan lo seguro y se listan para que
- * Lil los corrija en la línea.
+ * Lil los corrija en la línea. Lo que ella ya corrigió a mano no se toca.
  */
 export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Promise<ResumenPonchadas> {
   const p = await planillaRow(id);
@@ -345,7 +361,7 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
   const porNumero = new Map<number, Ponchada[]>();
   for (const x of delPeriodo) porNumero.set(x.numero, [...(porNumero.get(x.numero) ?? []), x]);
 
-  const resumen: ResumenPonchadas = { actualizadas: 0, fueraDelPeriodo: ponchadas.length - delPeriodo.length, sinPonchadas: [], sinFicha: [], revisar: [] };
+  const resumen: ResumenPonchadas = { actualizadas: 0, respetadas: [], fueraDelPeriodo: ponchadas.length - delPeriodo.length, sinPonchadas: [], sinFicha: [], revisar: [] };
   const cambiadas: LineaRow[] = [];
   const usados = new Set<number>();
   for (const { empleados: e, ...l } of rows) {
@@ -353,11 +369,14 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
     const nombre = `${e.apellido}, ${e.nombre}`;
     const ps = e.numero != null ? porNumero.get(e.numero) : undefined;
     if (!ps) {
-      resumen.sinPonchadas.push(nombre);
+      if (!l.horas_a_mano) resumen.sinPonchadas.push(nombre);
       continue;
     }
     usados.add(e.numero!);
     const r = calcularPersona(e.horario as Horario, ps, feriadosDe(feriados, { vinculo: l.vinculo, fechaIngreso: e.fecha_ingreso }));
+    const que = alCargar({ horas: Number(l.horas), aMano: l.horas_a_mano }, r.horas);
+    if (que === "respetar") resumen.respetadas.push({ lineaId: l.id, nombre, horas: Number(l.horas), reloj: r.horas });
+    if (que !== "cargar") continue;
     for (const d of r.dias) if (d.revisar) resumen.revisar.push({ nombre, fecha: d.fecha, entrada: d.entrada, salida: d.salida, horas: d.horas, motivo: d.revisar });
     cambiadas.push({ ...l, horas: r.horas });
   }
@@ -365,6 +384,7 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
   await recalcular(p, cambiadas);
   resumen.actualizadas = cambiadas.length;
   resumen.sinPonchadas.sort((a, b) => a.localeCompare(b, "es"));
+  resumen.respetadas.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   resumen.sinFicha.sort((a, b) => a.numero - b.numero);
   resumen.revisar.sort((a, b) => a.nombre.localeCompare(b.nombre, "es") || a.fecha.localeCompare(b.fecha));
   return resumen;

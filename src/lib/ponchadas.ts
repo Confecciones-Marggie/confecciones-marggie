@@ -163,3 +163,12 @@ export function calcularPersona(horario: Horario, ponchadas: Pick<Ponchada, "fec
 
 /** 452 → "7:32". */
 export const horaTexto = (min: number) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")}`;
+
+/**
+ * Qué hacer con las horas de una línea al cargar ponchadas: lo corregido a
+ * mano no se pisa, y si el reloj dice otra cosa se avisa.
+ */
+export function alCargar(l: { horas: number; aMano: boolean }, reloj: number): "cargar" | "igual" | "respetar" {
+  if (!l.aMano) return "cargar";
+  return l.horas === reloj ? "igual" : "respetar";
+}

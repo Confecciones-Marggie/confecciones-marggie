@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calcularDia, calcularPersona, feriadosDe, leerHoja, parseTiempo, horasFeriados } from "./ponchadas";
+import { alCargar, calcularDia, calcularPersona, feriadosDe, leerHoja, parseTiempo, horasFeriados } from "./ponchadas";
 
 const m = (h: number, min = 0) => h * 60 + min;
 const JUEVES = "2026-11-26";
@@ -85,5 +85,13 @@ describe("feriados (regla 25)", () => {
     expect(feriadosDe(fs, { vinculo: "planilla", fechaIngreso: "2026-11-05" })).toEqual(["2027-01-04"]);
     expect(feriadosDe(fs, { vinculo: "planilla", fechaIngreso: "2026-11-06" })).toEqual([]);
     expect(feriadosDe(fs, { vinculo: "honorarios", fechaIngreso: "2020-01-01" })).toEqual([]);
+  });
+});
+
+describe("cargar otra vez", () => {
+  it("no pisa lo corregido a mano y avisa solo si el reloj dice otra cosa", () => {
+    expect(alCargar({ horas: 8, aMano: false }, 40)).toBe("cargar");
+    expect(alCargar({ horas: 39.5, aMano: true }, 40)).toBe("respetar");
+    expect(alCargar({ horas: 40, aMano: true }, 40)).toBe("igual");
   });
 });

@@ -41,6 +41,10 @@ export async function updateLineaAction(planillaId: string, lineaId: string, inp
   return run([`/planilla/${planillaId}`, "/planilla"], () => planilla.updateLinea(lineaId, input));
 }
 
+export async function usarHorasRelojAction(planillaId: string, lineaId: string, horas: number): Promise<ActionResult> {
+  return run([`/planilla/${planillaId}`, "/planilla"], () => planilla.usarHorasReloj(lineaId, horas));
+}
+
 export async function recalcularAction(id: string): Promise<ActionResult> {
   return run([`/planilla/${id}`, "/planilla"], () => planilla.recalcularPlanilla(id));
 }

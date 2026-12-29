@@ -5,7 +5,7 @@ import type { Linea } from "@/services/planilla";
 
 const linea: Linea = {
   id: "1", empleadoId: "1", numero: 7, nombre: "Prueba, Ana <b>", cedula: "8-000-1", correo: "ana@ejemplo.com", enviadoA: null,
-  vinculo: "planilla", formaPago: "hora", tarifaHoraCents: 313, sueldoMensualCents: null, horas: 40, diasDescontados: 0,
+  vinculo: "planilla", formaPago: "hora", tarifaHoraCents: 313, sueldoMensualCents: null, horas: 40, horasAMano: false, diasDescontados: 0,
   ajusteCents: 500, ajusteMotivo: "Bono", brutoCents: 13_020, cssCents: 1_269, seCents: 163, isrCents: 0, descuentosCents: 2_000, netoCents: 9_588, sinCuenta: false,
   descuentos: [
     { id: "a", tipo: "financiera", acreedor: "Fin", debidoCents: 3_000, atrasadoCents: 2_000, montoCents: 2_000, motivo: "no_alcanzo" },
