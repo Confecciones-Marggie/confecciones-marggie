@@ -141,4 +141,6 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 - ¿A quienes cobran honorarios por hora se les pagan los feriados? Mientras tanto, la app sí se los paga.
 - Si el viernes de pago cae en feriado, ¿la semanal se paga el jueves? Mientras tanto, la app deja el viernes. El primer caso es el viernes 26 de marzo de 2027.
 - ¿Banco General revisa que el ID del archivo sea igual a la cédula? En 21 personas es distinto.
-- Lil y Yolanda (preguntado por correo): los 9 números del reloj sin ficha, y cómo trataron las salidas tarde, las tardanzas y las ponchadas del sábado 28 de noviembre de 2026.
+- Respondido por Lil (28 de diciembre de 2026): el tiempo después de la salida y los sábados se pagan a tarifa normal; las horas extra las deciden el Sr. Henry y Videlka; toda tardanza se descuenta, y se puede compensar quedándose después de la salida.
+- Preguntado a Lil y Yolanda por correo: cómo redondean el tiempo después de la salida y las tardanzas, dónde se anotan las horas extra autorizadas, si se pagó el feriado del sábado 28 de noviembre a quien trabajó, y las dos primeras preguntas de esta lista. Faltan también los datos de tres personas sin ficha y la fecha de salida de tres inactivas.
+- Con esas respuestas, Carlos decide si la app suma sola el tiempo después de la salida o si Lil sigue confirmando cada caso (regla 21).
