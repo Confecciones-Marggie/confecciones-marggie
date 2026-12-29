@@ -15,8 +15,9 @@ import {
   type TipoPlanilla,
 } from "@/lib/planilla";
 import { filasAch } from "@/lib/banco";
-import { getFeriados, type Feriado } from "@/services/feriados";
-import { alCargar, calcularPersona, feriadosDe, horasFeriados, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
+import { hoyPanama } from "@/lib/format";
+import { getFeriados, marcarCambio, type Feriado } from "@/services/feriados";
+import { alCargar, calcularPersona, esCambio, faltaMarcar, feriadosDe, horasFeriados, trabajaronFeriado, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
 import type { Horario } from "@/lib/personal";
 import type { Database, Json } from "@/types/database";
 
@@ -82,6 +83,13 @@ function fail(error: { message: string }): never {
 }
 
 const enPeriodo = (fs: Feriado[], p: { desde: string; hasta: string }) => fs.filter((f) => f.seDescansa >= p.desde && f.seDescansa <= p.hasta);
+
+/** Lo que se paga depende de quiénes cambiaron el feriado: sin eso no se sigue. */
+function exigirMarcados(tipo: TipoPlanilla, fs: Feriado[]): void {
+  if (tipo !== "semanal" && tipo !== "honorarios") return;
+  const f = fs.find((x) => faltaMarcar(x, hoyPanama()));
+  if (f) throw new Error(`Falta marcar quiénes cambiaron «${f.nombre}»: hazlo en Settings → Feriados`);
+}
 
 const resumen = (p: PlanillaRow, lineas: Pick<LineaRow, "neto_cents">[]): PlanillaResumen => ({
   id: p.id,
@@ -223,6 +231,8 @@ export async function crearPlanilla(tipoRaw: string, fecha: string): Promise<str
   const per = periodoDe(tipo, fecha, feriados.flatMap((f) => [f.fecha, f.seDescansa]));
   const anio = per.hasta.slice(0, 4);
   if (!feriados.some((f) => f.fecha.startsWith(anio))) throw new Error(`Falta el calendario de feriados de ${anio}: agrégalo en Settings → Feriados`);
+  // Si el feriado cae en este mismo período, se marca al cargar sus ponchadas, y para eso la planilla tiene que existir.
+  exigirMarcados(tipo, enPeriodo(feriados, per).filter((f) => f.fecha < per.desde));
   const supabase = await createClient();
   const { data: p, error } = await supabase
     .from("planillas")
@@ -317,6 +327,8 @@ export async function recalcularPlanilla(id: string): Promise<void> {
 }
 
 export async function cerrarPlanilla(id: string): Promise<void> {
+  const p = await planillaRow(id);
+  exigirMarcados(p.tipo as TipoPlanilla, (await getFeriados()).filter((f) => [f.fecha, f.seDescansa].some((d) => d >= p.desde && d <= p.hasta)));
   await recalcularPlanilla(id);
   const supabase = await createClient();
   const { error } = await supabase.rpc("cerrar_planilla", { p_id: id });
@@ -339,7 +351,29 @@ export interface ResumenPonchadas {
   sinPonchadas: string[];
   /** Números del reloj que no son de nadie en este pago. */
   sinFicha: { numero: number; nombre: string }[];
+  /** Feriados cambiados que se marcaron con estas ponchadas: cuántos los trabajaron. */
+  cambios: { nombre: string; fecha: string; personas: number }[];
   revisar: { nombre: string; fecha: string; entrada: number; salida: number; horas: number; motivo: MotivoRevisar }[];
+}
+
+/** Marca en `feriados` y en la base quiénes trabajaron los del período que siguen sin marcar. Lo ya marcado no se toca. */
+async function marcarConReloj(feriados: Feriado[], p: { desde: string; hasta: string }, ponchadas: Ponchada[]): Promise<ResumenPonchadas["cambios"]> {
+  const faltan = feriados.filter((f) => esCambio(f) && !f.cambiaron && f.fecha >= p.desde && f.fecha <= p.hasta);
+  if (faltan.length === 0) return [];
+  const supabase = await createClient();
+  const personas = await selectAllRows<{ id: string; numero: number | null; horario: string }>((from, to) =>
+    supabase.from("empleados").select("id, numero, horario").eq("activo", true).eq("frecuencia", "semanal").order("id").range(from, to)
+  );
+  const cambios: ResumenPonchadas["cambios"] = [];
+  for (const f of faltan) {
+    const ids = trabajaronFeriado(f.fecha, ponchadas, personas.map((e) => ({ ...e, horario: e.horario as Horario })));
+    // Nadie ese día: el archivo está incompleto o no se cambió. Que lo decida una persona.
+    if (ids.length === 0) continue;
+    await marcarCambio(f.id, ids);
+    f.cambiaron = ids;
+    cambios.push({ nombre: f.nombre, fecha: f.fecha, personas: ids.length });
+  }
+  return cambios;
 }
 
 /**
@@ -355,32 +389,36 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
     supabase.from("planilla_lineas").select("*, empleados(numero, horario, nombre, apellido, fecha_ingreso)").eq("planilla_id", id).order("id").range(from, to)
   );
   const feriados = await getFeriados();
+  const cambios = await marcarConReloj(feriados, p, ponchadas);
   const delPeriodo = ponchadas.filter((x) => x.fecha >= p.desde && x.fecha <= p.hasta);
   const porNumero = new Map<number, Ponchada[]>();
   for (const x of delPeriodo) porNumero.set(x.numero, [...(porNumero.get(x.numero) ?? []), x]);
 
-  const resumen: ResumenPonchadas = { actualizadas: 0, respetadas: [], fueraDelPeriodo: ponchadas.length - delPeriodo.length, sinPonchadas: [], sinFicha: [], revisar: [] };
+  const resumen: ResumenPonchadas = { actualizadas: 0, respetadas: [], fueraDelPeriodo: ponchadas.length - delPeriodo.length, sinPonchadas: [], sinFicha: [], cambios, revisar: [] };
   const cambiadas: LineaRow[] = [];
   const usados = new Set<number>();
   for (const { empleados: e, ...l } of rows) {
     if (l.forma_pago !== "hora" || !e) continue;
     const nombre = `${e.apellido}, ${e.nombre}`;
-    const ps = e.numero != null ? porNumero.get(e.numero) : undefined;
-    if (!ps) {
-      if (!l.horas_a_mano) resumen.sinPonchadas.push(nombre);
-      continue;
+    const ps = (e.numero != null && porNumero.get(e.numero)) || [];
+    if (ps.length) usados.add(e.numero!);
+    else if (l.horas_a_mano) continue;
+    else {
+      resumen.sinPonchadas.push(nombre);
+      // Solo le quedan los feriados, que pueden haber cambiado al marcar quiénes. Con más horas que eso, vienen de otro archivo: no se tocan.
+      const tope = horasFeriados(e.horario as Horario, feriados.flatMap((f) => [f.fecha, f.seDescansa]).filter((d, i, a) => d >= p.desde && d <= p.hasta && a.indexOf(d) === i));
+      if (Number(l.horas) > tope) continue;
     }
-    usados.add(e.numero!);
     const r = calcularPersona(e.horario as Horario, ps, feriadosDe(feriados, { id: l.empleado_id, vinculo: l.vinculo, fechaIngreso: e.fecha_ingreso }, p));
     const que = alCargar({ horas: Number(l.horas), aMano: l.horas_a_mano }, r.horas);
     if (que === "respetar") resumen.respetadas.push({ lineaId: l.id, nombre, horas: Number(l.horas), reloj: r.horas });
     if (que !== "cargar") continue;
     for (const d of r.dias) if (d.revisar) resumen.revisar.push({ nombre, fecha: d.fecha, entrada: d.entrada, salida: d.salida, horas: d.horas, motivo: d.revisar });
     cambiadas.push({ ...l, horas: r.horas });
+    if (ps.length) resumen.actualizadas++;
   }
   for (const [numero, ps] of porNumero) if (!usados.has(numero)) resumen.sinFicha.push({ numero, nombre: ps[0].nombre });
   await recalcular(p, cambiadas);
-  resumen.actualizadas = cambiadas.length;
   resumen.sinPonchadas.sort((a, b) => a.localeCompare(b, "es"));
   resumen.respetadas.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   resumen.sinFicha.sort((a, b) => a.numero - b.numero);

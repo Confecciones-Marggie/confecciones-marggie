@@ -26,7 +26,7 @@ import { crearPlanillaAction } from "./actions";
 import { periodoLabel, tipoLabel } from "./labels";
 
 /** La lista de pagos, el más reciente arriba. Cada fila abre su detalle. */
-export function PlanillaListClient({ planillas, feriadosPorRevisar }: { planillas: PlanillaResumen[]; feriadosPorRevisar: number }) {
+export function PlanillaListClient({ planillas, feriadosPorRevisar, feriadosSinMarcar }: { planillas: PlanillaResumen[]; feriadosPorRevisar: number; feriadosSinMarcar: number }) {
   const { lang } = useLang();
   const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
   const [adding, setAdding] = React.useState(false);
@@ -44,6 +44,14 @@ export function PlanillaListClient({ planillas, feriadosPorRevisar }: { planilla
         }
       />
 
+      {feriadosSinMarcar > 0 && (
+        <Badge asChild variant="warning" className="self-start">
+          <Link href="/settings/feriados">
+            <ICON.people />
+            {tt("feriados_sin_marcar")}: {feriadosSinMarcar}
+          </Link>
+        </Badge>
+      )}
       {feriadosPorRevisar > 0 && (
         <Badge asChild variant="warning" className="self-start">
           <Link href="/settings/feriados">

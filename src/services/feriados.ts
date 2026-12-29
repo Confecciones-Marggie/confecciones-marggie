@@ -72,6 +72,13 @@ export async function saveFeriado(id: string | null, input: FeriadoInput): Promi
   if (error) throw new Error(error.message);
 }
 
+/** Anota quiénes lo cambiaron, solo si nadie lo marcó antes. */
+export async function marcarCambio(id: string, cambiaron: string[]): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("feriados").update({ cambiaron }).eq("id", id).is("cambiaron", null);
+  if (error) throw new Error(error.message);
+}
+
 export async function deleteFeriado(id: string): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.from("feriados").delete().eq("id", id);
