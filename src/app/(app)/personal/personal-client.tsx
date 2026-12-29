@@ -121,7 +121,7 @@ export function PersonalClient({ empleados, cargos }: { empleados: Empleado[]; c
                       )}
                     >
                       <span className="hidden text-sm text-muted-foreground tabular-nums md:block">{e.numero ?? "—"}</span>
-                      <span className="min-w-0">
+                      <span className="col-span-2 min-w-0 md:col-span-1">
                         <span className="flex items-center gap-2 truncate text-sm font-medium text-foreground">
                           <span className="truncate">
                             {e.apellido}, {e.nombre}
@@ -133,13 +133,13 @@ export function PersonalClient({ empleados, cargos }: { empleados: Empleado[]; c
                           {e.numero != null && <span className="md:hidden"> · #{e.numero}</span>}
                         </span>
                       </span>
-                      <span className="col-span-2 min-w-0 text-xs text-muted-foreground md:col-span-1 md:text-sm">
+                      <span className="min-w-0 text-xs text-muted-foreground md:text-sm">
                         <span className="text-foreground">{e.cargoNombre}</span>
                         <span className="block truncate text-xs text-muted-foreground">
                           {areaLabel(lang, e.area)} · {horarioLabel(lang, e.horario)}
                         </span>
                       </span>
-                      <span className="col-start-2 row-start-1 flex flex-wrap justify-end gap-1 md:col-start-auto md:row-start-auto md:justify-start">
+                      <span className="flex flex-wrap justify-end gap-1 md:justify-start">
                         <Badge variant="secondary" className="font-normal">
                           {frecuenciaLabel(lang, e.frecuencia)}
                         </Badge>

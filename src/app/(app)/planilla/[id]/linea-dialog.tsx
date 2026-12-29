@@ -102,7 +102,10 @@ export function LineaDialog({ planillaId, linea, readOnly, onOpenChange }: { pla
         ] as [string, number][])
       : []),
     ...linea.descuentos.map(
-      (d) => [`${d.acreedor ?? d.tipo}${d.montoCents < d.debidoCents ? ` (${tt("no_alcanzo")}: ${formatMoney(d.debidoCents)})` : ""}`, -d.montoCents] as [string, number]
+      (d) => [
+        [d.acreedor ?? tt(`d_${d.tipo}`), d.motivo && `${tt(d.motivo === "quinta_semana" ? "d_quinta" : "no_alcanzo")} (${formatMoney(d.debidoCents)})`].filter(Boolean).join(" · "),
+        -d.montoCents,
+      ] as [string, number]
     ),
   ];
 
@@ -116,7 +119,7 @@ export function LineaDialog({ planillaId, linea, readOnly, onOpenChange }: { pla
 
         <form className="flex flex-col gap-6" onSubmit={onSubmit} noValidate>
           {!readOnly && (
-            <FormSection icon={ICON.salary} title={tt("col_horas")}>
+            <FormSection icon={ICON.schedule} title={tt("col_horas")}>
               <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2">
                 {porHora ? (
                   <Field label={tt("f_horas")} required error={error("horas")} icon={ICON.schedule}>
@@ -127,7 +130,7 @@ export function LineaDialog({ planillaId, linea, readOnly, onOpenChange }: { pla
                     <Input inputMode="decimal" autoComplete="off" value={form.dias} onChange={(e) => { set("dias", e.target.value); clear("dias"); }} />
                   </Field>
                 )}
-                <Field label={tt("f_ajuste")} hint={tt("f_ajuste_hint")} error={error("ajuste")}>
+                <Field label={tt("f_ajuste")} icon={ICON.salary} hint={tt("f_ajuste_hint")} error={error("ajuste")}>
                   <Input inputMode="decimal" autoComplete="off" placeholder="0.00" value={form.ajuste} onChange={(e) => { set("ajuste", e.target.value); clear("ajuste"); }} />
                 </Field>
               </div>

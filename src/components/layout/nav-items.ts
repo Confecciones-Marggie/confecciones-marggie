@@ -1,5 +1,6 @@
-import { Banknote, BriefcaseBusiness, CalendarDays, Contact, Home, Settings, UserCog, type LucideIcon } from "lucide-react";
+import { Home, Settings, UserCog, type LucideIcon } from "lucide-react";
 import { t, strings } from "@/lib/i18n";
+import { ICON } from "@/lib/ui/concepts";
 import { hasAnyModule, hasModules, type AccessSubject, type AppModule } from "@/lib/auth/modules";
 
 export interface NavItem {
@@ -73,8 +74,8 @@ export const SETTINGS_PANEL: NavPanel = {
   title: strings.nav.settings,
   items: [
     { href: "/settings/usuarios", icon: UserCog, label: strings.nav.usuarios, adminOnly: true },
-    { href: "/settings/cargos", icon: BriefcaseBusiness, label: strings.nav.cargos, modules: ["personal"] },
-    { href: "/settings/feriados", icon: CalendarDays, label: strings.nav.feriados, modules: ["planilla"] },
+    { href: "/settings/cargos", icon: ICON.cargo, label: strings.nav.cargos, modules: ["personal"] },
+    { href: "/settings/feriados", icon: ICON.holiday, label: strings.nav.feriados, modules: ["planilla"] },
   ],
 };
 
@@ -82,11 +83,11 @@ export const SETTINGS_PANEL: NavPanel = {
 // Personal — la lista del personal y su ficha (/personal/[id]). Asistencia y Planilla llegan como ítems de este panel.
 export const PERSONAL_PANEL: NavPanel = {
   key: "personal",
-  icon: Contact,
+  icon: ICON.staff,
   title: strings.nav.personal,
   items: [
-    { href: "/personal", icon: Contact, label: strings.nav.personal, modules: ["personal"] },
-    { href: "/planilla", icon: Banknote, label: strings.nav.planilla, modules: ["planilla"] },
+    { href: "/personal", icon: ICON.staff, label: strings.nav.personal, modules: ["personal"] },
+    { href: "/planilla", icon: ICON.payroll, label: strings.nav.planilla, modules: ["planilla"] },
   ],
 };
 

@@ -21,6 +21,7 @@
 | Validar un formulario | `useFormErrors` + `<Field error>` 🛡️ | `lib/ui/use-form-errors` |
 | Cerrar un diálogo con cosas escritas | `useDiscardGuard` (+ `useFormBaseline` si el formulario se llena al abrir) | `shared/discard-guard` |
 | Confirmar algo destructivo | `useConfirm()`, nunca `window.confirm` 🛡️ | `shared/confirm-dialog` |
+| El ícono en círculo al inicio de una fila | `<RowIcon icon tone>`, solo si dice algo distinto en cada fila (tipo o estado); nunca el mismo ícono repetido | `shared/row-icon` |
 | El ícono de un concepto | `ICON.x` | `lib/ui/concepts` |
 | Fecha u hora | `<Input type="date">`, nunca `<input>` crudo 🛡️ | `ui/input` |
 | Mostrar una fecha | `formatDateCompact` → «6-Dic-26» (zona `America/Panama`) | `lib/format` |
@@ -47,6 +48,11 @@
 - **En el teléfono (< 480 px) los campos van uno por fila.**
 - **Lo que se toca** se marca al pasar el mouse con `hover:bg-muted/40`, nunca
   con `hover:border-ring` 🛡️.
+- **Encabezado con más de dos acciones**: a la vista van la principal y la del
+  paso siguiente, con su ícono; las demás, en el menú «…», y lo destructivo de
+  último y en rojo.
+- **En el teléfono, el nombre de la persona va completo**: las etiquetas bajan a
+  otra línea y una fecha nunca se parte.
 - **Las acciones de un bloque van en su encabezado** (`action=` de
   `FormSection`).
 - **Web y celular iguales**: se prueba en 390 px además de escritorio. Teléfono

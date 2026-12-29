@@ -12,7 +12,7 @@ import { Field } from "@/components/shared/field";
 import { useDiscardGuard, useFormBaseline } from "@/components/shared/discard-guard";
 import { ADD_BUTTON_CLASS, AddLabel, EmptyState, PAGE_CLASS, PageHeader, SectionHeader } from "@/components/shared/page-header";
 import { useLang } from "@/context/language-context";
-import { formatDateCompact } from "@/lib/format";
+import { formatDateCompact, weekdayName } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { ICON } from "@/lib/ui/concepts";
 import { useFormErrors } from "@/lib/ui/use-form-errors";
@@ -42,7 +42,7 @@ export function FeriadosClient({ feriados }: { feriados: Feriado[] }) {
       />
 
       {anios.length === 0 ? (
-        <EmptyState size="page" icon={ICON.date}>
+        <EmptyState size="page" icon={ICON.holiday}>
           {tf("empty")}
         </EmptyState>
       ) : (
@@ -61,13 +61,12 @@ export function FeriadosClient({ feriados }: { feriados: Feriado[] }) {
                     >
                       <span className="min-w-0 flex-1 font-medium text-foreground">
                         {f.nombre}
-                        {f.seDescansa !== f.fecha && (
-                          <span className="block text-xs font-normal text-muted-foreground">
-                            {tf("moved")} {formatDateCompact(lang, f.seDescansa)}
-                          </span>
-                        )}
+                        <span className="block text-xs font-normal text-muted-foreground">
+                          {weekdayName(lang, f.fecha)}
+                          {f.seDescansa !== f.fecha && ` · ${tf("moved")} ${weekdayName(lang, f.seDescansa).toLowerCase()} ${formatDateCompact(lang, f.seDescansa)}`}
+                        </span>
                       </span>
-                      <span className="shrink-0 text-muted-foreground tabular-nums">{formatDateCompact(lang, f.fecha)}</span>
+                      <span className="shrink-0 text-muted-foreground">{formatDateCompact(lang, f.fecha)}</span>
                     </button>
                   </li>
                 ))}
@@ -144,7 +143,7 @@ function FeriadoDialog({ feriado, open, onOpenChange }: { feriado?: Feriado; ope
               }}
             />
           </Field>
-          <Field label={tf("f_fecha")} icon={ICON.date} required error={error("fecha")}>
+          <Field label={tf("f_fecha")} icon={ICON.holiday} required error={error("fecha")}>
             <Input
               type="date"
               value={form.fecha}

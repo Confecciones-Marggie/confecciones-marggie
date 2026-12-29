@@ -18,6 +18,16 @@ export function monthShort(lang: Lang, month1to12: number): string {
   return monthName(lang, month1to12).slice(0, 3);
 }
 
+const WEEKDAYS = {
+  es: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+};
+
+/** Día de la semana de una fecha `YYYY-MM-DD`: "Viernes". */
+export function weekdayName(lang: Lang, iso: string): string {
+  return WEEKDAYS[lang][new Date(`${iso}T00:00:00Z`).getUTCDay()] ?? "";
+}
+
 /**
  * Fecha `YYYY-MM-DD` en formato COMPACTO: "8-Ene-25" (ES) / "8-Jan-25"
  * (EN). Día sin cero a la izquierda, mes en 3 letras, año en 2 dígitos.

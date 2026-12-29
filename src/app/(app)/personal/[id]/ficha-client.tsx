@@ -57,7 +57,7 @@ export function FichaClient({ empleado: e, cargos, pago, canPay }: { empleado: E
         }
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-6 rounded-lg border border-border bg-card p-4">
           <FormSection icon={ICON.owner} title={tt("sec_person")}>
             <dl className={GRID}>

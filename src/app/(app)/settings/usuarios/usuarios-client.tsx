@@ -21,7 +21,7 @@ import { resendInvitationAction } from "./actions";
 import { MODULE_LABELS } from "./module-labels";
 import { RemoveUserDialog } from "./remove-user-dialog";
 import { UserFormDialog } from "./user-form-dialog";
-import { EmptyState, PAGE_CLASS, PageHeader } from "@/components/shared/page-header";
+import { ADD_BUTTON_CLASS, AddLabel, EmptyState, PAGE_CLASS, PageHeader } from "@/components/shared/page-header";
 
 function shortDate(lang: Lang, iso: string | null): string {
   return iso ? formatDateCompact(lang, iso.slice(0, 10)) : "";
@@ -56,9 +56,9 @@ export function UsuariosClient({ users, myEmail }: { users: AppUser[]; myEmail: 
         title={tt("title")}
         subtitle={tt("subtitle")}
         action={
-          <Button size="sm" onClick={() => setInviteOpen(true)}>
-            <MailPlus className="size-3.5" />
-            {tt("invite")}
+          <Button size="sm" className={ADD_BUTTON_CLASS} onClick={() => setInviteOpen(true)} aria-label={tt("invite")}>
+            <MailPlus className="size-4" />
+            <AddLabel>{tt("invite")}</AddLabel>
           </Button>
         }
       />

@@ -135,3 +135,10 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 ## L. Quién usa la app
 
 58. Carlos (administrador), Lil, Yolanda, Raúl y quizás alguien más. Cada uno ve solo lo que Carlos le habilite. Los sueldos y las cuentas de banco, solo quien Carlos indique.
+
+## M. Preguntas pendientes
+
+- ¿A quienes cobran honorarios por hora se les pagan los feriados? Mientras tanto, la app sí se los paga.
+- Si el viernes de pago cae en feriado, ¿la semanal se paga el jueves? Mientras tanto, la app deja el viernes. El primer caso es el viernes 26 de marzo de 2027.
+- ¿Banco General revisa que el ID del archivo sea igual a la cédula? En 21 personas es distinto.
+- Lil y Yolanda (preguntado por correo): los 9 números del reloj sin ficha, y cómo trataron las salidas tarde, las tardanzas y las ponchadas del sábado 28 de noviembre de 2026.

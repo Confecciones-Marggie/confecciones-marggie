@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Download } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,7 @@ export function ArchivoBanco({ planillaId, archivo }: { planillaId: string; arch
   return (
     <>
       <Button size="sm" disabled={busy} onClick={() => void bajar()}>
+        <Download className="size-3.5" />
         {busy ? tt("bank_busy") : tt("bank")}
       </Button>
       <Dialog open={r != null} onOpenChange={(o) => !o && setR(null)}>
@@ -56,9 +58,9 @@ export function ArchivoBanco({ planillaId, archivo }: { planillaId: string; arch
               </p>
               {r.fuera.length > 0 && (
                 <FormSection icon={ICON.bank} title={`${tt("bank_fuera")} (${r.fuera.length})`} note={tt("bank_fuera_hint")}>
-                  <ul className="flex flex-col gap-1">
+                  <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border">
                     {r.fuera.map((f, i) => (
-                      <li key={i} className="flex flex-wrap justify-between gap-x-3">
+                      <li key={i} className="flex flex-wrap justify-between gap-x-3 px-3 py-2">
                         <span className="font-medium">{f.nombre}</span>
                         <span className="text-muted-foreground tabular-nums">
                           {tt(`b_${f.motivo}`)} · {formatMoney(f.montoCents)}

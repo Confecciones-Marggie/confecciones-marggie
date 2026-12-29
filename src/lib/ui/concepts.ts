@@ -1,6 +1,9 @@
 import {
   BriefcaseBusiness,
+  CalendarCheck,
   CalendarDays,
+  CalendarHeart,
+  CircleMinus,
   Clock,
   Contact,
   Hash,
@@ -14,11 +17,13 @@ import {
   MessageSquare,
   Paperclip,
   Phone,
+  ShieldCheck,
   StickyNote,
   Tag,
   User,
   Users,
   Wallet,
+  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 
@@ -59,4 +64,11 @@ export const ICON = {
   files: Paperclip,
   /** Planilla (el módulo y cada pago). */
   payroll: Banknote,
+  /** Lo que se descuenta por ley (Seguro Social, Seguro Educativo, renta) y los demás descuentos. */
+  statutory: ShieldCheck,
+  deduction: CircleMinus,
+  holiday: CalendarHeart,
+  /** Módulos que vienen. */
+  attendance: CalendarCheck,
+  warehouse: Warehouse,
 } satisfies Record<string, LucideIcon>;

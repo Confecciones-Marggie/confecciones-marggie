@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { Lock, MoreHorizontal, Printer, RefreshCw, Search, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { useConfirm } from "@/components/shared/confirm-dialog";
 import { EmptyState, PAGE_CLASS, PageHeader } from "@/components/shared/page-header";
@@ -15,6 +16,7 @@ import { formatDateCompact } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { formatMoney } from "@/lib/personal";
 import { matchesSearch } from "@/lib/search";
+import { ICON } from "@/lib/ui/concepts";
 import type { Linea, PlanillaDetalle } from "@/services/planilla";
 import { cerrarAction, eliminarAction, recalcularAction } from "../actions";
 import { periodoLabel, tipoLabel } from "../labels";
@@ -55,6 +57,26 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
     return res.ok;
   }
 
+  async function borrar() {
+    if (!(await confirm({ title: tt("delete_title"), message: tt("delete_msg"), confirmLabel: tt("delete"), destructive: true }))) return;
+    if (await act(() => eliminarAction(p.id), tt("deleted"))) router.push("/planilla");
+  }
+
+  const avisos = (l: Linea) => (
+    <>
+      {l.sinCuenta && (
+        <Badge variant="warning" className="font-normal">
+          {tt("sin_cuenta")}
+        </Badge>
+      )}
+      {l.descuentos.some((d) => d.motivo === "no_alcanzo") && (
+        <Badge variant="destructive" className="font-normal">
+          {tt("no_alcanzo")}
+        </Badge>
+      )}
+    </>
+  );
+
   return (
     <>
       <div className={`${PAGE_CLASS} print:hidden`}>
@@ -71,27 +93,31 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
           meta={`${periodoLabel(lang, p)} · ${tt("pago")} ${formatDateCompact(lang, p.fechaPago)}`}
           action={
             <>
-              <Button size="sm" variant="outline" onClick={() => window.print()}>
-                {tt("print")}
-              </Button>
-              {!abierta && <ArchivoBanco planillaId={p.id} archivo={`ACH ${p.tipo} ${p.fechaPago}.xls`} />}
-              {abierta && (
+              {abierta ? (
                 <>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    disabled={busy}
-                    onClick={async () => {
-                      if (!(await confirm({ title: tt("delete_title"), message: tt("delete_msg"), confirmLabel: tt("delete"), destructive: true }))) return;
-                      if (await act(() => eliminarAction(p.id), tt("deleted"))) router.push("/planilla");
-                    }}
-                  >
-                    {tt("delete")}
-                  </Button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button size="icon" variant="ghost" className="size-8" disabled={busy} aria-label={tt("more")} title={tt("more")}>
+                        <MoreHorizontal className="size-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="print:hidden">
+                      <DropdownMenuItem onSelect={() => window.print()}>
+                        <Printer />
+                        {tt("print")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => void act(() => recalcularAction(p.id), tt("recalc_done"))}>
+                        <RefreshCw />
+                        {tt("recalc")}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem variant="destructive" onSelect={() => void borrar()}>
+                        <Trash2 />
+                        {tt("delete")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                   {p.lineas.some((l) => l.formaPago === "hora") && <ImportarPonchadas planillaId={p.id} disabled={busy} />}
-                  <Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => recalcularAction(p.id), tt("recalc_done"))}>
-                    {tt("recalc")}
-                  </Button>
                   <Button
                     size="sm"
                     disabled={busy}
@@ -100,8 +126,17 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
                       await act(() => cerrarAction(p.id), tt("closed_ok"));
                     }}
                   >
+                    <Lock className="size-3.5" />
                     {tt("close")}
                   </Button>
+                </>
+              ) : (
+                <>
+                  <Button size="sm" variant="outline" onClick={() => window.print()}>
+                    <Printer className="size-3.5" />
+                    {tt("print")}
+                  </Button>
+                  <ArchivoBanco planillaId={p.id} archivo={`ACH ${p.tipo} ${p.fechaPago}.xls`} />
                 </>
               )}
             </>
@@ -112,12 +147,14 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
           <div className="flex flex-wrap gap-2 text-sm">
             {p.feriados.map((f) => (
               <Badge key={f.id} variant="secondary">
+                <ICON.holiday />
                 {tt("feriado")}: {f.nombre}, {formatDateCompact(lang, f.seDescansa)}
               </Badge>
             ))}
             {p.quintaSemana && <Badge variant="secondary">{tt("quinta")}</Badge>}
             {pendientes > 0 && (
               <Badge variant="destructive">
+                <ICON.deduction />
                 {tt("pendientes")}: {pendientes}
               </Badge>
             )}
@@ -125,15 +162,20 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
         )}
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[
-            [tt("col_bruto"), sum((l) => l.brutoCents)],
-            [tt("col_ley"), sum(ley)],
-            [tt("col_desc"), sum((l) => l.descuentosCents)],
-            [tt("col_neto"), sum((l) => l.netoCents)],
-          ].map(([label, cents]) => (
+          {(
+            [
+              [ICON.salary, tt("col_bruto"), sum((l) => l.brutoCents)],
+              [ICON.statutory, tt("col_ley"), sum(ley)],
+              [ICON.deduction, tt("col_desc"), sum((l) => l.descuentosCents)],
+              [ICON.payroll, tt("col_neto"), sum((l) => l.netoCents)],
+            ] as const
+          ).map(([Icon, label, cents]) => (
             <div key={label} className="rounded-lg border border-border bg-card px-4 py-3">
-              <p className="text-xs text-muted-foreground">{label}</p>
-              <p className="text-lg font-semibold text-foreground tabular-nums">{formatMoney(cents as number)}</p>
+              <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <Icon className="size-3.5" />
+                {label}
+              </p>
+              <p className="text-lg font-semibold text-foreground tabular-nums">{formatMoney(cents)}</p>
             </div>
           ))}
         </div>
@@ -166,13 +208,13 @@ export function PlanillaDetailClient({ planilla: p }: { planilla: PlanillaDetall
                     <span className="min-w-0">
                       <span className="flex items-center gap-2 font-medium text-foreground">
                         <span className="truncate">{l.nombre}</span>
-                        {l.sinCuenta && <Badge variant="warning" className="font-normal">{tt("sin_cuenta")}</Badge>}
-                        {l.descuentos.some((d) => d.motivo === "no_alcanzo") && <Badge variant="destructive" className="font-normal">{tt("no_alcanzo")}</Badge>}
+                        <span className="hidden shrink-0 gap-1 md:flex">{avisos(l)}</span>
                       </span>
                       <span className="block truncate text-xs text-muted-foreground">
                         {l.numero != null && `#${l.numero} · `}
                         {l.cedula}
                       </span>
+                      <span className="mt-1 flex flex-wrap gap-1 empty:hidden md:hidden">{avisos(l)}</span>
                     </span>
                     <span className="hidden text-right text-muted-foreground tabular-nums md:block">
                       {l.formaPago === "hora" ? `${l.horas} ${tt("horas")}` : l.diasDescontados ? `−${l.diasDescontados} d` : tt("sueldo_fijo")}

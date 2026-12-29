@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Plus } from "lucide-react";
+import { Lock, Plus } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { Badge } from "@/components/ui/badge";
@@ -13,11 +13,12 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Field } from "@/components/shared/field";
 import { ADD_BUTTON_CLASS, AddLabel, EmptyState, PAGE_CLASS, PageHeader } from "@/components/shared/page-header";
+import { RowIcon } from "@/components/shared/row-icon";
 import { useLang } from "@/context/language-context";
 import { formatDateCompact } from "@/lib/format";
 import { t, strings } from "@/lib/i18n";
 import { formatMoney } from "@/lib/personal";
-import { TIPOS_PLANILLA, type TipoPlanilla } from "@/lib/planilla";
+import { TIPOS_PLANILLA, periodoDe, type TipoPlanilla } from "@/lib/planilla";
 import { ICON } from "@/lib/ui/concepts";
 import { useFormErrors } from "@/lib/ui/use-form-errors";
 import type { PlanillaResumen } from "@/services/planilla";
@@ -54,7 +55,8 @@ export function PlanillaListClient({ planillas }: { planillas: PlanillaResumen[]
         <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
           {planillas.map((p) => (
             <li key={p.id}>
-              <Link href={`/planilla/${p.id}`} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-muted/40">
+              <Link href={`/planilla/${p.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/40">
+                <RowIcon icon={p.estado === "cerrada" ? Lock : ICON.payroll} tone={p.estado === "cerrada" ? "success" : "warning"} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2 text-sm font-medium text-foreground">
                     {tipoLabel(lang, p.tipo)}
@@ -63,7 +65,7 @@ export function PlanillaListClient({ planillas }: { planillas: PlanillaResumen[]
                     </Badge>
                   </span>
                   <span className="block text-xs text-muted-foreground">
-                    {periodoLabel(lang, p)} · {tt("pago")} {formatDateCompact(lang, p.fechaPago)}
+                    <span className="whitespace-nowrap">{periodoLabel(lang, p)}</span> · <span className="whitespace-nowrap">{tt("pago")} {formatDateCompact(lang, p.fechaPago)}</span>
                   </span>
                 </span>
                 <span className="shrink-0 text-right">
@@ -114,7 +116,7 @@ function NuevaPlanillaDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <DialogDescription>{tt("dlg_new_desc")}</DialogDescription>
         </DialogHeader>
         <form className="flex flex-col gap-4" onSubmit={onSubmit} noValidate>
-          <Field label={tt("f_tipo")} required>
+          <Field label={tt("f_tipo")} required icon={ICON.payroll}>
             <Select value={tipo} onValueChange={(v) => setTipo(v as TipoPlanilla)}>
               <SelectTrigger className="w-full">
                 <SelectValue />
@@ -128,7 +130,7 @@ function NuevaPlanillaDialog({ open, onOpenChange }: { open: boolean; onOpenChan
               </SelectContent>
             </Select>
           </Field>
-          <Field label={tt("f_fecha")} required hint={tt("f_fecha_hint")} error={error("fecha")} icon={ICON.date}>
+          <Field label={tt("f_fecha")} required hint={fecha ? `${tt("f_periodo")}: ${periodoLabel(lang, periodoDe(tipo, fecha))}` : tt("f_fecha_hint")} error={error("fecha")} icon={ICON.date}>
             <Input type="date" value={fecha} onChange={(e) => { setFecha(e.target.value); clear("fecha"); }} />
           </Field>
           <DialogFooter>
