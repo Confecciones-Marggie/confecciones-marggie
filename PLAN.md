@@ -39,51 +39,29 @@ Falta:
 - Importar la hoja que completa Yolanda (personal, cuentas y descuentos).
 - Documentos de la persona.
 
-### Quehacer: ingreso formal de personal (pedido por Carlos, 29-Dic-26)
+### Quehacer: ingreso formal de personal (definido por Carlos, 29-Dic-26)
 
 **Problema:** la jefa de taller pone a alguien a trabajar y avisa después.
-También hay personas que vienen un día a la semana. Nadie lo aprueba antes ni
-queda registrado.
+También hay personas que vienen un día a la semana.
 
-**Meta:** nadie empieza sin solicitud aprobada, y se nota enseguida si pasa.
+**Cómo será:** un solo formulario y una aprobación.
+- [ ] **Formulario** público, el mismo enlace para todos, que se manda por
+      WhatsApp. La persona llena todo lo suyo: datos personales, contacto,
+      emergencia, cuenta de banco y foto de la cédula.
+- [ ] **Bandeja de entrada** en Personal: Yolanda o Lil revisa, completa lo que
+      la persona no sabe (cargo, vínculo, frecuencia, tarifa, fecha de ingreso,
+      número del reloj) y **aprueba o rechaza**. Al aprobar se crea la ficha.
+      Queda quién y cuándo. Avisa si la cédula ya existe (reingreso).
 
-Pedido por Carlos:
-- [ ] **Formulario** que se le manda a la persona (WhatsApp u otro medio) y
-      ella llena desde el teléfono.
-- [ ] **Bandeja de entrada** de ingresos, para revisar y formalizar.
-- [ ] **Control de quienes vienen por días.**
+**Fuera de la app (lo ve Carlos):** Lil no agrega a nadie al reloj hasta que
+esté aprobado. Quienes vienen por días pasan por el mismo formulario.
 
-Propuesta del flujo (sin aprobar):
-1. **Solicitud:** quien necesita a alguien la pide antes: nombre, celular,
-   cargo, motivo, fecha de inicio y si es fija o por días.
-2. **Aprobación:** la persona autorizada aprueba o rechaza, y fija el vínculo y
-   la tarifa. Queda quién y cuándo.
-3. **Formulario:** al aprobar sale un enlace personal, de un solo uso y que
-   vence. Pide datos personales, contacto, emergencia, cuenta de banco y foto
-   de la cédula. No muestra el sueldo.
-4. **Revisión:** la oficina compara con la cédula, avisa si la persona ya
-   existe (reingreso) y devuelve lo que falte.
-5. **Formalizar:** lista de pasos (contrato firmado, Seguro Social, número del
-   reloj, cuenta verificada). Al terminar se crea la ficha, sin volver a
-   escribir nada.
+**Seguridad:** quien abre el enlace solo puede enviar, nunca leer; límite de
+envíos; fotos en almacenamiento privado; la tarifa no sale en el formulario.
 
-Ideas de control (sin aprobar):
-- [ ] Un número del reloj sin ficha aprobada sale como alerta en la bandeja al
-      cargar las ponchadas. Lo trabajado se paga igual: la alerta es para
-      formalizar, no para dejar de pagar.
-- [ ] Personal por días: ficha propia, con los días aprobados de antemano;
-      aviso si poncha un día sin aprobar.
-- [ ] Aviso de cuántos ingresos llevan días sin completar.
-- [ ] La salida, igual de formal: fecha, motivo y baja del reloj.
-
-Por decidir:
-- ¿Quién pide y quién aprueba? (¿Videlka pide; el Sr. Henry o Carlos aprueba?)
-- El Sr. Henry no usa la app: ¿aprueba por un enlace o alguien lo registra?
-- ¿Cuántas personas vienen por días hoy, y cómo se les paga?
-- Contrato y Seguro Social de quien viene por días: confirmarlo con Raúl o un
-  abogado antes de construir.
-- WhatsApp: empezar con un enlace que la oficina copia y manda; el envío
-  automático, después si hace falta.
+**Por decidir:** si aprueban las dos o solo una (hoy la tarifa y la cuenta
+exigen el módulo Planilla); contrato y Seguro Social de quien viene por días
+(confirmar con Raúl).
 
 ## Fase 3 — Asistencia
 
