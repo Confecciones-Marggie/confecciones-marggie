@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calcularDia, calcularPersona, leerHoja, parseTiempo } from "./ponchadas";
+import { calcularDia, calcularPersona, leerHoja, parseTiempo, horasFeriados } from "./ponchadas";
 
 const m = (h: number, min = 0) => h * 60 + min;
 const JUEVES = "2026-11-26";
@@ -66,4 +66,18 @@ it("una semana de una persona suma sus días", () => {
   ]);
   expect(r.horas).toBe(15.75);
   expect(r.dias.map((d) => d.fecha)).toEqual(["2026-11-26", "2026-11-27"]);
+});
+
+describe("feriados (regla 25)", () => {
+  const VIERNES = "2027-01-01";
+  const dia = (fecha: string) => [{ fecha, minuto: m(7, 30) }, { fecha, minuto: m(16) }];
+  it("se paga el día completo sin ponchar, según el horario", () => {
+    expect(calcularPersona("taller_40", dia("2026-12-31"), [VIERNES]).horas).toBe(16);
+    expect(horasFeriados("taller_48", ["2027-01-09"])).toBe(6); // sábado
+    expect(horasFeriados("taller_40", ["2027-01-09"])).toBe(0);
+  });
+  it("si ponchó el feriado no se paga doble: por revisar", () => {
+    const r = calcularPersona("taller_40", dia(VIERNES), [VIERNES]);
+    expect([r.horas, r.dias[0].revisar]).toEqual([8, "feriado"]);
+  });
 });

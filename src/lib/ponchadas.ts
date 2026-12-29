@@ -83,7 +83,7 @@ export function turnoDe(horario: Horario, fecha: string): Turno | null {
   }
 }
 
-export type MotivoRevisar = "falta_ponchada" | "salida_tarde" | "dia_libre";
+export type MotivoRevisar = "falta_ponchada" | "salida_tarde" | "dia_libre" | "feriado";
 
 export interface DiaCalculado {
   fecha: string;
@@ -125,12 +125,32 @@ export function calcularDia(horario: Horario, fecha: string, minutos: number[]):
   return salida >= turno.salida + 30 ? { ...base, horas, revisar: "salida_tarde" } : { ...base, horas };
 }
 
-/** Todas las ponchadas de una persona en un período → sus días y el total de horas. */
-export function calcularPersona(horario: Horario, ponchadas: Pick<Ponchada, "fecha" | "minuto">[]): { dias: DiaCalculado[]; horas: number } {
+/** Las horas completas que tocan un día según el horario (0 si no se trabaja). */
+export function horasDelDia(horario: Horario, fecha: string): number {
+  const t = turnoDe(horario, fecha);
+  return t ? calcularDia(horario, fecha, [t.entrada, t.salida]).horas : 0;
+}
+
+/** Las horas de los feriados del período: cada uno como un día completo (regla 25). */
+export const horasFeriados = (horario: Horario, feriados: string[]) => feriados.reduce((s, f) => s + horasDelDia(horario, f), 0);
+
+/**
+ * Todas las ponchadas de una persona en un período → sus días y el total de
+ * horas, con los `feriados` (los días que se descansan y se pagan). Si
+ * ponchó en uno, se cuenta solo el feriado y queda por revisar.
+ */
+export function calcularPersona(horario: Horario, ponchadas: Pick<Ponchada, "fecha" | "minuto">[], feriados: string[] = []): { dias: DiaCalculado[]; horas: number } {
   const porDia = new Map<string, number[]>();
   for (const p of ponchadas) porDia.set(p.fecha, [...(porDia.get(p.fecha) ?? []), p.minuto]);
-  const dias = [...porDia].sort(([a], [b]) => a.localeCompare(b)).map(([f, ms]) => calcularDia(horario, f, ms));
-  return { dias, horas: Math.round(dias.reduce((s, d) => s + d.horas, 0) * 100) / 100 };
+  const dias = [...porDia]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([f, ms]): DiaCalculado => {
+      const d = calcularDia(horario, f, ms);
+      return feriados.includes(f) ? { ...d, horas: horasDelDia(horario, f), revisar: "feriado" } : d;
+    });
+  const sinPonchar = feriados.filter((f) => !porDia.has(f));
+  const horas = dias.reduce((s, d) => s + d.horas, horasFeriados(horario, sinPonchar));
+  return { dias, horas: Math.round(horas * 100) / 100 };
 }
 
 /** 452 → "7:32". */

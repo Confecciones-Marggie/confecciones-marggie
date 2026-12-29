@@ -1,4 +1,4 @@
-import { Banknote, BriefcaseBusiness, Contact, Home, Settings, UserCog, type LucideIcon } from "lucide-react";
+import { Banknote, BriefcaseBusiness, CalendarDays, Contact, Home, Settings, UserCog, type LucideIcon } from "lucide-react";
 import { t, strings } from "@/lib/i18n";
 import { hasAnyModule, hasModules, type AccessSubject, type AppModule } from "@/lib/auth/modules";
 
@@ -74,6 +74,7 @@ export const SETTINGS_PANEL: NavPanel = {
   items: [
     { href: "/settings/usuarios", icon: UserCog, label: strings.nav.usuarios, adminOnly: true },
     { href: "/settings/cargos", icon: BriefcaseBusiness, label: strings.nav.cargos, modules: ["personal"] },
+    { href: "/settings/feriados", icon: CalendarDays, label: strings.nav.feriados, modules: ["planilla"] },
   ],
 };
 

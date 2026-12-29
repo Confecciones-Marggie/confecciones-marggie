@@ -14,7 +14,9 @@ import {
   type TipoDescuento,
   type TipoPlanilla,
 } from "@/lib/planilla";
-import { calcularPersona, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
+import { filasAch } from "@/lib/banco";
+import { getFeriados, type Feriado } from "@/services/feriados";
+import { calcularPersona, horasFeriados, type MotivoRevisar, type Ponchada } from "@/lib/ponchadas";
 import type { Horario } from "@/lib/personal";
 import type { Database, Json } from "@/types/database";
 
@@ -65,12 +67,19 @@ export interface Linea {
 
 export interface PlanillaDetalle extends PlanillaResumen {
   quintaSemana: boolean;
+  /** Los feriados que se descansan (y se pagan) en este período. */
+  feriados: Feriado[];
   lineas: Linea[];
 }
 
 function fail(error: { message: string }): never {
   throw new Error(error.message);
 }
+
+const enPeriodo = (fs: Feriado[], p: { desde: string; hasta: string }) => fs.filter((f) => f.seDescansa >= p.desde && f.seDescansa <= p.hasta);
+
+/** Los feriados que le tocan a una persona: los de antes de entrar no. */
+const feriadosDe = (fs: Feriado[], fechaIngreso: string) => fs.map((f) => f.seDescansa).filter((d) => d >= fechaIngreso);
 
 const resumen = (p: PlanillaRow, lineas: Pick<LineaRow, "neto_cents">[]): PlanillaResumen => ({
   id: p.id,
@@ -124,7 +133,7 @@ export async function getPlanilla(id: string): Promise<PlanillaDetalle | null> {
     }))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
   const r = resumen(p, rows);
-  return { ...r, quintaSemana: esQuintaSemana(r.tipo, r), lineas };
+  return { ...r, quintaSemana: esQuintaSemana(r.tipo, r), feriados: enPeriodo(await getFeriados(), r), lineas };
 }
 
 /** Los descuentos que tocan en un pago con esta fecha (regla 40), por persona. */
@@ -197,14 +206,19 @@ async function planillaRow(id: string): Promise<PlanillaRow> {
 
 /**
  * Arma un pago nuevo: el período que contiene `fecha`, con una línea por
- * cada persona activa que entra en ese tipo. Las horas empiezan en 0 (las
- * pone Lil o el archivo del reloj); el sueldo fijo ya sale calculado.
+ * cada persona activa que entra en ese tipo. Las horas empiezan con los
+ * feriados del período (el resto lo pone Lil o el archivo del reloj); el
+ * sueldo fijo ya sale calculado.
  */
 export async function crearPlanilla(tipoRaw: string, fecha: string): Promise<string> {
   if (!isOneOf(TIPOS_PLANILLA, tipoRaw)) throw new Error("Escoge el tipo de planilla");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new Error("Escoge una fecha");
   const tipo = tipoRaw;
-  const per = periodoDe(tipo, fecha);
+  const feriados = await getFeriados();
+  const per = periodoDe(tipo, fecha, feriados.flatMap((f) => [f.fecha, f.seDescansa]));
+  const anio = per.hasta.slice(0, 4);
+  if (!feriados.some((f) => f.fecha.startsWith(anio))) throw new Error(`Falta el calendario de feriados de ${anio}: agrégalo en Settings → Feriados`);
+  const delPeriodo = enPeriodo(feriados, per);
   const supabase = await createClient();
   const { data: p, error } = await supabase
     .from("planillas")
@@ -228,6 +242,7 @@ export async function crearPlanilla(tipoRaw: string, fecha: string): Promise<str
       empleado_id: e.id,
       vinculo: e.vinculo,
       forma_pago: e.empleado_pago!.forma_pago,
+      horas: e.empleado_pago!.forma_pago === "hora" ? horasFeriados(e.horario as Horario, feriadosDe(delPeriodo, e.fecha_ingreso)) : 0,
       tarifa_hora_cents: e.empleado_pago!.tarifa_hora_cents,
       sueldo_mensual_cents: e.empleado_pago!.sueldo_mensual_cents,
       banco: e.empleado_pago!.banco,
@@ -272,12 +287,18 @@ export async function updateLinea(lineaId: string, input: LineaInput): Promise<v
   await recalcular(await planillaRow(l.planilla_id), [l]);
 }
 
-/** Vuelve a calcular todo el pago (por si cambió un descuento). */
+/** Vuelve a calcular todo el pago, con los descuentos y las cuentas de banco como están hoy en las fichas. */
 export async function recalcularPlanilla(id: string): Promise<void> {
   const supabase = await createClient();
   const p = await planillaRow(id);
   const rows = await selectAllRows<LineaRow>((from, to) => supabase.from("planilla_lineas").select("*").eq("planilla_id", id).order("id").range(from, to));
-  await recalcular(p, rows);
+  const { data: pagos, error } = await supabase
+    .from("empleado_pago")
+    .select("empleado_id, banco, tipo_cuenta, numero_cuenta")
+    .in("empleado_id", rows.map((l) => l.empleado_id));
+  if (error) fail(error);
+  const cuentas = new Map(pagos.map((c) => [c.empleado_id, c]));
+  await recalcular(p, rows.map((l) => ({ ...l, ...cuentas.get(l.empleado_id) })));
 }
 
 export async function cerrarPlanilla(id: string): Promise<void> {
@@ -313,14 +334,15 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
   const p = await planillaRow(id);
   if (p.estado !== "borrador") throw new Error("Esta planilla ya está cerrada");
   const supabase = await createClient();
-  const rows = await selectAllRows<LineaRow & { empleados: { numero: number | null; horario: string; nombre: string; apellido: string } | null }>((from, to) =>
-    supabase.from("planilla_lineas").select("*, empleados(numero, horario, nombre, apellido)").eq("planilla_id", id).order("id").range(from, to)
+  const rows = await selectAllRows<LineaRow & { empleados: { numero: number | null; horario: string; nombre: string; apellido: string; fecha_ingreso: string } | null }>((from, to) =>
+    supabase.from("planilla_lineas").select("*, empleados(numero, horario, nombre, apellido, fecha_ingreso)").eq("planilla_id", id).order("id").range(from, to)
   );
-  const enPeriodo = ponchadas.filter((x) => x.fecha >= p.desde && x.fecha <= p.hasta);
+  const feriados = enPeriodo(await getFeriados(), p);
+  const delPeriodo = ponchadas.filter((x) => x.fecha >= p.desde && x.fecha <= p.hasta);
   const porNumero = new Map<number, Ponchada[]>();
-  for (const x of enPeriodo) porNumero.set(x.numero, [...(porNumero.get(x.numero) ?? []), x]);
+  for (const x of delPeriodo) porNumero.set(x.numero, [...(porNumero.get(x.numero) ?? []), x]);
 
-  const resumen: ResumenPonchadas = { actualizadas: 0, fueraDelPeriodo: ponchadas.length - enPeriodo.length, sinPonchadas: [], sinFicha: [], revisar: [] };
+  const resumen: ResumenPonchadas = { actualizadas: 0, fueraDelPeriodo: ponchadas.length - delPeriodo.length, sinPonchadas: [], sinFicha: [], revisar: [] };
   const cambiadas: LineaRow[] = [];
   const usados = new Set<number>();
   for (const { empleados: e, ...l } of rows) {
@@ -332,7 +354,7 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
       continue;
     }
     usados.add(e.numero!);
-    const r = calcularPersona(e.horario as Horario, ps);
+    const r = calcularPersona(e.horario as Horario, ps, feriadosDe(feriados, e.fecha_ingreso));
     for (const d of r.dias) if (d.revisar) resumen.revisar.push({ nombre, fecha: d.fecha, entrada: d.entrada, salida: d.salida, horas: d.horas, motivo: d.revisar });
     cambiadas.push({ ...l, horas: r.horas });
   }
@@ -343,4 +365,30 @@ export async function importarPonchadas(id: string, ponchadas: Ponchada[]): Prom
   resumen.sinFicha.sort((a, b) => a.numero - b.numero);
   resumen.revisar.sort((a, b) => a.nombre.localeCompare(b.nombre, "es") || a.fecha.localeCompare(b.fecha));
   return resumen;
+}
+
+/** El archivo de Banco General de una planilla cerrada (regla 53): las filas y quién queda fuera. */
+export async function getArchivoBanco(id: string) {
+  const p = await planillaRow(id);
+  if (p.estado !== "cerrada") throw new Error("Cierra la planilla antes de sacar el archivo del banco");
+  const supabase = await createClient();
+  const rows = await selectAllRows<
+    LineaRow & { empleados: { nombre: string; apellido: string; cedula: string; empleado_pago: { id_beneficiario: string | null } | null } | null }
+  >((from, to) =>
+    supabase.from("planilla_lineas").select("*, empleados(nombre, apellido, cedula, empleado_pago(id_beneficiario))").eq("planilla_id", id).order("id").range(from, to)
+  );
+  return filasAch(
+    rows
+      .map((l) => ({
+        nombre: l.empleados?.nombre ?? "",
+        apellido: l.empleados?.apellido ?? "",
+        cedula: l.empleados?.cedula ?? "",
+        idBeneficiario: l.empleados?.empleado_pago?.id_beneficiario ?? null,
+        banco: l.banco,
+        tipoCuenta: l.tipo_cuenta,
+        numeroCuenta: l.numero_cuenta,
+        netoCents: l.neto_cents,
+      }))
+      .sort((a, b) => a.apellido.localeCompare(b.apellido, "es") || a.nombre.localeCompare(b.nombre, "es"))
+  );
 }

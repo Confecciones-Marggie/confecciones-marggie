@@ -25,6 +25,11 @@ describe("períodos", () => {
     expect(periodoDe("quincenal", "2027-02-20").fechaPago).toBe("2027-02-26"); // 28 = domingo
     expect(periodoDe("mensual", "2027-03-05")).toEqual({ desde: "2027-03-01", hasta: "2027-03-31", fechaPago: "2027-03-30" });
   });
+  it("pago en feriado → el día hábil anterior", () => {
+    // 15 y 14 de enero libres → miércoles 13; 30-ene es sábado y el 29 libre → jueves 28.
+    expect(periodoDe("quincenal", "2027-01-10", ["2027-01-14", "2027-01-15"]).fechaPago).toBe("2027-01-13");
+    expect(periodoDe("mensual", "2027-01-10", ["2027-01-29"]).fechaPago).toBe("2027-01-28");
+  });
   it("quinta semana: el quinto viernes del mes", () => {
     expect(esQuintaSemana("semanal", periodoDe("semanal", "2027-01-27"))).toBe(true); // paga 29-ene
     expect(esQuintaSemana("semanal", periodoDe("semanal", "2027-01-01"))).toBe(false);

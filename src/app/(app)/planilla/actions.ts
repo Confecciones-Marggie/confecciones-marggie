@@ -71,6 +71,15 @@ export async function importarPonchadasAction(id: string, ponchadas: unknown): P
   }
 }
 
+export async function archivoBancoAction(id: string): Promise<({ ok: true } & Awaited<ReturnType<typeof planilla.getArchivoBanco>>) | { ok: false; error: string }> {
+  await requireModule("planilla");
+  try {
+    return { ok: true, ...(await planilla.getArchivoBanco(id)) };
+  } catch (err) {
+    return { ok: false, error: message(err) };
+  }
+}
+
 export async function eliminarAction(id: string): Promise<ActionResult> {
   return run(["/planilla"], () => planilla.eliminarPlanilla(id));
 }

@@ -25,10 +25,11 @@ const addDays = (s: string, n: number) => {
 };
 const lastDay = (y: number, m0: number) => new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
 
-/** Sábado o domingo → el viernes anterior (regla 28). Los feriados llegan con su calendario. */
-export function diaHabilAnterior(s: string): string {
-  const dow = utc(s).getUTCDay();
-  return dow === 6 ? addDays(s, -1) : dow === 0 ? addDays(s, -2) : s;
+/** Si cae sábado, domingo o en un día de `libres` (feriados), el día hábil anterior (regla 28). */
+export function diaHabilAnterior(s: string, libres: string[] = []): string {
+  let d = s;
+  while ([0, 6].includes(utc(d).getUTCDay()) || libres.includes(d)) d = addDays(d, -1);
+  return d;
 }
 
 /**
@@ -36,8 +37,9 @@ export function diaHabilAnterior(s: string): string {
  * - semanal y honorarios: jueves a miércoles, se paga el viernes siguiente;
  * - quincenal: 1–15 (paga el 15) o 16–fin (paga el 30; en febrero, el último día);
  * - mensual: el mes, se paga el 30 (o el último día).
+ * Quincena y mes: si el pago cae en fin de semana o en `libres`, el día hábil anterior.
  */
-export function periodoDe(tipo: TipoPlanilla, fecha: string): Periodo {
+export function periodoDe(tipo: TipoPlanilla, fecha: string, libres: string[] = []): Periodo {
   const d = utc(fecha);
   if (tipo === "semanal" || tipo === "honorarios") {
     const back = (d.getUTCDay() - 4 + 7) % 7; // días desde el jueves
@@ -49,9 +51,9 @@ export function periodoDe(tipo: TipoPlanilla, fecha: string): Periodo {
   const ym = `${y}-${String(m0 + 1).padStart(2, "0")}`;
   const fin = lastDay(y, m0);
   const dia30 = `${ym}-${String(Math.min(30, fin)).padStart(2, "0")}`;
-  if (tipo === "mensual") return { desde: `${ym}-01`, hasta: `${ym}-${fin}`, fechaPago: diaHabilAnterior(dia30) };
-  if (d.getUTCDate() <= 15) return { desde: `${ym}-01`, hasta: `${ym}-15`, fechaPago: diaHabilAnterior(`${ym}-15`) };
-  return { desde: `${ym}-16`, hasta: `${ym}-${fin}`, fechaPago: diaHabilAnterior(dia30) };
+  if (tipo === "mensual") return { desde: `${ym}-01`, hasta: `${ym}-${fin}`, fechaPago: diaHabilAnterior(dia30, libres) };
+  if (d.getUTCDate() <= 15) return { desde: `${ym}-01`, hasta: `${ym}-15`, fechaPago: diaHabilAnterior(`${ym}-15`, libres) };
+  return { desde: `${ym}-16`, hasta: `${ym}-${fin}`, fechaPago: diaHabilAnterior(dia30, libres) };
 }
 
 /** El período siguiente al dado. */

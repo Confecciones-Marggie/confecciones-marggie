@@ -1,0 +1,198 @@
+"use client";
+
+import * as React from "react";
+import toast from "react-hot-toast";
+import { Plus } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useConfirm } from "@/components/shared/confirm-dialog";
+import { Field } from "@/components/shared/field";
+import { useDiscardGuard, useFormBaseline } from "@/components/shared/discard-guard";
+import { ADD_BUTTON_CLASS, AddLabel, EmptyState, PAGE_CLASS, PageHeader, SectionHeader } from "@/components/shared/page-header";
+import { useLang } from "@/context/language-context";
+import { formatDateCompact } from "@/lib/format";
+import { t, strings } from "@/lib/i18n";
+import { ICON } from "@/lib/ui/concepts";
+import { useFormErrors } from "@/lib/ui/use-form-errors";
+import type { Feriado, FeriadoInput } from "@/services/feriados";
+import { deleteFeriadoAction, saveFeriadoAction } from "./actions";
+
+const VACIO: FeriadoInput = { fecha: "", nombre: "", seDescansa: "" };
+
+/** El calendario de feriados, por año. Tocar uno lo edita. */
+export function FeriadosClient({ feriados }: { feriados: Feriado[] }) {
+  const { lang } = useLang();
+  const tf = (k: keyof typeof strings.feriados) => t(lang, strings.feriados[k]);
+  const [editing, setEditing] = React.useState<Feriado | "new" | null>(null);
+  const anios = [...new Set(feriados.map((f) => f.fecha.slice(0, 4)))].sort().reverse();
+
+  return (
+    <div className={PAGE_CLASS}>
+      <PageHeader
+        title={tf("title")}
+        subtitle={tf("subtitle")}
+        action={
+          <Button size="sm" className={ADD_BUTTON_CLASS} onClick={() => setEditing("new")} aria-label={tf("add")}>
+            <Plus className="size-4" />
+            <AddLabel>{tf("add")}</AddLabel>
+          </Button>
+        }
+      />
+
+      {anios.length === 0 ? (
+        <EmptyState size="page" icon={ICON.date}>
+          {tf("empty")}
+        </EmptyState>
+      ) : (
+        anios.map((anio) => (
+          <section key={anio} className="flex flex-col gap-2">
+            <SectionHeader title={anio} />
+            <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+              {feriados
+                .filter((f) => f.fecha.startsWith(anio))
+                .map((f) => (
+                  <li key={f.id}>
+                    <button
+                      type="button"
+                      onClick={() => setEditing(f)}
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors hover:bg-muted/40"
+                    >
+                      <span className="min-w-0 flex-1 font-medium text-foreground">
+                        {f.nombre}
+                        {f.seDescansa !== f.fecha && (
+                          <span className="block text-xs font-normal text-muted-foreground">
+                            {tf("moved")} {formatDateCompact(lang, f.seDescansa)}
+                          </span>
+                        )}
+                      </span>
+                      <span className="shrink-0 text-muted-foreground tabular-nums">{formatDateCompact(lang, f.fecha)}</span>
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))
+      )}
+
+      <FeriadoDialog feriado={editing === "new" ? undefined : (editing ?? undefined)} open={editing !== null} onOpenChange={(o) => !o && setEditing(null)} />
+    </div>
+  );
+}
+
+function FeriadoDialog({ feriado, open, onOpenChange }: { feriado?: Feriado; open: boolean; onOpenChange: (open: boolean) => void }) {
+  const { lang } = useLang();
+  const tf = (k: keyof typeof strings.feriados) => t(lang, strings.feriados[k]);
+  const tt = (k: keyof typeof strings.planilla) => t(lang, strings.planilla[k]);
+  const [form, setForm] = React.useState<FeriadoInput>(VACIO);
+  const [submitting, setSubmitting] = React.useState(false);
+  const { error, validate, clear, reset } = useFormErrors<"fecha" | "nombre" | "seDescansa">();
+  const { isDirty, markSeeded } = useFormBaseline(() => JSON.stringify(form));
+  const close = React.useCallback(() => onOpenChange(false), [onOpenChange]);
+  const { requestClose, dialog: discardDialog } = useDiscardGuard(isDirty, close);
+  const { confirm, dialog: confirmDialog } = useConfirm();
+
+  /* eslint-disable react-hooks/set-state-in-effect -- reset al abrir. */
+  React.useEffect(() => {
+    if (!open) return;
+    setForm(feriado ? { fecha: feriado.fecha, nombre: feriado.nombre, seDescansa: feriado.seDescansa } : VACIO);
+    reset();
+    setSubmitting(false);
+    markSeeded();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al abrir.
+  }, [open, feriado]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  async function act(fn: () => ReturnType<typeof saveFeriadoAction>, ok: string) {
+    setSubmitting(true);
+    const res = await fn();
+    setSubmitting(false);
+    if (!res.ok) return void toast.error(res.error);
+    toast.success(ok);
+    close();
+  }
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (
+      !validate([
+        ["nombre", !form.nombre.trim(), tf("v_nombre")],
+        ["fecha", !form.fecha, tf("v_fecha")],
+        ["seDescansa", !form.seDescansa, tf("v_fecha")],
+      ])
+    )
+      return;
+    void act(() => saveFeriadoAction(feriado?.id ?? null, form), tt("saved"));
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && void requestClose()}>
+      <DialogContent className="max-w-md" onOpenAutoFocus={(e) => feriado && e.preventDefault()}>
+        <DialogHeader>
+          <DialogTitle>{feriado ? tf("dlg_edit") : tf("add")}</DialogTitle>
+        </DialogHeader>
+        <form className="flex flex-col gap-4" onSubmit={onSubmit} noValidate>
+          <Field label={tf("f_nombre")} required error={error("nombre")}>
+            <Input
+              autoComplete="off"
+              maxLength={80}
+              value={form.nombre}
+              onChange={(ev) => {
+                setForm((f) => ({ ...f, nombre: ev.target.value }));
+                clear("nombre");
+              }}
+            />
+          </Field>
+          <Field label={tf("f_fecha")} icon={ICON.date} required error={error("fecha")}>
+            <Input
+              type="date"
+              value={form.fecha}
+              onChange={(ev) => {
+                const fecha = ev.target.value;
+                // El descanso sigue al feriado mientras no se haya cambiado aparte.
+                setForm((f) => ({ ...f, fecha, seDescansa: f.seDescansa === f.fecha ? fecha : f.seDescansa }));
+                clear("fecha");
+                clear("seDescansa");
+              }}
+            />
+          </Field>
+          <Field label={tf("f_descansa")} icon={ICON.date} required hint={tf("f_descansa_hint")} error={error("seDescansa")}>
+            <Input
+              type="date"
+              value={form.seDescansa}
+              onChange={(ev) => {
+                setForm((f) => ({ ...f, seDescansa: ev.target.value }));
+                clear("seDescansa");
+              }}
+            />
+          </Field>
+          <DialogFooter>
+            {feriado && (
+              <Button
+                type="button"
+                variant="ghost"
+                className="sm:mr-auto"
+                disabled={submitting}
+                onClick={async () => {
+                  if (!(await confirm({ title: tf("delete_title"), message: tf("delete_msg"), confirmLabel: tf("delete"), destructive: true }))) return;
+                  await act(() => deleteFeriadoAction(feriado.id), tf("deleted"));
+                }}
+              >
+                {tf("delete")}
+              </Button>
+            )}
+            <Button type="button" variant="outline" onClick={() => void requestClose()} disabled={submitting}>
+              {tt("cancel")}
+            </Button>
+            <Button type="submit" disabled={submitting}>
+              {submitting ? tt("saving") : tt("save")}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+      {discardDialog}
+      {confirmDialog}
+    </Dialog>
+  );
+}
