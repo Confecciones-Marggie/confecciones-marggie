@@ -145,3 +145,4 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 - Respondido por Lil (28 de diciembre de 2026): después de la salida se paga por medias horas (4:20 no cuenta; 4:30, 5:00, 5:30 sí); llegar 7:40 paga 7.75 horas; las horas extra las decide Videlka y no se anotan. Zuleika Carrera, Omaira Moreno y Yara Santimateo trabajaron hasta la semana que cerró el 2 de diciembre. Honorarios se paga cada semana, aparte de la planilla.
 - Faltan los datos de tres personas de honorarios sin ficha (Gloria Ramos, Nathacha Cano, Xenia Moron) y la lista completa de honorarios.
 - Decidido por Carlos (29 de diciembre de 2026): por ahora cada salida tarde se sigue revisando caso por caso (regla 21); la app no la suma sola.
+- Por verificar con el equipo (Carlos, 29 de diciembre de 2026): ¿todas las operarias cambian los feriados en conjunto? La app lo aplica a todos los de planilla por hora. Si hay excepciones, agregar a cada feriado «¿quiénes lo cambiaron?».
