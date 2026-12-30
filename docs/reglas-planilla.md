@@ -143,6 +143,11 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 - **Fondo de horas de la Tienda:** 30 horas cada una (domingos 6, 13 y 20 y lunes 21 de diciembre de 2026) para Yesenia, Enelda y Poveda; ninguna ha faltado. Lil lleva la cuenta. La app no lo lleva: si alguien usa horas del fondo, Lil las pone a mano.
 - **Sharon, Denia y Maria Ilsa:** sus horas son las mismas todas las semanas (libro del Sr. Henry, no el reloj). Falta saber cuántas son.
 - **Correo de Berta Chamapuro:** el del cuadro tiene dos arrobas; preguntado a Yolanda.
+- **Honorarios con monto fijo (Sabas, Sonia y Videlka):** cómo se saca lo de cada semana del monto mensual, y qué pasa en los meses de cinco semanas.
+- **Ahorro navideño 2027:** si alguien empieza en enero, quién y cuánto. La app todavía no lo lleva.
+- **Cierre de diciembre:** descuentos y personal que cambiaron, Informe 03 de diciembre, lo ganado del 16 al 31 y el acumulado de Kevin Palma (julio a octubre de 2024).
+
+Todo esto se les mandó a Lil y Yolanda el 29 de diciembre de 2026, en el correo «Planilla en la app: dónde estamos y qué falta».
 
 ### Respondido
 
