@@ -138,11 +138,11 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 
 ## M. Preguntas pendientes
 
-**Preguntado por correo a Lil y Yolanda el 29 de diciembre de 2026** (sin respuesta aún): los tres puntos de abajo, si la Tienda descansa los mismos días que el taller y si incluye a Enelda, y si a quien no cambió el feriado no se le paga el 4 de enero.
-
-- **¿Quiénes cambiaron los feriados de noviembre?** No todos lo hicieron (Lil, 29 de diciembre de 2026). La Tienda sí, completa. Falta la lista, también la de honorarios. Se marca en Settings → Feriados, en cada uno: 5, 10 y 28 de noviembre. El lunes 4 de enero entra en el pago del 8 de enero de 2027; sin la lista marcada, la app no deja armar ese pago.
-- **Fondo de horas de la Tienda:** tienen horas acumuladas de los domingos y con ellas compensan ausencias (Lil, 29 de diciembre de 2026). La app no lo lleva: mientras tanto Lil pone las horas a mano. Falta saber cuántas tiene cada una y quién lleva la cuenta.
-- **Sharon, Denia y Maria Ilsa:** sus horas de cada semana salen del libro del Sr. Henry, no del reloj. Se ponen a mano en la planilla.
+- **¿Quiénes cambiaron los feriados de noviembre?** Lil manda la lista «el martes» (correo del martes 29 de diciembre de 2026; se entiende el 5 de enero de 2027, falta confirmarlo). Se marca en Settings → Feriados, en cada uno: 5, 10 y 28 de noviembre. El lunes 4 de enero entra en el pago del 8 de enero; sin el del 5 de noviembre marcado, la app no deja armar ese pago.
+- **Tienda, sábado de carnaval (6 de febrero de 2027):** les toca trabajar. Falta saber si trabajaron el sábado 28 de noviembre y, si fue así, cómo se les compensa. Mientras tanto, no marcarlas en ese feriado.
+- **Fondo de horas de la Tienda:** 30 horas cada una (domingos 6, 13 y 20 y lunes 21 de diciembre de 2026) para Yesenia, Enelda y Poveda; ninguna ha faltado. Lil lleva la cuenta. La app no lo lleva: si alguien usa horas del fondo, Lil las pone a mano.
+- **Sharon, Denia y Maria Ilsa:** sus horas son las mismas todas las semanas (libro del Sr. Henry, no el reloj). Falta saber cuántas son.
+- **Correo de Berta Chamapuro:** el del cuadro tiene dos arrobas; preguntado a Yolanda.
 
 ### Respondido
 
@@ -150,3 +150,4 @@ Cada descuento dice además a quién se le paga (el banco, la financiera…). «
 - Carlos (29 de diciembre de 2026): cada salida tarde se revisa caso por caso (regla 21); la app no la suma sola.
 - Lil (29 de diciembre de 2026): la lista de honorarios está completa (las 14 personas más Gloria Ramos, Natacha Cano y Xenia Moron). Se les paga por ACH, cada semana, aparte de la planilla. Enelda Nuñez cobra por hora y es el 1114 en el reloj.
 - Yolanda (29 de diciembre de 2026): completó en el cuadro los datos de Gloria, Natacha y Xenia. En los depósitos el banco solo mira el número de cuenta, no la cédula: el ID distinto de algunas personas no importa.
+- Lil (29 de diciembre de 2026): a quien no cambió el feriado y no trabaja el 4 de enero no se le paga ese día. La Tienda, incluida Enelda, descansa los mismos días que el taller, menos el sábado de carnaval.
